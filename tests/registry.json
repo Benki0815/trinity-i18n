@@ -11250,6 +11250,29 @@
         "error-classification"
       ],
       "description": "abilityai/trinity-enterprise#1597 checkpoint 4: on a container whose baseline marks a managed model source, a printed refusal ending in a bracketed code from the baseline's code set is answered 400 model_source_refused in both executors, before the rate-limit, auth, model and zero-token branches; the stderr abort does not fire on it; a 401 retry event stops the run at once; an empty exit is not called unauthenticated. Without the marker each case keeps today's status."
+    },
+    {
+      "file": "unit/test_ent1597_switch_classification.py",
+      "feature": "abilityai/trinity-enterprise#1597",
+      "added": "2026-12-17",
+      "categories": [
+        "backend",
+        "unit",
+        "error-classification",
+        "subscriptions"
+      ],
+      "description": "abilityai/trinity-enterprise#1597 checkpoint 5: a managed model source's refusal is never auth on the backend or the scheduler copy; classify_switch_failure answers None; the task, chat, callback and pull paths code it model_source_refused and store it tagged in the provider's words at once (T-9); the platform key is never offered to a managed agent and its walk records nothing; the fleet auth report gains a managed bucket only with a provider; a provider's secret prefixes reach the backend sanitizer."
+    },
+    {
+      "file": "unit/test_ent1597_public_terms.py",
+      "feature": "abilityai/trinity-enterprise#1597",
+      "added": "2026-12-17",
+      "categories": [
+        "unit",
+        "public-repo",
+        "guard"
+      ],
+      "description": "abilityai/trinity-enterprise#1597: no private product term (held as SHA-256 digests) appears in any tracked file outside the private submodules."
     }
   ]
 }
