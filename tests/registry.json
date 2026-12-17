@@ -11228,6 +11228,17 @@
         "credentials"
       ],
       "description": "abilityai/trinity-enterprise#1597: the managed model source seam on the container auth env. With no provider the create, recreate and rebuild env and the drift matcher are today's, written out literally; with one, its env is applied at all three sites, a subscription still wins, non-Claude runtimes and the system agent never consult it, a provider failure stops the start, the names it wrote are removed when the agent leaves (with or without a provider), and the matcher converges in one recreate."
+    },
+    {
+      "file": "unit/test_ent1597_execution_env_managed.py",
+      "feature": "abilityai/trinity-enterprise#1597",
+      "added": "2026-12-17",
+      "categories": [
+        "agent-server",
+        "unit",
+        "credentials"
+      ],
+      "description": "abilityai/trinity-enterprise#1597 checkpoint 3: on a container whose baseline marks a managed model source, .env cannot replace the source token, ANTHROPIC_API_KEY and CLAUDE_CODE_OAUTH_TOKEN never reach a spawn, the per-turn credential override is ignored and not reported as honoured, and .env cannot switch the marker on; extra secret prefixes from the baseline are redacted; execute_task sends a saved pin through _model_for_turn."
     }
   ]
 }
