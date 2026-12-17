@@ -2042,7 +2042,7 @@ async def agent_execution_result(
     # `terminal_from_callback_payload` (services/execution_envelope.py) since
     # #2944, because the cleanup watchdog now reads the same envelope shape off
     # an agent's retained terminal — one classification, two callers.
-    envelope = terminal_from_callback_payload(payload, execution_id)
+    envelope = terminal_from_callback_payload(payload, execution_id, agent_name)
 
     svc = get_task_execution_service()
     result = await svc.apply_result(

@@ -237,8 +237,13 @@ def model_source_retry_refusal(event: Any) -> Optional[Dict[str, Any]]:
 def model_source_refusal_detail(refusal: Dict[str, Any]) -> Dict[str, Any]:
     """Structured 400 body, the #3012 shape: ``error_code`` lets the callback,
     the pull worker and the backend label it without a status-code guess."""
+    # "(<status>, <code>)" is the one contract the callback and pull paths
+    # carry (they keep only the message); the backend parses it back.
+    status = refusal.get("source_status")
+    code = refusal.get("source_code")
+    head = f"Model source refused the call ({status if isinstance(status, int) else '-'}, {code or '-'})"
     return {
-        "message": f"Model source refused the call: {refusal.get('message') or ''}"[:500],
+        "message": f"{head}: {refusal.get('message') or ''}"[:500],
         "error_code": MODEL_SOURCE_REFUSED_ERROR_CODE,
         "source_status": refusal.get("source_status"),
         "source_code": refusal.get("source_code"),

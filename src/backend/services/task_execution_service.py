@@ -55,6 +55,7 @@ from services import event_dispatch_service
 from services import execution_attribution  # ent#1105
 from services import channel_completion_report
 from services import peer_skill_policy, skill_gate_service
+from services import model_source_provider  # ent#1597
 from services.skill_gate_errors import SkillApprovalRequired, SkillGateError
 from services.platform_audit_service import AuditEventType, platform_audit_service
 # #2048: stdlib-only leaf by construction, so this cannot cycle back through the
@@ -254,6 +255,7 @@ from .execution_classification import (  # noqa: F401
     _salvage_attempt_cost,
     classify_switch_failure,
     detect_unresolved_slash_command,
+    is_model_source_refusal_response,
     is_turn_check_unavailable_response,
     is_turn_refusal,
 )
@@ -3419,6 +3421,7 @@ class TaskExecutionService:
         # through every subscription. No subscription can fix it — never switch.
         from services.failure_classifier import (
             is_model_rejection,
+            is_model_source_refusal,
             is_prompt_too_long,
             is_turn_limit,
         )
@@ -3436,8 +3439,19 @@ class TaskExecutionService:
         # turn it is (typed 502, or an older image's 503 that would read as
         # auth below). No credential changes that either.
         turn_unchecked = is_turn_check_unavailable_response(getattr(e, "response", None))
+        # trinity-enterprise#1597: a managed model source refused the call. Its
+        # sentence may carry any auth word and a 403/429/503 status rides in it;
+        # no subscription or key changes it. Stored tagged, in the provider's
+        # words, at once for every code (ruling T-9).
+        source_refused = (
+            is_model_source_refusal_response(getattr(e, "response", None))
+            or is_model_source_refusal(error_msg)
+        )
+        if source_refused:
+            error_msg = model_source_provider.refusal_row_text(agent_name, error_msg)
         if (
             not state.subscription_switch_attempted
+            and not source_refused
             and not model_rejected
             and not credential_independent
             and not turn_refused
@@ -3466,7 +3480,10 @@ class TaskExecutionService:
         # Issue #285: Detect auth failures (HTTP 503 from agent server)
         # Return structured error code so callers can handle appropriately
         error_code = None
-        if model_rejected:
+        if source_refused:
+            logger.warning(f"[TaskExecService] Model source refused the call on {agent_name}: {error_msg[:200]}")
+            error_code = TaskExecutionErrorCode.MODEL_SOURCE_REFUSED
+        elif model_rejected:
             logger.warning(f"[TaskExecService] Model rejected on {agent_name}: {error_msg[:200]}")
             error_code = TaskExecutionErrorCode.MODEL_UNSUPPORTED
         elif turn_refused:
