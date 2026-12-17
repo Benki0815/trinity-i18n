@@ -13,8 +13,8 @@
          panel edge. gap, not space-x, so a wrapped control has no stray margin. -->
     <div class="flex flex-wrap justify-between items-center gap-3">
       <div class="min-w-0">
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white">Tasks</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">All executions — chats, tasks, schedules, and agent-to-agent</p>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Tasks') }}</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('All executions — chats, tasks, schedules, and agent-to-agent') }}</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <!-- Trigger Type Filter -->
@@ -22,15 +22,15 @@
           v-model="triggerFilter"
           class="text-xs px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-1 focus:ring-action-primary-500"
         >
-          <option value="all">All triggers</option>
+          <option value="all">{{ uiText('All triggers') }}</option>
           <option value="chat">Chat</option>
-          <option value="session">Session</option>
-          <option value="manual">Manual</option>
-          <option value="schedule">Schedule</option>
+          <option value="session">{{ uiText('Session') }}</option>
+          <option value="manual">{{ uiText('Manual') }}</option>
+          <option value="schedule">{{ uiText('Schedule') }}</option>
           <option value="mcp">MCP</option>
           <option value="agent">Agent</option>
-          <option value="paid">Paid</option>
-          <option value="public">Public</option>
+          <option value="paid">{{ uiText('Paid') }}</option>
+          <option value="public">{{ uiText('Public') }}</option>
         </select>
         <!-- Queue Status Indicator -->
         <div v-if="queueStatus" class="flex items-center space-x-2">
@@ -66,7 +66,7 @@
           <svg v-else class="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          Refresh
+          {{ uiText('Refresh') }}
         </button>
       </div>
     </div>
@@ -74,21 +74,21 @@
     <!-- Summary Stats (only if we have history) -->
     <div v-if="executions.length > 0" class="grid grid-cols-4 gap-3">
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Total</p>
+        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">{{ uiText('Total') }}</p>
         <p class="text-base font-semibold text-gray-900 dark:text-white">{{ executions.length }}</p>
       </div>
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Success Rate</p>
+        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">{{ uiText('Success Rate') }}</p>
         <p class="text-base font-semibold" :class="successRate >= 90 ? 'text-status-success-600' : successRate >= 70 ? 'text-status-warning-600' : 'text-status-danger-600'">
           {{ successRate }}%
         </p>
       </div>
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Total Cost</p>
+        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">{{ uiText('Total Cost') }}</p>
         <p class="text-base font-semibold text-gray-900 dark:text-white font-mono">{{ formatCostCompact(totalCost) }}</p>
       </div>
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Avg Duration</p>
+        <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">{{ uiText('Avg Duration') }}</p>
         <p class="text-base font-semibold text-gray-900 dark:text-white">{{ formatDuration(avgDuration) || '-' }}</p>
       </div>
     </div>
@@ -98,10 +98,10 @@
       <!-- Model & Timeout Selectors -->
       <div class="flex items-center space-x-3 mb-3">
         <div class="flex-1">
-          <ModelSelector v-model="selectedModel" label="Model" placeholder="Default model" compact />
+          <ModelSelector v-model="selectedModel" label="Model" :placeholder="uiText('Default model')" compact />
         </div>
         <div>
-          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Timeout<span v-if="timeoutCapped" data-testid="task-timeout-cap" :title="`This agent's execution timeout caps every task at ${formatTimeout(agentTimeoutCap)}`"> · agent cap {{ formatTimeout(agentTimeoutCap) }}</span></label>
+          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{{ uiText('Timeout') }}<span v-if="timeoutCapped" data-testid="task-timeout-cap" :title="`This agent's execution timeout caps every task at ${formatTimeout(agentTimeoutCap)}`"> · agent cap {{ formatTimeout(agentTimeoutCap) }}</span></label>
           <select
             :value="effectiveTimeout"
             @change="taskTimeout = Number($event.target.value)"
@@ -134,11 +134,11 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          Run
+          {{ uiText('Run') }}
         </button>
       </div>
       <p v-if="agentStatus !== 'running'" class="text-xs text-status-warning-700 dark:text-status-warning-400 mt-2">
-        Agent must be running to execute tasks
+        {{ uiText('Agent must be running to execute tasks') }}
       </p>
     </div>
 
@@ -150,14 +150,14 @@
       <!-- #1921: row-shaped placeholders in the list's footprint. -->
       <div v-if="loading && allTasks.length === 0" class="p-4 flex-1" aria-busy="true">
         <SkeletonLoader variant="rows" :count="5" height="3rem" gap="0.5rem" />
-        <span class="sr-only">Loading tasks…</span>
+        <span class="sr-only">{{ uiText('Loading tasks…') }}</span>
       </div>
 
       <!-- Failed State (#1926) — "No tasks yet" on a failed fetch is a lie that
            tells the user to run a task when the real fix is to retry. -->
       <div v-else-if="loadError && allTasks.length === 0" class="flex-1 flex flex-col justify-center">
         <LoadFailed
-          title="Couldn't load task history"
+          :title="uiText('Couldn\'t load task history')"
           message="The execution list didn't load. Check your connection and try again."
           :detail="loadError"
           :retrying="loading"
@@ -170,8 +170,8 @@
         <svg class="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
-        <p class="mt-2 text-gray-500 dark:text-gray-400">No tasks yet</p>
-        <p class="text-sm text-gray-400 dark:text-gray-400">Run a task above or configure schedules</p>
+        <p class="mt-2 text-gray-500 dark:text-gray-400">{{ uiText('No tasks yet') }}</p>
+        <p class="text-sm text-gray-400 dark:text-gray-400">{{ uiText('Run a task above or configure schedules') }}</p>
         <OwnRowsNote v-if="ownRowsOnly" what="tasks" class="mt-1" />
       </div>
 
@@ -292,7 +292,7 @@
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                   </svg>
-                  <span>Loading details...</span>
+                  <span>{{ uiText('Loading details...') }}</span>
                 </div>
                 <!-- Error/Response display (from cache or local task) -->
                 <template v-else-if="getTaskDetails(task.id)?.error || getTaskDetails(task.id)?.response || task.error || task.response">
@@ -358,7 +358,7 @@
                 @click="terminateTask(task)"
                 :disabled="terminatingTaskId === task.id"
                 class="p-1.5 text-gray-400 hover:text-status-danger-600 dark:hover:text-status-danger-400 rounded transition-colors disabled:opacity-50"
-                title="Stop execution"
+                :title="uiText('Stop execution')"
               >
                 <svg v-if="terminatingTaskId === task.id" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -451,7 +451,7 @@
                 <div class="h-3 w-4/5 rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
                 <div class="h-3 w-full rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
                 <div class="h-3 w-3/4 rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
-                <span class="sr-only">Loading…</span>
+                <span class="sr-only">{{ uiText('Loading…') }}</span>
               </div>
               <div v-else-if="logError" class="text-center py-8">
                 <p class="text-status-danger-500 dark:text-status-danger-400">{{ logError }}</p>
@@ -465,7 +465,7 @@
                   <!-- Session Init -->
                   <div v-if="entry.type === 'init'" class="bg-gray-100 dark:bg-gray-900 rounded-lg p-3 text-xs">
                     <div class="flex items-center space-x-2 text-gray-500 dark:text-gray-400 mb-1">
-                      <span class="font-semibold">Session Started</span>
+                      <span class="font-semibold">{{ uiText('Session Started') }}</span>
                       <span>•</span>
                       <span>{{ entry.model }}</span>
                       <span>•</span>
@@ -513,7 +513,7 @@
                       </svg>
                     </div>
                     <div class="flex-1 min-w-0 bg-status-success-50 dark:bg-status-success-900/20 rounded-lg p-3">
-                      <div class="text-xs font-medium text-status-success-700 dark:text-status-success-300 mb-1">Result</div>
+                      <div class="text-xs font-medium text-status-success-700 dark:text-status-success-300 mb-1">{{ uiText('Result') }}</div>
                       <pre class="text-xs text-gray-600 dark:text-gray-400 bg-white/50 dark:bg-black/20 rounded p-2 whitespace-pre-wrap break-words max-h-48 overflow-y-auto">{{ entry.content }}</pre>
                     </div>
                   </div>
@@ -522,7 +522,7 @@
                   <div v-else-if="entry.type === 'result'" class="bg-gray-100 dark:bg-gray-900 rounded-lg p-3 text-xs border-t-2 border-gray-300 dark:border-gray-600">
                     <div class="flex items-center justify-between text-gray-500 dark:text-gray-400">
                       <div class="flex items-center space-x-3">
-                        <span class="font-semibold text-status-success-700 dark:text-status-success-400">Completed</span>
+                        <span class="font-semibold text-status-success-700 dark:text-status-success-400">{{ uiText('Completed') }}</span>
                         <span>{{ entry.numTurns }} turns</span>
                       </div>
                       <div class="flex items-center space-x-3 font-mono">
@@ -562,6 +562,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import SkeletonLoader from './SkeletonLoader.vue'
 import { ref, computed, onMounted, onUnmounted, onActivated, onDeactivated, watch, nextTick } from 'vue'
 import axios from 'axios'

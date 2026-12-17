@@ -13,10 +13,10 @@
 
     <!-- Providers -->
     <section class="space-y-3">
-      <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">Identity providers</h4>
+      <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Identity providers') }}</h4>
 
       <div v-if="!providers.length" class="text-sm text-gray-500 dark:text-gray-400">
-        No providers configured yet.
+        {{ uiText('No providers configured yet.') }}
       </div>
 
       <div
@@ -33,7 +33,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button @click="test(p)" class="text-xs px-2 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700">Test</button>
-          <button @click="remove(p)" class="text-xs px-2 py-1 border border-red-300 text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-900/30">Delete</button>
+          <button @click="remove(p)" class="text-xs px-2 py-1 border border-red-300 text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-900/30">{{ uiText('Delete') }}</button>
         </div>
       </div>
 
@@ -42,15 +42,15 @@
 
     <!-- Add provider -->
     <section class="space-y-3 p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-      <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">Add provider</h4>
+      <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Add provider') }}</h4>
       <form @submit.prevent="add" class="space-y-3">
         <input v-model="form.name" placeholder="Display name (e.g. Okta)" required :class="inputCls" />
         <input v-model="form.issuer" placeholder="Issuer / discovery URL (https://…)" required :class="inputCls" />
-        <input v-model="form.client_id" placeholder="Client ID" required :class="inputCls" />
-        <input v-model="form.client_secret" type="password" placeholder="Client secret" required :class="inputCls" />
-        <input v-model="form.scopes" placeholder="Scopes" :class="inputCls" />
+        <input v-model="form.client_id" :placeholder="uiText('Client ID')" required :class="inputCls" />
+        <input v-model="form.client_secret" type="password" :placeholder="uiText('Client secret')" required :class="inputCls" />
+        <input v-model="form.scopes" :placeholder="uiText('Scopes')" :class="inputCls" />
         <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-          <input v-model="form.enabled" type="checkbox" /> Enabled
+          <input v-model="form.enabled" type="checkbox" /> {{ uiText('Enabled') }}
         </label>
         <button type="submit" :disabled="busy" :class="btnCls">{{ busy ? 'Saving…' : 'Add provider' }}</button>
       </form>
@@ -58,11 +58,11 @@
 
     <!-- Policy -->
     <section class="space-y-3">
-      <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">Policy</h4>
+      <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Policy') }}</h4>
       <label class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
         <input v-model="cfg.allow_password_fallback" type="checkbox" class="mt-1" @change="saveConfig" />
         <span>
-          Keep email-code sign-in available for users
+          {{ uiText('Keep email-code sign-in available for users') }}
           <span class="block text-xs">
             Unchecked, with at least one provider enabled: users sign in with SSO only. Emailed
             codes stop working on the login page, Workspace, public links, Telegram, WhatsApp, Slack and MCP sign-in.
@@ -76,20 +76,21 @@
         Auto-provision new users from SSO (otherwise the email must be whitelisted)
       </label>
       <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-        Default role for provisioned users
+        {{ uiText('Default role for provisioned users') }}
         <select v-model="cfg.default_role" @change="saveConfig" class="ml-2 text-sm border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700">
           <option value="user">{{ WORKSPACE_ONLY_ROLE_LABEL }}</option>
-          <option value="operator">operator</option>
+          <option value="operator">{{ uiText('operator') }}</option>
           <option value="creator">creator</option>
           <option value="admin">admin</option>
         </select>
       </label>
-      <p class="text-xs text-gray-500 dark:text-gray-400">Admin break-glass password login always remains available.</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Admin break-glass password login always remains available.') }}</p>
     </section>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, onMounted } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from '../../stores/auth'

@@ -11,7 +11,7 @@
     restart, which the one restart banner names.
   -->
   <SettingsSection
-    title="Tool access"
+    :title="uiText('Tool access')"
     description="What this agent may use. One choice sets read-only mode and the tools it can't use, together."
   >
     <div
@@ -25,13 +25,13 @@
         :key="n"
         class="h-[68px] rounded-lg bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none"
       ></div>
-      <span class="sr-only">Loading tool access…</span>
+      <span class="sr-only">{{ uiText('Loading tool access…') }}</span>
     </div>
 
     <LoadFailed
       v-else-if="vs.state === 'failed'"
       dense
-      title="Couldn't load tool access"
+      :title="uiText('Couldn\'t load tool access')"
       message="The agent's tool access could not be read. Try again."
       :detail="loadError"
       :retrying="retrying"
@@ -40,10 +40,10 @@
 
     <form v-else class="px-4 py-3 space-y-3" data-testid="tool-access" @submit.prevent="save">
       <p v-if="isSystem" class="text-[12.5px] text-gray-600 dark:text-gray-400">
-        The system agent's tool access is managed by the platform.
+        {{ uiText('The system agent\'s tool access is managed by the platform.') }}
       </p>
 
-      <div role="radiogroup" aria-label="Tool access profile" class="space-y-2">
+      <div role="radiogroup" :aria-label="uiText('Tool access profile')" class="space-y-2">
         <div
           v-for="p in data.profiles"
           :key="p.id"
@@ -70,7 +70,7 @@
                   class="text-sm font-medium text-gray-900 dark:text-gray-100"
                   :class="isSystem ? '' : 'cursor-pointer'"
                 >{{ p.label }}</label>
-                <BaseBadge v-if="p.id === data.profile" variant="neutral" size="sm">Current</BaseBadge>
+                <BaseBadge v-if="p.id === data.profile" variant="neutral" size="sm">{{ uiText('Current') }}</BaseBadge>
                 <BaseBadge v-if="p.id === data.profile && !data.applied" variant="warning" size="sm">
                   {{ notAppliedLabel }}
                 </BaseBadge>
@@ -91,7 +91,7 @@
                   :disabled="saving"
                   data-testid="tool-access-apply"
                   @click="apply(p.id)"
-                >Apply</BaseButton>
+                >{{ uiText('Apply') }}</BaseButton>
                 <BaseButton
                   v-if="p.id !== 'custom'"
                   variant="ghost"
@@ -99,7 +99,7 @@
                   :disabled="saving"
                   data-testid="tool-access-customize"
                   @click="customize(p)"
-                >Customize</BaseButton>
+                >{{ uiText('Customize') }}</BaseButton>
               </div>
             </div>
           </div>
@@ -117,7 +117,7 @@
                 class="mt-0.5 h-4 w-4 flex-none accent-action-primary-600"
                 data-testid="tool-access-custom-read-only"
               />
-              <span>Read-only: block edits to its code, instructions and config files</span>
+              <span>{{ uiText('Read-only: block edits to its code, instructions and config files') }}</span>
             </label>
             <BaseTextarea
               v-model="draft.tools"
@@ -142,14 +142,15 @@
           :loading="saving"
           loading-label="Saving…"
           data-testid="tool-access-save"
-        >Save</BaseButton>
-        <BaseButton v-if="dirty" variant="ghost" size="sm" :disabled="saving" @click="reset">Cancel</BaseButton>
+        >{{ uiText('Save') }}</BaseButton>
+        <BaseButton v-if="dirty" variant="ghost" size="sm" :disabled="saving" @click="reset">{{ uiText('Cancel') }}</BaseButton>
       </div>
     </form>
   </SettingsSection>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useAgentsStore } from '../../stores/agents'
 import { useAgentRestartStore } from '../../stores/agentRestart'

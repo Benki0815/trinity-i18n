@@ -22,7 +22,7 @@
 -->
 <template>
   <div data-testid="project-needs-you-body">
-    <p v-if="view.state === 'failed'" class="mt-2 text-sm text-gray-600 dark:text-gray-300" data-testid="project-needs-you-failed">Couldn't read your Inbox just now. Your asks are still in the Inbox.</p>
+    <p v-if="view.state === 'failed'" class="mt-2 text-sm text-gray-600 dark:text-gray-300" data-testid="project-needs-you-failed">{{ uiText('Couldn\'t read your Inbox just now. Your asks are still in the Inbox.') }}</p>
     <div
       v-else-if="view.state === 'loading'"
       class="mt-2"
@@ -30,9 +30,9 @@
       data-testid="project-needs-you-loading"
     >
       <SkeletonLoader :count="2" height="1rem" />
-      <span class="sr-only">Loading your asks</span>
+      <span class="sr-only">{{ uiText('Loading your asks') }}</span>
     </div>
-    <p v-else-if="view.state === 'empty'" class="mt-2 text-sm text-gray-600 dark:text-gray-300">Nothing on this project is waiting on you.</p>
+    <p v-else-if="view.state === 'empty'" class="mt-2 text-sm text-gray-600 dark:text-gray-300">{{ uiText('Nothing on this project is waiting on you.') }}</p>
     <ul v-else class="mt-2 space-y-2" data-testid="project-needs-you-rows">
       <li
         v-for="row in rows"
@@ -57,7 +57,7 @@
             class="mt-1"
             :data-testid="`project-ask-collapse-${row.id}`"
             @click="collapse(row)"
-          >Collapse</BaseButton>
+          >{{ uiText('Collapse') }}</BaseButton>
         </template>
         <div
           v-else
@@ -117,7 +117,7 @@
               :class="INBOX_LINK_CLASS"
               class="text-xs"
               :data-testid="`project-ask-inbox-${row.id}`"
-            >Open in Inbox</router-link>
+            >{{ uiText('Open in Inbox') }}</router-link>
           </div>
         </div>
       </li>
@@ -126,6 +126,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, reactive, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

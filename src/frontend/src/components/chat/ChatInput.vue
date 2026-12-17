@@ -93,7 +93,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
         </svg>
         <span class="max-w-[120px] truncate">{{ f.name }}</span>
-        <button type="button" @click="removeFile(idx)" class="ml-0.5 hover:text-status-danger-500 transition-colors" title="Remove">
+        <button type="button" @click="removeFile(idx)" class="ml-0.5 hover:text-status-danger-500 transition-colors" :title="uiText('Remove')">
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -231,6 +231,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, computed } from 'vue'
 import { usePlaybookAutocomplete } from '../../composables/usePlaybookAutocomplete'
 import { useAuthStore } from '../../stores/auth'

@@ -456,9 +456,9 @@ describe('ent#523 — the agent page was dismantled, not dropped', () => {
   })
 
   it('chats, what it can do and reports are in Agent details', () => {
-    expect(DETAILS).toMatch(/>Your chats</)
-    expect(DETAILS).toMatch(/>What it can do</)
-    expect(DETAILS).toMatch(/>Reports</)
+    expect(DETAILS).toMatch(/uiText\('Your chats'\)/)
+    expect(DETAILS).toMatch(/uiText\('What it can do'\)/)
+    expect(DETAILS).toMatch(/uiText\('Reports'\)/)
   })
 
   it('Canvas and Files are NOT duplicated into details — they are rail tabs', () => {

@@ -38,9 +38,9 @@
         class="rounded-xl border border-dashed border-gray-300 dark:border-gray-700 p-6 text-center"
         data-testid="portal-voice-canvas-empty"
       >
-        <p class="text-sm font-medium text-gray-700 dark:text-gray-200">Nothing drawn yet</p>
+        <p class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ uiText('Nothing drawn yet') }}</p>
         <p class="mx-auto mt-1 max-w-md text-xs text-gray-500 dark:text-gray-400">
-          While you talk, the agent can show notes, diagrams, images and tables here. Ask it to.
+          {{ uiText('While you talk, the agent can show notes, diagrams, images and tables here. Ask it to.') }}
         </p>
       </div>
       <CanvasPanel
@@ -54,6 +54,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from '@/stores/auth'

@@ -12,15 +12,15 @@
 <template>
   <BaseCard data-testid="project-runs-waiting">
     <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-      Waiting for your go <span v-if="rows.length" class="tabular-nums">· {{ rows.length }}</span>
+      {{ uiText('Waiting for your go') }} <span v-if="rows.length" class="tabular-nums">· {{ rows.length }}</span>
     </h2>
 
     <SkeletonLoader v-if="view.state === 'loading'" :count="2" height="2.25rem" gap="0.5rem" class="mt-2" />
-    <LoadFailed v-else-if="view.state === 'failed'" title="Couldn't load the runs waiting" :message="error" dense @retry="load" />
+    <LoadFailed v-else-if="view.state === 'failed'" :title="uiText('Couldn\'t load the runs waiting')" :message="error" dense @retry="load" />
     <template v-else>
       <InlineError v-if="view.stale" :message="error" @dismiss="load" />
       <p v-if="view.state === 'empty'" class="mt-2 text-sm text-gray-600 dark:text-gray-300" data-testid="project-runs-waiting-empty">
-        Nothing is waiting for your go.
+        {{ uiText('Nothing is waiting for your go.') }}
       </p>
       <ul v-else class="mt-2 max-h-72 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-750">
         <li v-for="r in rows" :key="r.id" class="flex items-center gap-3 py-2 text-sm" :data-testid="`project-run-waiting-${r.id}`">
@@ -71,6 +71,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseCard from '@/components/base/BaseCard.vue'

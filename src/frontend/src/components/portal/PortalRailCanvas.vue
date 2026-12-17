@@ -22,7 +22,7 @@
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load canvases"
+      :title="uiText('Couldn\'t load canvases')"
       :message="feeds.error || 'The canvases for this chat could not be read.'"
       :retrying="feeds.loading"
       @retry="feeds.refresh()"
@@ -68,6 +68,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { usePortalRailFeedsStore } from '@/stores/portalRailFeeds'
 import { useClientPortalStore } from '@/stores/clientPortal'

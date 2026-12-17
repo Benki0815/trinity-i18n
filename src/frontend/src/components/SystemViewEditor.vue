@@ -36,21 +36,21 @@
             required
             maxlength="100"
             class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="e.g., Due Diligence Team"
+            :placeholder="uiText('e.g., Due Diligence Team')"
           />
         </div>
 
         <!-- Description -->
         <div>
           <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Description
+            {{ uiText('Description') }}
           </label>
           <input
             v-model="form.description"
             type="text"
             maxlength="200"
             class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Optional description"
+            :placeholder="uiText('Optional description')"
           />
         </div>
 
@@ -59,7 +59,7 @@
           <!-- Icon -->
           <div class="flex-1">
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Icon
+              {{ uiText('Icon') }}
             </label>
             <div class="flex flex-wrap gap-2">
               <button
@@ -82,7 +82,7 @@
           <!-- Color -->
           <div class="w-32">
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Color
+              {{ uiText('Color') }}
             </label>
             <div class="flex flex-wrap gap-2">
               <button
@@ -103,7 +103,7 @@
         <!-- Filter Tags -->
         <div>
           <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Filter Tags *
+            {{ uiText('Filter Tags *') }}
           </label>
           <div class="space-y-2">
             <!-- Tag Input -->
@@ -113,14 +113,14 @@
                 type="text"
                 @keydown.enter.prevent="addTag"
                 class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Type a tag and press Enter"
+                :placeholder="uiText('Type a tag and press Enter')"
               />
               <button
                 type="button"
                 @click="addTag"
                 class="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
               >
-                Add
+                {{ uiText('Add') }}
               </button>
             </div>
 
@@ -133,12 +133,12 @@
               class="flex items-center gap-2 text-xs text-status-danger-600 dark:text-status-danger-400"
               role="status"
             >
-              <span>Couldn't load existing tags — you can still type one above.</span>
+              <span>{{ uiText('Couldn\'t load existing tags — you can still type one above.') }}</span>
               <button
                 type="button"
                 class="font-medium underline hover:no-underline"
                 @click="fetchAvailableTags"
-              >Try again</button>
+              >{{ uiText('Try again') }}</button>
             </div>
 
             <!-- Available Tags -->
@@ -175,7 +175,7 @@
               </span>
             </div>
             <p v-else class="text-xs text-gray-500 dark:text-gray-400">
-              Add at least one tag to filter agents
+              {{ uiText('Add at least one tag to filter agents') }}
             </p>
           </div>
         </div>
@@ -184,10 +184,10 @@
         <div class="flex items-center justify-between py-2">
           <div>
             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Share with all users
+              {{ uiText('Share with all users') }}
             </label>
             <p class="text-xs text-gray-500 dark:text-gray-400">
-              Make this view visible to everyone
+              {{ uiText('Make this view visible to everyone') }}
             </p>
           </div>
           <button
@@ -220,7 +220,7 @@
             @click="handleDelete"
             class="px-4 py-2 text-sm text-status-danger-600 dark:text-status-danger-400 hover:bg-status-danger-50 dark:hover:bg-status-danger-900/20 rounded transition-colors"
           >
-            Delete
+            {{ uiText('Delete') }}
           </button>
           <div v-else></div>
 
@@ -230,7 +230,7 @@
               @click="close"
               class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
             >
-              Cancel
+              {{ uiText('Cancel') }}
             </button>
             <button
               type="submit"
@@ -246,7 +246,7 @@
     <ConfirmDialog
       :visible="confirmDelete"
       variant="danger"
-      title="Delete system view"
+      :title="uiText('Delete system view')"
       :message="`Delete “${props.editingView?.name}”? The view and its saved tag filter are removed. Agents and tags are not affected.`"
       confirm-text="Delete view"
       cancel-text="Keep view"
@@ -257,6 +257,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import BaseModal from './base/BaseModal.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import { ref, reactive, computed, watch, onMounted } from 'vue'

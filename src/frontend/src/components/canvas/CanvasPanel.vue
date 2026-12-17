@@ -13,7 +13,7 @@
         v-if="empty.action === 'chat'"
         class="mt-3 rounded-lg bg-action-primary-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-action-primary-700"
         @click="$emit('start-chat')"
-      >Start a chat</button>
+      >{{ uiText('Start a chat') }}</button>
     </div>
 
     <template v-else>
@@ -44,8 +44,8 @@
           v-if="showSearch"
           v-model="query"
           type="search"
-          placeholder="Search…"
-          aria-label="Search canvases"
+          :placeholder="uiText('Search…')"
+          :aria-label="uiText('Search canvases')"
           data-testid="canvas-search"
           class="h-9 w-24 shrink-0 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-2.5 text-xs"
         />
@@ -109,10 +109,10 @@
               <button
                 class="shrink-0 rounded px-1 text-xs text-status-danger-600 hover:bg-status-danger-50 dark:hover:bg-status-danger-500/16"
                 :disabled="busy"
-                title="Delete this canvas"
+                :title="uiText('Delete this canvas')"
                 :data-canvas-delete="c.canvas_id"
                 @click="removeOne(c)"
-              >Delete</button>
+              >{{ uiText('Delete') }}</button>
             </li>
           </ul>
 
@@ -131,7 +131,7 @@
               :disabled="busy"
               data-testid="canvas-bulk-delete"
               @click="removeSelected"
-            >Delete selected</button>
+            >{{ uiText('Delete selected') }}</button>
           </div>
         </div>
       </div>
@@ -169,7 +169,7 @@
             class="shrink-0 rounded-lg border border-gray-300 px-2 py-0.5 text-[11px] font-medium hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800 print:hidden"
             data-testid="canvas-share-open"
             @click="openShare"
-          >Share</button>
+          >{{ uiText('Share') }}</button>
           <!-- Two facts, never a verdict (#2734): when this canvas was written
                and when the agent last finished a run, both measured against one
                clock. Trinity draws no conclusion from them — a derived
@@ -187,7 +187,7 @@
         <!-- The share dialog. The wider reach names what it means AT the point
              of choosing (AC #2), not behind a warning nobody opens. -->
         <div v-if="shareOpen" class="border-b border-gray-200 px-4 py-3 dark:border-gray-800 print:hidden" data-testid="canvas-share-panel">
-          <p class="text-xs font-semibold">Share this canvas</p>
+          <p class="text-xs font-semibold">{{ uiText('Share this canvas') }}</p>
           <label v-for="opt in shareScopes" :key="opt.scope" class="mt-2 flex items-start gap-2 text-xs">
             <input type="radio" :value="opt.scope" v-model="shareScope" :data-share-scope="opt.scope" class="mt-0.5" />
             <span>
@@ -198,15 +198,15 @@
           </label>
           <div class="mt-3 flex items-center gap-2">
             <button class="rounded-lg bg-action-primary-600 px-2.5 py-1 text-xs font-medium text-white disabled:opacity-50"
-                    :disabled="busy" data-testid="canvas-share-create" @click="createShare">Create link</button>
-            <button class="text-xs underline" @click="shareOpen = false">Close</button>
+                    :disabled="busy" data-testid="canvas-share-create" @click="createShare">{{ uiText('Create link') }}</button>
+            <button class="text-xs underline" @click="shareOpen = false">{{ uiText('Close') }}</button>
           </div>
 
           <ul v-if="shares.length" class="mt-3 space-y-1" data-testid="canvas-share-list">
             <li v-for="sh in shares" :key="sh.id" class="flex items-center gap-2 text-[11px]">
               <span class="min-w-0 flex-1 truncate">{{ summarize(sh) }}</span>
               <button class="underline" :data-share-copy="sh.id" @click="copyShare(sh)">Copy</button>
-              <button class="text-status-danger-600 underline" :data-share-revoke="sh.id" @click="revokeShare(sh)">Revoke</button>
+              <button class="text-status-danger-600 underline" :data-share-revoke="sh.id" @click="revokeShare(sh)">{{ uiText('Revoke') }}</button>
             </li>
           </ul>
           <p v-if="shareNote" class="mt-2 text-[11px] text-gray-500 dark:text-gray-400" data-testid="canvas-share-note">{{ shareNote }}</p>
@@ -238,7 +238,7 @@
           <p
             v-else-if="!blocks.length"
             class="text-xs text-gray-500 dark:text-gray-400"
-          >This canvas is empty.</p>
+          >{{ uiText('This canvas is empty.') }}</p>
           <template v-else>
             <div
               v-if="placement"
@@ -273,6 +273,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import BaseSelect from '../base/BaseSelect.vue'
 import BaseButton from '../base/BaseButton.vue'

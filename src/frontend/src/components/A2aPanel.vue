@@ -1,9 +1,9 @@
 <template>
   <div>
-    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Expose via A2A</h3>
+    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Expose via A2A') }}</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-      Make this agent reachable over the open
-      <a href="https://a2a-protocol.org" target="_blank" rel="noopener" class="text-action-primary-600 hover:underline">A2A protocol</a>
+      {{ uiText('Make this agent reachable over the open') }}
+      <a href="https://a2a-protocol.org" target="_blank" rel="noopener" class="text-action-primary-600 hover:underline">{{ uiText('A2A protocol') }}</a>
       so external orchestrators (Google ADK, LangChain, Bedrock, another Trinity) can discover its
       Agent Card and task it. Callers authenticate with a Trinity MCP API key; only identities you
       allow-list below may task it.
@@ -39,17 +39,16 @@
       class="mt-4 p-4 rounded-lg bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400"
     >
       While off, the public routes return <code class="font-mono text-xs">404</code> — the agent is
-      invisible to the A2A ecosystem. Toggle <span class="font-medium">Expose over A2A</span> above to
+      invisible to the A2A ecosystem. Toggle <span class="font-medium">{{ uiText('Expose over A2A') }}</span> above to
       publish its card and start accepting tasks.
     </div>
 
     <template v-else>
       <!-- Agent Card URL (one-click copy, #1575 idiom) -->
       <div class="mt-5 pt-5 border-t border-gray-200 dark:border-gray-700">
-        <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">Agent Card URL</h4>
+        <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ uiText('Agent Card URL') }}</h4>
         <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">
-          Give this discovery URL to an external A2A client — its SDK fetches the card, then tasks the
-          agent over JSON-RPC. Auth is a Trinity MCP API key as a Bearer token.
+          {{ uiText('Give this discovery URL to an external A2A client — its SDK fetches the card, then tasks the\n          agent over JSON-RPC. Auth is a Trinity MCP API key as a Bearer token.') }}
         </p>
         <div class="flex items-center gap-2">
           <code class="flex-1 font-mono text-xs bg-gray-100 dark:bg-gray-800 px-2 py-1.5 rounded overflow-x-auto whitespace-nowrap">{{ cardUrl }}</code>
@@ -70,21 +69,21 @@
       <!-- Advertised skills (ent#180: curated) -->
       <div class="mt-5 pt-5 border-t border-gray-200 dark:border-gray-700">
         <div class="flex items-center justify-between mb-1">
-          <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Advertised skills</h4>
+          <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Advertised skills') }}</h4>
           <button
             v-if="!skillsEditing && capabilities.length"
             @click="startEditSkills"
             class="text-xs text-action-primary-600 dark:text-action-primary-400 hover:underline"
-          >Choose…</button>
+          >{{ uiText('Choose…') }}</button>
         </div>
         <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">
-          What an external caller sees on the card. Hiding a skill stops it being
-          <em>advertised</em> — it does not stop a caller asking for it, since A2A messages are free-form text.
+          {{ uiText('What an external caller sees on the card. Hiding a skill stops it being') }}
+          <em>{{ uiText('advertised') }}</em> — it does not stop a caller asking for it, since A2A messages are free-form text.
         </p>
 
         <!-- read view -->
         <template v-if="!skillsEditing">
-          <div v-if="cardLoading" class="text-sm text-gray-500 dark:text-gray-400">Loading card…</div>
+          <div v-if="cardLoading" class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading card…') }}</div>
           <div v-else-if="skills.length" class="flex flex-wrap gap-2">
             <span
               v-for="s in skills"
@@ -93,10 +92,10 @@
             >{{ s.name || s.id }}</span>
           </div>
           <div v-else-if="config.curated_skills && !config.curated_skills.length" class="text-sm text-gray-500 dark:text-gray-400">
-            Nothing advertised — the card lists no skills by your choice.
+            {{ uiText('Nothing advertised — the card lists no skills by your choice.') }}
           </div>
           <div v-else class="text-sm text-gray-500 dark:text-gray-400">
-            No skills advertised — the agent's template declares no capabilities.
+            {{ uiText('No skills advertised — the agent\'s template declares no capabilities.') }}
           </div>
           <p v-if="!config.curated_skills && capabilities.length" class="mt-2 text-xs text-gray-500 dark:text-gray-400">
             Advertising all {{ capabilities.length }} capabilities (default).
@@ -127,11 +126,11 @@
               @click="saveSkills"
               :disabled="busy"
               class="px-3 py-1 text-xs rounded bg-action-primary-600 text-white hover:bg-action-primary-700 disabled:opacity-50"
-            >Save</button>
+            >{{ uiText('Save') }}</button>
             <button
               @click="skillsEditing = false"
               class="px-3 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300"
-            >Cancel</button>
+            >{{ uiText('Cancel') }}</button>
             <button
               v-if="config.curated_skills"
               @click="clearSkillCuration"
@@ -171,7 +170,7 @@
               @click="removeIdentity(id)"
               :disabled="busy"
               class="text-status-danger-600 hover:text-status-danger-700 text-xs font-medium disabled:opacity-50 shrink-0"
-            >Remove</button>
+            >{{ uiText('Remove') }}</button>
           </div>
         </div>
         <div v-else class="text-sm text-gray-500 dark:text-gray-400 mb-3">
@@ -193,7 +192,7 @@
             type="submit"
             :disabled="busy || !newIdentity"
             class="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50 self-start"
-          >Add</button>
+          >{{ uiText('Add') }}</button>
         </form>
       </div>
     </template>
@@ -237,7 +236,7 @@
               @click="removeEndpoint(ep.id)"
               :disabled="busy"
               class="text-status-danger-600 hover:text-status-danger-700 text-xs font-medium disabled:opacity-50"
-            >Remove</button>
+            >{{ uiText('Remove') }}</button>
           </div>
         </div>
       </div>
@@ -246,6 +245,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { useRole } from '../composables/useRole'

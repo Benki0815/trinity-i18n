@@ -19,12 +19,12 @@
   <div data-testid="inbox-pane-room">
     <div v-if="view.state === 'loading'" class="space-y-3" aria-busy="true" data-testid="inbox-pane-room-loading">
       <div v-for="i in 3" :key="i" class="animate-pulse motion-reduce:animate-none h-12 rounded-lg bg-gray-100 dark:bg-gray-800/60"></div>
-      <span class="sr-only">Loading this chat…</span>
+      <span class="sr-only">{{ uiText('Loading this chat…') }}</span>
     </div>
     <LoadFailed
       v-else-if="view.state === 'failed'"
       dense
-      title="Couldn't load this chat"
+      :title="uiText('Couldn\'t load this chat')"
       message="The chat is still there — try again, or open it."
       :retrying="busy"
       data-testid="inbox-pane-room-failed"
@@ -35,7 +35,7 @@
       class="text-sm text-gray-600 dark:text-gray-300"
       data-testid="inbox-pane-room-partial"
     >
-      This chat is too long to show here, so it stays unread —
+      {{ uiText('This chat is too long to show here, so it stays unread —') }}
       <button type="button" class="text-action-primary-600 dark:text-action-primary-400 hover:underline" @click="$emit('open-chat')">open it to read the new messages</button>.
     </p>
     <template v-else>
@@ -45,7 +45,7 @@
         data-testid="inbox-pane-earlier"
       >
         {{ windowed.earlier }} earlier {{ windowed.earlier === 1 ? 'arrival' : 'arrivals' }} —
-        <button type="button" class="text-action-primary-600 dark:text-action-primary-400 hover:underline" @click="$emit('open-chat')">Open in chat</button>
+        <button type="button" class="text-action-primary-600 dark:text-action-primary-400 hover:underline" @click="$emit('open-chat')">{{ uiText('Open in chat') }}</button>
       </p>
       <section v-for="run in runs" :key="run.key" class="mb-4" data-testid="inbox-pane-run">
         <template v-if="run.role === 'system'">
@@ -91,6 +91,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, ref, watch } from 'vue'
 import LoadFailed from '@/components/LoadFailed.vue'
 import PortalAvatar from './PortalAvatar.vue'

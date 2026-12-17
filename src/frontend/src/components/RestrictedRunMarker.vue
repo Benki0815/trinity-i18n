@@ -12,7 +12,7 @@
     size="sm"
     :title="sentence"
     :data-testid="testid"
-  >ran without shell</BaseBadge>
+  >{{ uiText('ran without shell') }}</BaseBadge>
   <p
     v-else-if="record"
     class="flex items-start gap-1.5 text-[12.5px] text-status-warning-700 dark:text-status-warning-400"
@@ -27,6 +27,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import BaseBadge from './base/BaseBadge.vue'
 import { restrictedTurnOf, restrictedRunSentence } from '../utils/scheduleRunTier'

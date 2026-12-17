@@ -11,7 +11,7 @@
     </div>
 
     <div class="flex-1 min-h-0 overflow-y-auto p-2 space-y-1">
-      <div v-if="loading && !rooms.length" class="px-2 py-8 text-center text-xs text-gray-400">Loading…</div>
+      <div v-if="loading && !rooms.length" class="px-2 py-8 text-center text-xs text-gray-400">{{ uiText('Loading…') }}</div>
 
       <!-- empty state: explainer + CTA -->
       <div v-else-if="!rooms.length" class="px-3 py-10 text-center">
@@ -54,6 +54,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   rooms: { type: Array, default: () => [] },
   loading: { type: Boolean, default: false },

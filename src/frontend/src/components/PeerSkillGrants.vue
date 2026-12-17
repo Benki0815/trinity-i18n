@@ -9,9 +9,9 @@
     notice: an edge that used to reach a library skill shows it "Not granted".
   -->
   <section class="mt-8" data-testid="peer-skill-grants">
-    <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Library skills on agents this agent can call</h4>
+    <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Library skills on agents this agent can call') }}</h4>
     <p class="mt-1 mb-3 text-sm text-gray-600 dark:text-gray-400">
-      This agent can run the skills an agent declares itself. A skill assigned from the skills library needs a grant per skill.
+      {{ uiText('This agent can run the skills an agent declares itself. A skill assigned from the skills library needs a grant per skill.') }}
     </p>
 
     <div v-if="view.state === 'loading'" class="h-16 rounded-lg bg-gray-100 dark:bg-gray-750 animate-pulse" aria-hidden="true"></div>
@@ -19,7 +19,7 @@
     <LoadFailed
       v-else-if="view.state === 'failed'"
       dense
-      title="Couldn't load library skills"
+      :title="uiText('Couldn\'t load library skills')"
       message="The permission edges above still apply. Try again."
       :detail="errorText"
       :retrying="loading"
@@ -27,7 +27,7 @@
     />
 
     <p v-else-if="view.state === 'empty'" class="text-sm text-gray-600 dark:text-gray-400" data-testid="peer-skill-grants-empty">
-      None of the agents this agent can call holds a library skill, so there is nothing to grant.
+      {{ uiText('None of the agents this agent can call holds a library skill, so there is nothing to grant.') }}
     </p>
 
     <ul v-else class="space-y-3">
@@ -38,7 +38,7 @@
       >
         <div class="flex items-center justify-between gap-3">
           <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ t.target }}</span>
-          <BaseBadge v-if="t.spawned" size="sm" variant="info">Spawned by this agent: every skill runs</BaseBadge>
+          <BaseBadge v-if="t.spawned" size="sm" variant="info">{{ uiText('Spawned by this agent: every skill runs') }}</BaseBadge>
           <BaseBadge v-else-if="t.not_granted" size="sm" variant="warning">{{ t.not_granted }} not granted</BaseBadge>
         </div>
         <ul class="mt-2 divide-y divide-gray-200 dark:divide-gray-750">
@@ -50,7 +50,7 @@
           >
             <div class="min-w-0 flex items-center gap-2">
               <span class="text-sm font-mono text-gray-900 dark:text-gray-100 truncate" :title="s.name">{{ s.name }}</span>
-              <BaseBadge v-if="!s.individual" size="sm">via skill set</BaseBadge>
+              <BaseBadge v-if="!s.individual" size="sm">{{ uiText('via skill set') }}</BaseBadge>
               <span
                 v-if="s.last_used_at"
                 class="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap"
@@ -87,6 +87,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import BaseBadge from './base/BaseBadge.vue'
 import BaseToggle from './base/BaseToggle.vue'

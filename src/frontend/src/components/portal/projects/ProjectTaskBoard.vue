@@ -63,7 +63,7 @@
           :data-testid="`board-empty-${col.key}`"
         >
           <span>{{ col.first ? 'Nothing active. Add a task, or ask an agent on the project to break the goal into tasks.' : `Nothing ${col.label.toLowerCase()}.` }}</span>
-          <BaseButton v-if="col.first && canCreate" size="sm" variant="ghost" data-testid="board-new-task" @click="$emit('new')">New task</BaseButton>
+          <BaseButton v-if="col.first && canCreate" size="sm" variant="ghost" data-testid="board-new-task" @click="$emit('new')">{{ uiText('New task') }}</BaseButton>
         </div>
 
         <BoundedRegion v-else :label="`${col.label} tasks`" :fill="false" class="max-h-[34rem] self-start rounded-md">
@@ -87,9 +87,9 @@
                 <span class="font-mono tabular-nums text-gray-500 dark:text-gray-400">{{ c.id }}</span>
                 <BaseBadge v-if="c.p1" size="sm" variant="urgent">P1</BaseBadge>
                 <BaseBadge v-if="c.flag" size="sm" :variant="c.flag.variant" :data-testid="`board-flag-${c.id}`">{{ c.flag.label }}</BaseBadge>
-                <BaseBadge v-if="c.unclaimed" size="sm" variant="warning" :data-testid="`board-unclaimed-${c.id}`">Done without a done claim</BaseBadge>
+                <BaseBadge v-if="c.unclaimed" size="sm" variant="warning" :data-testid="`board-unclaimed-${c.id}`">{{ uiText('Done without a done claim') }}</BaseBadge>
                 <span class="flex-1"></span>
-                <span v-if="c.saving" class="font-medium text-status-info-700 dark:text-status-info-400" :data-testid="`board-saving-${c.id}`">Saving…</span>
+                <span v-if="c.saving" class="font-medium text-status-info-700 dark:text-status-info-400" :data-testid="`board-saving-${c.id}`">{{ uiText('Saving…') }}</span>
                 <span v-else-if="armed && armed.id === c.id" class="font-medium text-action-primary-700 dark:text-action-primary-300">→ {{ labelOf(armed.to) }} · Enter</span>
                 <button
                   v-if="movable(c) && actions(c).length"
@@ -140,7 +140,7 @@
                   <span class="flex h-4 w-4 flex-none items-center justify-center rounded border border-gray-300 bg-gray-100 text-[10px] font-semibold text-gray-600 dark:border-gray-600 dark:bg-gray-750 dark:text-gray-300" aria-hidden="true">{{ initial(c.agent) }}</span>
                   <span class="max-w-[9rem] truncate">{{ c.agent }}</span>
                 </span>
-                <span v-if="!c.owner && !c.agent" class="text-gray-500 dark:text-gray-400">Unassigned</span>
+                <span v-if="!c.owner && !c.agent" class="text-gray-500 dark:text-gray-400">{{ uiText('Unassigned') }}</span>
                 <span class="flex-1"></span>
                 <span v-if="c.updatedAt" class="tabular-nums text-gray-500 dark:text-gray-400" :title="`Last changed ${formatLocalDateTime(c.updatedAt)}`">{{ age(c.updatedAt) }}</span>
               </div>
@@ -157,7 +157,7 @@
                   :data-testid="`board-confirm-${c.id}`"
                   @keydown.stop
                   @click="$emit('confirm', c.id)"
-                >Confirm</BaseButton>
+                >{{ uiText('Confirm') }}</BaseButton>
               </div>
             </li>
           </ul>
@@ -167,11 +167,12 @@
         </BoundedRegion>
       </section>
     </div>
-    <p :id="`${uid}-keys`" class="sr-only">Press Left or Right to pick a column, Enter to move the task there, Escape to cancel.</p>
+    <p :id="`${uid}-keys`" class="sr-only">{{ uiText('Press Left or Right to pick a column, Enter to move the task there, Escape to cancel.') }}</p>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, onBeforeUpdate, onMounted, onUpdated, ref, useId, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

@@ -12,9 +12,9 @@
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <form class="space-y-4" data-testid="project-health-form" @submit.prevent="submit">
-      <h2 id="project-health-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">How is it going?</h2>
+      <h2 id="project-health-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('How is it going?') }}</h2>
       <fieldset>
-        <legend class="sr-only">Health</legend>
+        <legend class="sr-only">{{ uiText('Health') }}</legend>
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <label
             v-for="s in HEALTH_STATES"
@@ -39,7 +39,7 @@
       />
       <InlineError v-if="submitError" :message="submitError" @dismiss="submitError = ''" />
       <div class="flex justify-end gap-2">
-        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">Cancel</BaseButton>
+        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ uiText('Cancel') }}</BaseButton>
         <BaseButton type="submit" :loading="saving" loading-label="Saving…" :disabled="note.length > NOTE_MAX" data-testid="project-health-save">Save</BaseButton>
       </div>
     </form>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch } from 'vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'

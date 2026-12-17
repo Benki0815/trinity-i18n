@@ -18,7 +18,7 @@
       v-else-if="!failed && image.kind === 'path' && agentName"
       class="h-40 w-full max-w-md animate-pulse rounded-lg bg-gray-100 motion-reduce:animate-none dark:bg-gray-800"
       aria-busy="true"
-    ><span class="sr-only">Loading image…</span></div>
+    ><span class="sr-only">{{ uiText('Loading image…') }}</span></div>
 
     <!-- Honest, not broken: say what the image is and why it is not here. -->
     <p v-else class="rounded-lg border border-dashed border-gray-300 px-3 py-2 text-xs text-gray-600 dark:border-gray-700 dark:text-gray-300">
@@ -39,6 +39,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Image for canvas `image` blocks (ent#536, the #979 rule).
  *

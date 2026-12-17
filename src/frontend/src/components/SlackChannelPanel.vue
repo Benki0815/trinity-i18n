@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Slack Channel</h3>
+    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Slack Channel') }}</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
       Bind this agent to a Slack channel so users can interact via @mentions.
     </p>
@@ -16,7 +16,7 @@
 
     <!-- Access Denied -->
     <div v-else-if="accessDenied" class="text-sm text-gray-500 dark:text-gray-400">
-      Only the agent owner can manage Slack channel bindings.
+      {{ uiText('Only the agent owner can manage Slack channel bindings.') }}
     </div>
 
     <!-- Bound State -->
@@ -41,7 +41,7 @@
             :title="dmDefaultTooltip"
           >
             <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-            DM default
+            {{ uiText('DM default') }}
           </span>
           <button
             v-else
@@ -68,7 +68,7 @@
       <div class="mt-4 flex items-start justify-between gap-3 pt-3 border-t border-gray-200 dark:border-gray-700">
         <div class="min-w-0">
           <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-            Allow proactive messages
+            {{ uiText('Allow proactive messages') }}
           </div>
           <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
             Lets this agent post to #{{ channel.channel_name }} without being asked first
@@ -121,6 +121,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import axios from 'axios'
 import VoiceChannelToggle from './VoiceChannelToggle.vue'

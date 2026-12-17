@@ -3,9 +3,9 @@
     <!-- Header -->
     <div class="flex items-center justify-between">
       <div>
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white">Public Links</h3>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Public Links') }}</h3>
         <p class="text-sm text-gray-500 dark:text-gray-400">
-          Generate shareable links that allow anyone to chat with this agent.
+          {{ uiText('Generate shareable links that allow anyone to chat with this agent.') }}
         </p>
       </div>
       <button
@@ -15,7 +15,7 @@
         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        Create Link
+        {{ uiText('Create Link') }}
       </button>
     </div>
 
@@ -30,12 +30,12 @@
     <!-- Loading state -->
     <div v-if="view.state === 'loading'" class="text-center py-8">
       <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-action-primary-500 mx-auto"></div>
-      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Loading links...</p>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading links...') }}</p>
     </div>
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load public links"
+      :title="uiText('Couldn\'t load public links')"
       message="The link list failed to load. Your links are unchanged. Try again."
       :detail="loadError"
       @retry="loadLinks"
@@ -46,8 +46,8 @@
       <svg class="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
       </svg>
-      <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">No public links</h3>
-      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Create a link to share this agent with others.</p>
+      <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ uiText('No public links') }}</h3>
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ uiText('Create a link to share this agent with others.') }}</p>
       <button
         @click="showCreateModal = true"
         class="mt-4 inline-flex items-center px-3 py-2 text-sm font-medium text-action-primary-600 dark:text-action-primary-400 hover:text-action-primary-700 dark:hover:text-action-primary-300"
@@ -55,7 +55,7 @@
         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        Create your first link
+        {{ uiText('Create your first link') }}
       </button>
     </div>
 
@@ -93,7 +93,7 @@
               <button
                 @click="copyLink(link)"
                 class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
-                title="Copy link"
+                :title="uiText('Copy link')"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -139,7 +139,7 @@
                     class="inline-flex items-center px-2 py-1 text-xs font-medium text-action-primary-600 dark:text-action-primary-400 hover:text-action-primary-700 dark:hover:text-action-primary-300 disabled:opacity-50"
                   >
                     <span v-if="slackLoading[link.id]">Connecting...</span>
-                    <span v-else>Connect Slack</span>
+                    <span v-else>{{ uiText('Connect Slack') }}</span>
                   </button>
                 </div>
 
@@ -166,7 +166,7 @@
                     @click="disconnectSlack(link)"
                     :disabled="slackLoading[link.id]"
                     class="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-50"
-                    title="Disconnect Slack"
+                    :title="uiText('Disconnect Slack')"
                   >
                     <svg class="w-3.5 h-3.5 text-status-danger-400 hover:text-status-danger-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -199,7 +199,7 @@
             <button
               @click="editLink(link)"
               class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
-              title="Edit link"
+              :title="uiText('Edit link')"
             >
               <svg class="w-4 h-4 text-gray-400 hover:text-action-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -209,7 +209,7 @@
               @click="confirmDelete(link)"
               :disabled="actionLoading === link.id"
               class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-50"
-              title="Delete link"
+              :title="uiText('Delete link')"
             >
               <svg class="w-4 h-4 text-gray-400 hover:text-status-danger-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -243,7 +243,7 @@
                   <input
                     v-model="formData.name"
                     type="text"
-                    placeholder="e.g., Customer Support Demo"
+                    :placeholder="uiText('e.g., Customer Support Demo')"
                     class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-action-primary-500 focus:border-action-primary-500"
                   />
                 </div>
@@ -251,8 +251,8 @@
 
                 <!-- Access policy notice (email verification / open access is managed at the agent level, #311) -->
                 <p class="text-xs text-gray-500 dark:text-gray-400">
-                  Email verification and allow-list are controlled by the agent's
-                  <span class="font-medium">Channel Access Policy</span> above —
+                  {{ uiText('Email verification and allow-list are controlled by the agent\'s') }}
+                  <span class="font-medium">{{ uiText('Channel Access Policy') }}</span> above —
                   the same policy applies across web, Telegram, and Slack.
                 </p>
 
@@ -277,7 +277,7 @@
                     class="h-4 w-4 text-action-primary-600 focus:ring-action-primary-500 border-gray-300 dark:border-gray-600 rounded"
                   />
                   <label for="enabled" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
-                    Link enabled
+                    {{ uiText('Link enabled') }}
                   </label>
                 </div>
               </div>
@@ -294,7 +294,7 @@
                 @click="closeModal"
                 class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
               >
-                Cancel
+                {{ uiText('Cancel') }}
               </button>
               <button
                 type="submit"
@@ -332,9 +332,9 @@
                 </svg>
               </div>
               <div class="ml-3">
-                <h3 class="text-lg font-medium text-gray-900 dark:text-white">Delete Link</h3>
+                <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Delete Link') }}</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                  Are you sure you want to delete this link? All sessions will be invalidated.
+                  {{ uiText('Are you sure you want to delete this link? All sessions will be invalidated.') }}
                 </p>
               </div>
             </div>
@@ -346,14 +346,14 @@
               @click="deletingLink = null"
               class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
             >
-              Cancel
+              {{ uiText('Cancel') }}
             </button>
             <button
               @click="deleteLink"
               :disabled="actionLoading === deletingLink?.id"
               class="px-4 py-2 text-sm font-medium text-white bg-status-danger-600 hover:bg-status-danger-700 rounded-md disabled:bg-status-danger-400"
             >
-              Delete
+              {{ uiText('Delete') }}
             </button>
           </div>
         </div>
@@ -365,13 +365,14 @@
       v-if="copyNotification"
       class="fixed bottom-4 right-4 px-4 py-2 bg-status-success-600 text-white rounded-lg shadow-lg text-sm z-50"
     >
-      <span v-if="copyNotification === 'slack-connected'">Slack workspace connected successfully!</span>
-      <span v-else>Link copied!</span>
+      <span v-if="copyNotification === 'slack-connected'">{{ uiText('Slack workspace connected successfully!') }}</span>
+      <span v-else>{{ uiText('Link copied!') }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from '../stores/auth'

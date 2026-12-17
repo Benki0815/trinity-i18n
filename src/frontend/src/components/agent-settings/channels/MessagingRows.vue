@@ -1,5 +1,5 @@
 <template>
-  <SettingsSection title="Messaging" description="One row per channel. Connection, behaviour and identity are set in its dialog.">
+  <SettingsSection :title="uiText('Messaging')" description="One row per channel. Connection, behaviour and identity are set in its dialog.">
     <ChannelConfigRow
       title="Slack"
       :agent-name="agentName"
@@ -60,6 +60,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import { useEnterpriseStore } from '../../../stores/enterprise'
 import { useSessionsStore } from '../../../stores/sessions'

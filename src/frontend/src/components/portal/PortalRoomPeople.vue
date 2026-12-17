@@ -11,13 +11,13 @@
   <div
     class="shrink-0 border-b border-gray-200 dark:border-gray-750 bg-gray-50 dark:bg-gray-900 px-4 py-3"
     role="region"
-    aria-label="People in this room"
+    :aria-label="uiText('People in this room')"
     data-testid="room-people"
     @keydown.esc.stop="emit('close')"
   >
     <div class="flex items-center justify-between mb-2">
-      <p class="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-300">People in this room</p>
-      <BaseButton variant="ghost" size="sm" aria-label="Close people panel" title="Close (Esc)" data-testid="room-people-close" @click="emit('close')">
+      <p class="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-300">{{ uiText('People in this room') }}</p>
+      <BaseButton variant="ghost" size="sm" :aria-label="uiText('Close people panel')" title="Close (Esc)" data-testid="room-people-close" @click="emit('close')">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
       </BaseButton>
     </div>
@@ -35,7 +35,7 @@
           </p>
           <p class="text-xs text-gray-600 dark:text-gray-400 truncate">
             <template v-if="p.left_at">
-              Left <span :title="formatLocalDateTime(p.left_at)">{{ formatRelativeTime(p.left_at) }}</span>
+              {{ uiText('Left') }} <span :title="formatLocalDateTime(p.left_at)">{{ formatRelativeTime(p.left_at) }}</span>
             </template>
             <template v-else>{{ roleLabel(p) }}</template>
           </p>
@@ -55,7 +55,7 @@
             size="sm"
             :data-testid="`room-person-remove-${p.identity}`"
             @click="confirmRemove = p"
-          >Remove</BaseButton>
+          >{{ uiText('Remove') }}</BaseButton>
         </template>
       </li>
     </ul>
@@ -89,7 +89,7 @@
             loading-label="Adding…"
             :data-testid="`room-seat-${c.username}`"
             @click="seat(c)"
-          >Add</BaseButton>
+          >{{ uiText('Add') }}</BaseButton>
         </li>
       </ul>
       <p v-else-if="searched && query.trim()" class="mt-2 text-xs text-gray-600 dark:text-gray-400">
@@ -129,6 +129,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import { useClientPortalStore } from '../../stores/clientPortal'
 import BaseButton from '../base/BaseButton.vue'

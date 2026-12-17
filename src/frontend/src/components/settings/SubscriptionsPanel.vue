@@ -6,9 +6,9 @@
        surface goes through stores/subscriptions.js (Invariants #6/#7). -->
   <div class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-      <h2 class="text-lg font-medium text-gray-900 dark:text-white">Claude Subscriptions</h2>
+      <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Claude Subscriptions') }}</h2>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        Manage Claude Max/Pro subscription credentials. Register once, assign to multiple agents.
+        {{ uiText('Manage Claude Max/Pro subscription credentials. Register once, assign to multiple agents.') }}
       </p>
     </div>
 
@@ -29,10 +29,9 @@
               </svg>
             </div>
             <div class="ml-3">
-              <h3 class="text-sm font-medium text-status-warning-800 dark:text-status-warning-300">Encryption not configured</h3>
+              <h3 class="text-sm font-medium text-status-warning-800 dark:text-status-warning-300">{{ uiText('Encryption not configured') }}</h3>
               <p class="mt-1 text-sm text-status-warning-700 dark:text-status-warning-400">
-                Subscription storage requires <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900 rounded text-xs">CREDENTIAL_ENCRYPTION_KEY</code> in your <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900 rounded text-xs">.env</code> file.
-                Generate with: <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900 rounded text-xs">openssl rand -hex 32</code> and restart the backend.
+                {{ uiText('Subscription storage requires') }} <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900 rounded text-xs">CREDENTIAL_ENCRYPTION_KEY</code> in your <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900 rounded text-xs">.env</code> {{ uiText('file.\n                Generate with:') }} <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900 rounded text-xs">openssl rand -hex 32</code> {{ uiText('and restart the backend.') }}
               </p>
             </div>
           </div>
@@ -40,7 +39,7 @@
 
         <!-- Add Subscription Form -->
         <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
-          <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Add Subscription</h3>
+          <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{{ uiText('Add Subscription') }}</h3>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -51,14 +50,14 @@
                 type="text"
                 id="subscription-name"
                 v-model="newSubscription.name"
-                placeholder="e.g., eugene-max"
+                :placeholder="uiText('e.g., eugene-max')"
                 class="block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-action-primary-500 focus:border-action-primary-500 dark:bg-gray-700 dark:text-white text-sm"
                 :disabled="addingSubscription"
               />
             </div>
             <div>
               <label for="subscription-type" class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
-                Type
+                {{ uiText('Type') }}
               </label>
               <select
                 id="subscription-type"
@@ -68,7 +67,7 @@
               >
                 <option value="max">Claude Max</option>
                 <option value="pro">Claude Pro</option>
-                <option value="">Unknown</option>
+                <option value="">{{ uiText('Unknown') }}</option>
               </select>
             </div>
           </div>
@@ -87,10 +86,10 @@
               :class="{ 'border-status-danger-400 dark:border-status-danger-500': newSubscription.token && !newSubscription.token.startsWith('sk-ant-oat01-') }"
             />
             <p v-if="newSubscription.token && !newSubscription.token.startsWith('sk-ant-oat01-')" class="mt-1 text-xs text-status-danger-500">
-              Token must start with sk-ant-oat01-
+              {{ uiText('Token must start with sk-ant-oat01-') }}
             </p>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              Run <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">claude setup-token</code> locally to generate a long-lived token (~1 year)
+              {{ uiText('Run') }} <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">claude setup-token</code> locally to generate a long-lived token (~1 year)
             </p>
           </div>
 
@@ -100,7 +99,7 @@
               v-if="newSubscription.name || newSubscription.token"
               class="mr-3 inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
             >
-              Clear
+              {{ uiText('Clear') }}
             </button>
             <button
               @click="addSubscription"
@@ -111,7 +110,7 @@
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
-              Register Subscription
+              {{ uiText('Register Subscription') }}
             </button>
           </div>
         </div>
@@ -125,20 +124,20 @@
                   Name
                 </th>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Type
+                  {{ uiText('Type') }}
                 </th>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Agents
+                  {{ uiText('Agents') }}
                 </th>
                 <!-- #471: live pressure column -->
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Pressure
+                  {{ uiText('Pressure') }}
                 </th>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Created
+                  {{ uiText('Created') }}
                 </th>
                 <th scope="col" class="relative px-6 py-3">
-                  <span class="sr-only">Actions</span>
+                  <span class="sr-only">{{ uiText('Actions') }}</span>
                 </th>
               </tr>
             </thead>
@@ -150,7 +149,7 @@
               </tr>
               <tr v-else-if="subscriptions.length === 0">
                 <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-                  No subscriptions registered. Add one above using your Claude credentials.
+                  {{ uiText('No subscriptions registered. Add one above using your Claude credentials.') }}
                 </td>
               </tr>
               <template v-else v-for="sub in subscriptions" :key="sub.id">
@@ -182,7 +181,7 @@
                       <span v-if="usageFor(sub.id).rate_limited_now"
                             class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-status-danger-100 text-status-danger-800 dark:bg-status-danger-900/50 dark:text-status-danger-300"
                             :title="`Rate-limited now · ${usageFor(sub.id).failure_events_24h} failure event(s) in 24h`">
-                        rate-limited
+                        {{ uiText('rate-limited') }}
                       </span>
                       <span v-else-if="headroomIsFresh(usageFor(sub.id))"
                             class="text-xs text-gray-700 dark:text-gray-300"
@@ -237,7 +236,7 @@
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                               </svg>
-                              Refresh
+                              {{ uiText('Refresh') }}
                             </button>
                           </div>
                         </div>
@@ -267,8 +266,8 @@
                                 <th class="text-left font-medium py-1">Window</th>
                                 <th class="text-right font-medium py-1" title="Estimated from recorded context occupancy — an inference, not a billed counter">≈ In tokens (est.)</th>
                                 <th class="text-right font-medium py-1">Out tokens</th>
-                                <th class="text-right font-medium py-1">Cost</th>
-                                <th class="text-right font-medium py-1">Messages</th>
+                                <th class="text-right font-medium py-1">{{ uiText('Cost') }}</th>
+                                <th class="text-right font-medium py-1">{{ uiText('Messages') }}</th>
                               </tr>
                             </thead>
                             <tbody class="text-gray-800 dark:text-gray-200">
@@ -280,7 +279,7 @@
                                 <td class="text-right">{{ usageFor(sub.id).window_5h.message_count }}</td>
                               </tr>
                               <tr>
-                                <td class="py-0.5">Last 7d</td>
+                                <td class="py-0.5">{{ uiText('Last 7d') }}</td>
                                 <td class="text-right">{{ formatTokens(usageFor(sub.id).window_7d.input_tokens) }}</td>
                                 <td class="text-right">{{ formatTokens(usageFor(sub.id).window_7d.output_tokens) }}</td>
                                 <td class="text-right">≈{{ formatCost(usageFor(sub.id).window_7d.cost_usd) }}</td>
@@ -307,7 +306,7 @@
                               {{ showBreakdown.has(sub.id) ? 'Hide per-agent breakdown' : 'Show per-agent breakdown' }}
                             </button>
                             <div v-if="showBreakdown.has(sub.id)" class="mt-2">
-                              <div v-if="subsStore.breakdownLoading[sub.id]" class="text-xs text-gray-400">Loading…</div>
+                              <div v-if="subsStore.breakdownLoading[sub.id]" class="text-xs text-gray-400">{{ uiText('Loading…') }}</div>
                               <div v-else-if="!breakdownFor(sub.id) || breakdownFor(sub.id).error" class="text-xs text-gray-500 dark:text-gray-400">
                                 Breakdown unavailable —
                                 <button class="underline" @click.stop="subsStore.fetchBreakdown(sub.id)">retry</button>
@@ -316,9 +315,9 @@
                                 <thead>
                                   <tr class="text-gray-500 dark:text-gray-400">
                                     <th class="text-left font-medium py-1">Agent (7d, by cost)</th>
-                                    <th class="text-right font-medium py-1">Cost</th>
+                                    <th class="text-right font-medium py-1">{{ uiText('Cost') }}</th>
                                     <th class="text-right font-medium py-1">Out tokens</th>
-                                    <th class="text-right font-medium py-1">Messages</th>
+                                    <th class="text-right font-medium py-1">{{ uiText('Messages') }}</th>
                                     <th class="text-right font-medium py-1">5h cost</th>
                                   </tr>
                                 </thead>
@@ -563,7 +562,7 @@
                 :loading="savingThreshold"
                 @click="saveThreshold"
               >
-                Save
+                {{ uiText('Save') }}
               </BaseButton>
             </div>
           </div>
@@ -580,6 +579,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from '../../stores/auth'

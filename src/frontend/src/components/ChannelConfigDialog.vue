@@ -26,7 +26,7 @@
             <button
               type="button"
               class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none focus:ring-1 focus:ring-action-primary-500 rounded"
-              aria-label="Close"
+              :aria-label="uiText('Close')"
               @click="$emit('close')"
             >
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -46,6 +46,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { onMounted, onUnmounted, onDeactivated, nextTick, ref } from 'vue'
 
 defineProps({

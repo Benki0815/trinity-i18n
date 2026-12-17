@@ -24,7 +24,7 @@
     </header>
 
     <CanvasKit>
-      <p v-if="!blocks.length" class="text-xs text-gray-500">This canvas is empty.</p>
+      <p v-if="!blocks.length" class="text-xs text-gray-500">{{ uiText('This canvas is empty.') }}</p>
       <div v-else class="space-y-4">
         <div v-for="(b, i) in blocks" :key="b.id || i" class="canvas-document__block">
           <CanvasBlock :block="b" />
@@ -40,6 +40,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import CanvasBlock from './CanvasBlock.vue'
 import CanvasKit from './CanvasKit.vue'

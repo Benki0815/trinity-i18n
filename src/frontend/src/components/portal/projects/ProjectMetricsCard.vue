@@ -8,11 +8,11 @@
 <template>
   <BaseCard data-testid="project-metrics">
     <div class="flex items-center gap-2">
-      <h2 class="flex-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Metrics</h2>
-      <BaseButton v-if="canContribute" size="sm" variant="ghost" data-testid="project-metric-add" @click="metricOpen = true">Add metric</BaseButton>
+      <h2 class="flex-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Metrics') }}</h2>
+      <BaseButton v-if="canContribute" size="sm" variant="ghost" data-testid="project-metric-add" @click="metricOpen = true">{{ uiText('Add metric') }}</BaseButton>
     </div>
     <p v-if="!metrics.length && onMilestones" class="mt-2 text-sm text-gray-600 dark:text-gray-300" data-testid="project-metrics-on-milestones">
-      Every metric on this project is shown on its milestone above.
+      {{ uiText('Every metric on this project is shown on its milestone above.') }}
     </p>
     <p v-else-if="!metrics.length" class="mt-2 text-sm text-gray-600 dark:text-gray-300">
       No metrics yet. {{ canContribute ? 'Add the numbers that say whether this project is working, from the metrics its agents record.' : 'Members can add the metrics its agents record.' }}
@@ -60,6 +60,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

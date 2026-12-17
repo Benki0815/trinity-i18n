@@ -5,7 +5,7 @@
     <!-- Loading State -->
     <div v-if="loading" class="text-center py-8">
       <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-action-primary-500 mx-auto"></div>
-      <p class="text-gray-500 dark:text-gray-400 mt-2">Loading credentials...</p>
+      <p class="text-gray-500 dark:text-gray-400 mt-2">{{ uiText('Loading credentials...') }}</p>
     </div>
 
     <template v-else>
@@ -27,9 +27,9 @@
       <!-- Credential Files Section -->
       <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
         <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-          <h3 class="text-lg font-medium text-gray-900 dark:text-white">Credential Files</h3>
+          <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Credential Files') }}</h3>
           <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Manage credential files in the agent workspace
+            {{ uiText('Manage credential files in the agent workspace') }}
           </p>
         </div>
 
@@ -40,12 +40,12 @@
           class="px-4 py-3 text-sm text-gray-600 dark:text-gray-400"
           data-testid="credentials-stopped"
         >
-          The agent is stopped. Start it to see and change its credential files — they live in its workspace.
+          {{ uiText('The agent is stopped. Start it to see and change its credential files — they live in its workspace.') }}
         </p>
         <LoadFailed
           v-else-if="statusFailed"
           dense
-          title="Couldn't read the credential files"
+          :title="uiText('Couldn\'t read the credential files')"
           message="The agent didn't answer. Its credentials are unchanged — try again."
           :detail="statusError"
           @retry="loadCredentialStatus"
@@ -61,11 +61,11 @@
             data-testid="credentials-empty"
           >
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              <span class="font-medium">No .env yet</span> — the agent has no environment credentials.
+              <span class="font-medium">{{ uiText('No .env yet') }}</span> — the agent has no environment credentials.
               Paste KEY=VALUE pairs into Quick Inject below, or add a .env file directly.
             </p>
             <BaseButton variant="secondary" size="sm" class="shrink-0 whitespace-nowrap" data-testid="credentials-empty-add-env" @click="editFile('.env')">
-              Add .env
+              {{ uiText('Add .env') }}
             </BaseButton>
           </div>
           <div
@@ -94,7 +94,7 @@
                   {{ formatFileSize(file.size) }} &middot; Modified {{ formatDate(file.modified) }}
                 </p>
                 <p v-else class="text-xs text-gray-500 dark:text-gray-400">
-                  Not present
+                  {{ uiText('Not present') }}
                 </p>
               </div>
             </div>
@@ -105,7 +105,7 @@
                 :disabled="agentStatus !== 'running'"
                 class="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                View
+                {{ uiText('View') }}
               </button>
               <button
                 @click="editFile(file.name)"
@@ -310,7 +310,7 @@
                 @click="closeEditor"
                 class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
               >
-                Cancel
+                {{ uiText('Cancel') }}
               </button>
               <button
                 @click="saveFile"
@@ -332,6 +332,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { useNotification } from '../composables'

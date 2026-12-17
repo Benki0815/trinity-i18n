@@ -11,7 +11,7 @@
   <div class="flex items-start justify-between gap-4 pt-4 mt-4 border-t border-gray-200 dark:border-gray-700" data-testid="apply-unassign-setting">
     <div class="flex-1 min-w-0">
       <p id="apply-unassign-label" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-        Unassign a skill whose gate cannot be written
+        {{ uiText('Unassign a skill whose gate cannot be written') }}
       </p>
       <p class="text-sm text-gray-500 dark:text-gray-400">
         When a system apply cannot write the approval gate a manifest declares on a skill the agent already holds,
@@ -22,7 +22,7 @@
     </div>
     <BaseToggle
       :model-value="enabled"
-      aria-label="Unassign a skill whose gate cannot be written"
+      :aria-label="uiText('Unassign a skill whose gate cannot be written')"
       :disabled="saving || !loaded"
       data-testid="apply-unassign-toggle"
       @update:model-value="save"
@@ -31,6 +31,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { onMounted, ref } from 'vue'
 import api from '../../api'
 import BaseToggle from '../base/BaseToggle.vue'

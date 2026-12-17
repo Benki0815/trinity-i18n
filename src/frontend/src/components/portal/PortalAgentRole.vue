@@ -1,7 +1,7 @@
 <template>
   <!-- ent#527: no role → nothing rendered at all (the panel is unchanged). -->
   <section v-if="card && (card.role || card.unavailable)" data-testid="portal-agent-role">
-    <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">Role</h2>
+    <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">{{ uiText('Role') }}</h2>
 
     <!-- A stopped agent: the files live in the container. -->
     <p v-if="card.unavailable" class="text-sm text-gray-400" data-testid="portal-role-unavailable">
@@ -16,7 +16,7 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-sm font-medium" data-testid="portal-role-title">{{ card.role.title || card.role.id || 'Role' }}</span>
           <BaseBadge v-if="card.role.status" :variant="card.role.status === 'active' ? 'success' : 'warning'">{{ card.role.status }}</BaseBadge>
-          <BaseBadge v-if="card.role.stale" variant="warning" dot>past review</BaseBadge>
+          <BaseBadge v-if="card.role.stale" variant="warning" dot>{{ uiText('past review') }}</BaseBadge>
         </div>
         <p v-if="card.role.error" class="mt-1 text-xs text-status-warning-700 dark:text-status-warning-300" data-testid="portal-role-error">
           {{ roleErrorText(card.role.error) }}
@@ -60,11 +60,11 @@
                     <div class="flex items-center gap-x-2 gap-y-0.5 flex-wrap tabular-nums">
                       <span class="min-w-0" data-testid="portal-role-metric-line">{{ metricLine(m) }}</span>
                       <!-- ent#731: a number that must not move while the objective is pursued. -->
-                      <BaseBadge v-if="m.role === 'guard'" variant="neutral" title="Must stay where it is while this objective is pursued" data-testid="portal-role-metric-guard">Guard</BaseBadge>
+                      <BaseBadge v-if="m.role === 'guard'" variant="neutral" :title="uiText('Must stay where it is while this objective is pursued')" data-testid="portal-role-metric-guard">{{ uiText('Guard') }}</BaseBadge>
                       <!-- Position against the target, never pace. Stale is orthogonal: both can show. -->
                       <BaseBadge v-if="gapBadge(m)" :variant="gapBadge(m).variant" dot data-testid="portal-role-metric-gap">{{ gapBadge(m).label }}</BaseBadge>
                       <!-- Freshness is the backend's verdict (the one 2× cadence rule) — never recomputed here. -->
-                      <BaseBadge v-if="m.stale" variant="warning" dot :title="m.last_point_at || undefined">not updated recently</BaseBadge>
+                      <BaseBadge v-if="m.stale" variant="warning" dot :title="m.last_point_at || undefined">{{ uiText('not updated recently') }}</BaseBadge>
                     </div>
                     <!-- A finding is never a blank — but a normal state is neutral text. -->
                     <p v-if="findingLine(m)" class="text-[11px] text-gray-500 dark:text-gray-400" data-testid="portal-role-metric-finding">
@@ -165,6 +165,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * ent#527 / #663 — the role card: a PROJECTION of the agent's own files (role,
  * objectives, metric freshness) plus the one platform fact — the owner's

@@ -4,7 +4,7 @@
        it reads: on an install without the module the section is absent. -->
   <section v-if="entitled" class="space-y-3" data-testid="agent-assignments">
     <div>
-      <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">People this agent serves</h4>
+      <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('People this agent serves') }}</h4>
       <!-- ent#817: the seats this agent's canon defines, offered on every seat
            field. A typed id is still accepted. -->
       <datalist :id="roleListId">
@@ -14,7 +14,7 @@
         <!-- Until the roster is in, the seat is unknown — not "no seat". -->
         <span v-if="view.state === 'loading'" class="inline-block h-3 w-72 max-w-full rounded bg-gray-100 dark:bg-gray-750 align-middle animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
         <template v-else-if="seat.form === 'holds'">
-          Holds the seat: <span :class="seatTitleClass">{{ seatName(seat.roleId) }}</span>
+          {{ uiText('Holds the seat:') }} <span :class="seatTitleClass">{{ seatName(seat.roleId) }}</span>
         </template>
         <template v-else-if="seat.form === 'serves'">
           Serves the seat of its primary: <span :class="seatTitleClass">{{ seatName(seat.roleId) }}</span> ({{ seat.person }})
@@ -78,8 +78,8 @@
           <form v-else class="flex flex-wrap items-end gap-2" data-testid="holder-form" @submit.prevent="saveHolder">
             <BaseInput v-model="holderForm" label="Seat this agent holds (role id)" :list="roleListId" data-testid="holder-role" />
             <BaseButton type="submit" size="sm" :disabled="!holderForm.trim()" :loading="savingHolder"
-                        loading-label="Saving…" data-testid="holder-save">Save</BaseButton>
-            <BaseButton variant="ghost" size="sm" :disabled="savingHolder" @click="editingHolder = false">Cancel</BaseButton>
+                        loading-label="Saving…" data-testid="holder-save">{{ uiText('Save') }}</BaseButton>
+            <BaseButton variant="ghost" size="sm" :disabled="savingHolder" @click="editingHolder = false">{{ uiText('Cancel') }}</BaseButton>
           </form>
         </div>
         <InlineError v-if="isAdmin && holderError" :message="holderError" data-testid="holder-error" @dismiss="holderError = ''" />
@@ -167,7 +167,7 @@
                   loading-label="Removing…"
                   data-testid="assignment-remove"
                   @click="removeRow(row)"
-                >Remove</BaseButton>
+                >{{ uiText('Remove') }}</BaseButton>
               </div>
               <BaseButton
                 v-else-if="isAdmin && row.kind === 'primary' && !replacing"
@@ -188,10 +188,10 @@
               <BaseInput v-model="roleEdit.value" :label="`Seat ${row.display_name} holds (role id)`" :list="roleListId" data-testid="assignment-role-input" />
               <BaseButton type="submit" size="sm" :disabled="!roleEdit.value.trim()"
                           :loading="busyId === row.id && busyVerb === 'role'" loading-label="Saving…"
-                          data-testid="assignment-role-save">Save</BaseButton>
+                          data-testid="assignment-role-save">{{ uiText('Save') }}</BaseButton>
               <BaseButton v-if="row.role_id" variant="ghost" size="sm" :disabled="busyId === row.id"
                           data-testid="assignment-role-clear" @click="clearRole(row)">Clear seat</BaseButton>
-              <BaseButton variant="ghost" size="sm" :disabled="busyId === row.id" @click="roleEdit = { id: null, value: '' }">Cancel</BaseButton>
+              <BaseButton variant="ghost" size="sm" :disabled="busyId === row.id" @click="roleEdit = { id: null, value: '' }">{{ uiText('Cancel') }}</BaseButton>
             </form>
             <InlineError
               v-if="rowError.id === row.id && rowError.message"
@@ -239,7 +239,7 @@
           <div class="flex gap-2">
             <BaseButton type="submit" size="sm" :disabled="!replaceUserId"
                         :loading="savingReplace" loading-label="Replacing…" data-testid="replace-confirm">Replace primary</BaseButton>
-            <BaseButton variant="ghost" size="sm" :disabled="savingReplace" @click="replacing = false">Cancel</BaseButton>
+            <BaseButton variant="ghost" size="sm" :disabled="savingReplace" @click="replacing = false">{{ uiText('Cancel') }}</BaseButton>
           </div>
         </form>
 
@@ -275,9 +275,9 @@
           <!-- The fields' height (13.5px × 1.5 + py-2 + border), so the row reads as one
                line; the hidden label puts it level with the fields from sm up. -->
           <div>
-            <span :class="[LABEL_CLASS, 'mb-1 hidden sm:block invisible']" aria-hidden="true">Add</span>
+            <span :class="[LABEL_CLASS, 'mb-1 hidden sm:block invisible']" aria-hidden="true">{{ uiText('Add') }}</span>
             <BaseButton type="submit" class="h-[38px]" :disabled="!addUserId"
-                        :loading="savingAdd" loading-label="Adding…" data-testid="add-submit">Add</BaseButton>
+                        :loading="savingAdd" loading-label="Adding…" data-testid="add-submit">{{ uiText('Add') }}</BaseButton>
           </div>
         </form>
         <InlineError v-if="isAdmin && (addError || assignments.usersError)" :message="addError || assignments.usersError" @dismiss="addError = ''" />
@@ -302,6 +302,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch, onMounted } from 'vue'
 import BaseBadge from './base/BaseBadge.vue'
 import BaseButton from './base/BaseButton.vue'

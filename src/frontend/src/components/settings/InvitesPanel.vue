@@ -21,9 +21,9 @@
       @submit.prevent="onCreate"
     >
       <div>
-        <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Invite a person</h4>
+        <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Invite a person') }}</h4>
         <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
-          They get an email with a sign-in link and sign in with a code sent to that address.
+          {{ uiText('They get an email with a sign-in link and sign in with a code sent to that address.') }}
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -49,7 +49,7 @@
           :loading="creating"
           loading-label="Sending…"
           data-testid="invite-send"
-        >Send invite</BaseButton>
+        >{{ uiText('Send invite') }}</BaseButton>
         <p
           v-if="result"
           class="text-sm"
@@ -67,7 +67,7 @@
     <LoadFailed
       v-if="view.state === 'failed'"
       dense
-      title="Couldn't load the invitations"
+      :title="uiText('Couldn\'t load the invitations')"
       message="The list could not be read, so it is not known who has been invited. Try again."
       :detail="detailOf(store.error)"
       :retrying="store.loading"
@@ -75,12 +75,12 @@
     />
 
     <div v-else-if="view.state === 'loading'" aria-busy="true" data-testid="invites-loading">
-      <span class="sr-only">Loading invitations…</span>
+      <span class="sr-only">{{ uiText('Loading invitations…') }}</span>
       <div v-for="n in 3" :key="n" class="h-9 mb-2 rounded bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-hidden="true"></div>
     </div>
 
     <p v-else-if="view.state === 'empty'" class="text-sm text-gray-600 dark:text-gray-300" data-testid="invites-empty">
-      No invitations yet. Invite a person above; they appear here with their status.
+      {{ uiText('No invitations yet. Invite a person above; they appear here with their status.') }}
     </p>
 
     <div v-else>
@@ -104,7 +104,7 @@
               <td class="px-3 py-2 text-gray-600 dark:text-gray-300 break-all">{{ inviterOf(inv) }}</td>
               <td class="px-3 py-2 text-gray-600 dark:text-gray-300 tabular-nums">
                 <time v-if="inv.email_sent_at" :datetime="inv.email_sent_at" :title="formatLocalDateTime(inv.email_sent_at)">{{ formatRelativeTime(inv.email_sent_at) }}</time>
-                <span v-else>not sent</span>
+                <span v-else>{{ uiText('not sent') }}</span>
               </td>
               <td class="px-3 py-2 text-gray-600 dark:text-gray-300 tabular-nums" data-testid="invite-accepted-at">
                 <time v-if="inv.accepted_at" :datetime="inv.accepted_at" :title="formatLocalDateTime(inv.accepted_at)">{{ formatRelativeTime(inv.accepted_at) }}</time>
@@ -113,8 +113,8 @@
               <td class="px-3 py-2 font-mono text-gray-900 dark:text-gray-100" data-testid="invite-terms-version">{{ termsVersionOf(inv) }}</td>
               <td class="px-3 py-2 whitespace-nowrap text-right">
                 <template v-if="inv.status === 'pending'">
-                  <BaseButton variant="ghost" size="sm" :disabled="busyId === inv.id" data-testid="invite-resend" @click="onResend(inv)">Resend</BaseButton>
-                  <BaseButton variant="ghost" size="sm" :disabled="busyId === inv.id" data-testid="invite-revoke" @click="revoking = inv">Revoke</BaseButton>
+                  <BaseButton variant="ghost" size="sm" :disabled="busyId === inv.id" data-testid="invite-resend" @click="onResend(inv)">{{ uiText('Resend') }}</BaseButton>
+                  <BaseButton variant="ghost" size="sm" :disabled="busyId === inv.id" data-testid="invite-revoke" @click="revoking = inv">{{ uiText('Revoke') }}</BaseButton>
                 </template>
               </td>
             </tr>
@@ -136,6 +136,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

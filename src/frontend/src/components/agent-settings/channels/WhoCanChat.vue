@@ -1,14 +1,14 @@
 <template>
-  <SettingsSection title="Who can chat">
+  <SettingsSection :title="uiText('Who can chat')">
     <SettingRow label="Access policy" :hint="policyHint" testid="channels-policy">
       <template #action>
-        <span v-if="policyFailed" class="text-xs text-status-danger-700 dark:text-status-danger-400">Couldn't load the policy</span>
-        <BaseButton v-if="policyFailed" size="sm" variant="ghost" @click="loadPolicy">Retry</BaseButton>
+        <span v-if="policyFailed" class="text-xs text-status-danger-700 dark:text-status-danger-400">{{ uiText('Couldn\'t load the policy') }}</span>
+        <BaseButton v-if="policyFailed" size="sm" variant="ghost" @click="loadPolicy">{{ uiText('Retry') }}</BaseButton>
         <div
           v-else
           class="inline-flex rounded-lg border border-gray-300 dark:border-gray-600 p-1 bg-gray-100 dark:bg-gray-800"
           role="group"
-          aria-label="External access policy"
+          :aria-label="uiText('External access policy')"
         >
           <button
             v-for="m in MODES"
@@ -33,16 +33,16 @@
       data-testid="channels-restricted-heads-up"
     >
       <strong>Heads up:</strong> access is Restricted and no one's approved yet, so every verified client waits in
-      Pending requests until you approve them. Approve requests, or switch to <strong>Open</strong>.
+      Pending requests until you approve them. Approve requests, or switch to <strong>{{ uiText('Open') }}</strong>.
     </div>
 
     <SettingRow label="Pending requests" hint="Outsiders who verified their identity and are asking to be let in." testid="channels-pending">
       <template #value>
         <template v-if="requestsFailed">
           <span class="text-xs text-status-danger-700 dark:text-status-danger-400">Couldn't load requests</span>
-          <BaseButton size="sm" variant="ghost" @click="loadAccessRequests">Retry</BaseButton>
+          <BaseButton size="sm" variant="ghost" @click="loadAccessRequests">{{ uiText('Retry') }}</BaseButton>
         </template>
-        <span v-else-if="!requestsLoaded" class="text-xs text-gray-500 dark:text-gray-400">Checking…</span>
+        <span v-else-if="!requestsLoaded" class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Checking…') }}</span>
         <BaseBadge v-else-if="pendingRequests.length" size="sm" variant="warning">{{ pendingRequests.length }} waiting</BaseBadge>
         <span v-else class="text-xs text-gray-500 dark:text-gray-400">No one waiting</span>
       </template>
@@ -97,6 +97,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import api from '../../../api'
 import { useNotification } from '../../../composables'

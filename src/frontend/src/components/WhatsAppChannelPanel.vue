@@ -17,7 +17,7 @@
 
     <!-- Access Denied -->
     <div v-else-if="accessDenied" class="text-sm text-gray-500 dark:text-gray-400">
-      Only the agent owner can manage WhatsApp settings.
+      {{ uiText('Only the agent owner can manage WhatsApp settings.') }}
     </div>
 
     <!-- Connected State -->
@@ -62,7 +62,7 @@
       <!-- Webhook URL Display -->
       <div v-if="binding.webhook_url" class="p-3 rounded-lg bg-action-primary-50 dark:bg-action-primary-900/20 border border-action-primary-100 dark:border-action-primary-800/40">
         <p class="text-xs font-medium text-action-primary-900 dark:text-action-primary-200 mb-1">
-          Webhook URL — paste into Twilio Console
+          {{ uiText('Webhook URL — paste into Twilio Console') }}
         </p>
         <div class="flex items-center gap-2">
           <code class="flex-1 text-xs text-action-primary-900 dark:text-action-primary-100 font-mono break-all select-all">
@@ -77,13 +77,13 @@
         </div>
         <p class="mt-2 text-xs text-action-primary-700 dark:text-action-primary-300">
           In Twilio Console → Messaging → {{ binding.is_sandbox ? 'Sandbox settings' : 'your sender' }} →
-          <strong>When a message comes in</strong>, set method to <strong>HTTP POST</strong> and paste this URL.
+          <strong>{{ uiText('When a message comes in') }}</strong>, set method to <strong>HTTP POST</strong> {{ uiText('and paste this URL.') }}
         </p>
       </div>
 
       <!-- Ops prerequisite notice -->
       <div class="p-3 rounded-lg text-xs bg-state-autonomous-50 dark:bg-state-autonomous-900/30 text-state-autonomous-800 dark:text-state-autonomous-200">
-        <strong>Deployment prerequisite:</strong> Cloudflare Tunnel ingress must route
+        <strong>{{ uiText('Deployment prerequisite:') }}</strong> {{ uiText('Cloudflare Tunnel ingress must route') }}
         <code class="font-mono">/api/whatsapp/webhook/*</code> to the <strong>backend</strong> service (<code class="font-mono">http://backend:8000</code>).
         See <em>docs/requirements/PUBLIC_EXTERNAL_ACCESS_SETUP.md</em>.
       </div>
@@ -98,9 +98,9 @@
 
       <!-- Sandbox instructions -->
       <div v-if="binding.is_sandbox" class="p-3 rounded-lg text-xs bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700">
-        <p class="font-medium text-gray-700 dark:text-gray-300 mb-1">Sandbox testing</p>
+        <p class="font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Sandbox testing') }}</p>
         <p class="text-gray-600 dark:text-gray-400">
-          Users must opt in by sending <code class="font-mono">join &lt;your-sandbox-keyword&gt;</code> from their phone
+          {{ uiText('Users must opt in by sending') }} <code class="font-mono">join &lt;your-sandbox-keyword&gt;</code> from their phone
           to <code class="font-mono">{{ binding.from_number }}</code>. Check your Twilio Console → Messaging → Try WhatsApp for the keyword.
         </p>
       </div>
@@ -114,7 +114,7 @@
       <form @submit.prevent="connectBinding" class="space-y-3 max-w-lg">
         <div>
           <label for="wa-account-sid" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Twilio Account SID
+            {{ uiText('Twilio Account SID') }}
           </label>
           <input
             id="wa-account-sid"
@@ -127,23 +127,23 @@
         </div>
         <div>
           <label for="wa-auth-token" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Auth Token
+            {{ uiText('Auth Token') }}
           </label>
           <input
             id="wa-auth-token"
             v-model="form.authToken"
             type="password"
-            placeholder="Paste your Twilio Auth Token"
+            :placeholder="uiText('Paste your Twilio Auth Token')"
             :disabled="connecting"
             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-action-primary-500 disabled:bg-gray-100 dark:disabled:bg-gray-900"
           />
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            From Twilio Console — stored encrypted.
+            {{ uiText('From Twilio Console — stored encrypted.') }}
           </p>
         </div>
         <div>
           <label for="wa-from" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            WhatsApp From Number
+            {{ uiText('WhatsApp From Number') }}
           </label>
           <input
             id="wa-from"
@@ -155,7 +155,7 @@
           />
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
             Must start with <code class="font-mono">whatsapp:+</code>. Use
-            <code class="font-mono">whatsapp:+14155238886</code> for Twilio Sandbox.
+            <code class="font-mono">whatsapp:+14155238886</code> {{ uiText('for Twilio Sandbox.') }}
           </p>
         </div>
         <button
@@ -188,6 +188,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '../api'
 import VoiceChannelToggle from './VoiceChannelToggle.vue'

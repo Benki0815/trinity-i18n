@@ -14,7 +14,7 @@
   <div data-testid="github-token-field">
     <div class="flex items-center justify-between gap-2">
       <label :for="inputId" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-        GitHub token<span v-if="required" class="text-status-danger-500"> *</span>
+        {{ uiText('GitHub token') }}<span v-if="required" class="text-status-danger-500"> *</span>
       </label>
       <BaseButton
         v-if="hasSaved"
@@ -49,6 +49,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseButton from './base/BaseButton.vue'
 import BaseInput from './base/BaseInput.vue'

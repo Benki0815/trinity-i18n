@@ -95,7 +95,7 @@
           :aria-label="`Edit ${row.m.name}`"
           :data-testid="`project-milestone-edit-${row.m.id}`"
           @click="$emit('edit-milestone', row.m)"
-        >Edit</BaseButton>
+        >{{ uiText('Edit') }}</BaseButton>
       </li>
     </ol>
     <InlineError v-if="error" :message="error" @dismiss="error = ''" />
@@ -103,6 +103,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

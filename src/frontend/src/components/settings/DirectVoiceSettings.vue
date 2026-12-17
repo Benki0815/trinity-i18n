@@ -1,9 +1,8 @@
 <template>
   <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700" data-testid="direct-voice-settings">
-    <h3 class="text-sm font-medium text-gray-900 dark:text-white">Direct calls</h3>
+    <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Direct calls') }}</h3>
     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-      In a Workspace call, every spoken turn goes to the agent and its own reply is read aloud.
-      Audio and transcripts go to the speech provider. Changes apply to the next call.
+      {{ uiText('In a Workspace call, every spoken turn goes to the agent and its own reply is read aloud.\n      Audio and transcripts go to the speech provider. Changes apply to the next call.') }}
     </p>
     <div class="mt-3 flex flex-wrap items-center gap-4">
       <BaseToggle
@@ -13,7 +12,7 @@
         @update:model-value="save({ enabled: $event })"
       />
       <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
-        Speech provider
+        {{ uiText('Speech provider') }}
         <BaseSelect
           :model-value="state.provider"
           :disabled="saving"
@@ -35,6 +34,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 // Settings for Workspace Direct calls (trinity-enterprise#1046). Admin-only: the parent
 // renders it for admins, and the route refuses everyone else.
 import { onMounted, reactive, ref } from 'vue'

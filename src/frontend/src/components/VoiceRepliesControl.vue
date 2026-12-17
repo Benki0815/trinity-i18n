@@ -18,18 +18,17 @@
         <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-action-primary-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-action-primary-600"></div>
       </label>
       <div class="flex-1">
-        <div class="text-sm font-medium text-gray-900 dark:text-gray-100">Voice replies</div>
+        <div class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Voice replies') }}</div>
         <div class="text-xs text-gray-500 dark:text-gray-400">
-          Let this agent speak replies as a voice note (ElevenLabs). Replies are text by default —
-          the agent chooses voice per message. Enable it per channel in each channel's settings.
+          {{ uiText('Let this agent speak replies as a voice note (ElevenLabs). Replies are text by default —\n          the agent chooses voice per message. Enable it per channel in each channel\'s settings.') }}
           <span v-if="!voice.available" class="block mt-1 text-status-warning-700 dark:text-status-warning-400">
-            Voice is unavailable — the platform has no ElevenLabs API key configured.
+            {{ uiText('Voice is unavailable — the platform has no ElevenLabs API key configured.') }}
           </span>
         </div>
       </div>
     </div>
     <div v-if="voice.enabled || voiceId" class="mt-3">
-      <label :for="`tts-voice-id-${agentName}`" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">ElevenLabs voice ID</label>
+      <label :for="`tts-voice-id-${agentName}`" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('ElevenLabs voice ID') }}</label>
       <div class="flex gap-2">
         <input
           :id="`tts-voice-id-${agentName}`"
@@ -44,7 +43,7 @@
           @click="saveVoice"
           :disabled="!voice.available || voiceSaving"
           class="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50"
-        >Save</button>
+        >{{ uiText('Save') }}</button>
       </div>
       <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
         <template v-if="defaultVoiceId">Leave blank to use the platform default voice.</template>
@@ -56,6 +55,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, onMounted, watch } from 'vue'
 import api from '../api'
 

@@ -4,16 +4,15 @@
   <div :class="embedded ? 'space-y-6' : 'p-6 space-y-6'">
     <!-- Header -->
     <div>
-      <h3 v-if="!embedded" class="text-lg font-medium text-gray-900 dark:text-white">Access</h3>
+      <h3 v-if="!embedded" class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Access') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400" :class="{ 'mt-1': !embedded }">
         <!-- trinity-enterprise#837: an admin who manages members changes the role
              right here, so the pointer to Settings is for everyone else. -->
         <template v-if="canManageMembers">
-          People this agent is shared with. They use it in the Workspace, signing in with an
-          emailed code. A platform role applies to every agent: <span class="font-medium">user</span>
-          works in the Workspace only, <span class="font-medium">operator</span> and above also get
+          {{ uiText('People this agent is shared with. They use it in the Workspace, signing in with an\n          emailed code. A platform role applies to every agent:') }} <span class="font-medium">user</span>
+          {{ uiText('works in the Workspace only,') }} <span class="font-medium">{{ uiText('operator') }}</span> and above also get
           the operator UI. External clients who reach the agent through channels are managed in
-          <span class="font-medium">Settings › Channels</span>.
+          <span class="font-medium">{{ uiText('Settings › Channels') }}</span>.
           A share lets them chat with the agent, see their own conversations, and browse and edit its
           files, except credentials, runtime config and its instructions.
         </template>
@@ -21,7 +20,7 @@
           People this agent is shared with. They use it in the Workspace, signing in with an
           emailed code; whether someone also gets the operator UI is their platform role, which an
           admin sets in Settings → Access. External clients who reach the agent through channels are
-          managed in <span class="font-medium">Settings › Channels</span>.
+          managed in <span class="font-medium">{{ uiText('Settings › Channels') }}</span>.
           A share lets them chat with the agent, see their own conversations, and browse and edit its
           files, except credentials, runtime config and its instructions.
         </template>
@@ -98,7 +97,7 @@
       class="text-center py-6 text-sm text-status-danger-600 dark:text-status-danger-400"
     >
       Couldn't load access list.
-      <button @click="load" class="ml-1 underline">Retry</button>
+      <button @click="load" class="ml-1 underline">{{ uiText('Retry') }}</button>
     </div>
     <div
       v-else-if="view.state === 'empty'"
@@ -233,6 +232,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch, onMounted } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { useAssignmentsStore } from '../stores/assignments'

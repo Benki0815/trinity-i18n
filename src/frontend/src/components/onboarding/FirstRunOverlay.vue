@@ -92,7 +92,7 @@
               data-testid="first-run-finish-later-footer"
               @click="requestClose"
             >
-              Finish later
+              {{ uiText('Finish later') }}
             </BaseButton>
             <span class="flex-1"></span>
 
@@ -127,7 +127,7 @@
       <ConfirmDialog
         v-model:visible="confirming"
         variant="warning"
-        title="Finish setup later?"
+        :title="uiText('Finish setup later?')"
         :message="closeConsequence"
         confirm-text="Finish later"
         cancel-text="Keep setting up"
@@ -139,6 +139,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'

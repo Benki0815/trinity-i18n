@@ -9,7 +9,7 @@
     v-if="isClosed(store.record)"
     to="/settings?tab=general#private-access"
     class="flex items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40"
-    title="This instance answers only over Tailscale. Reopen it in Settings."
+    :title="uiText('This instance answers only over Tailscale. Reopen it in Settings.')"
     :aria-label="`${MARK}. Reopen it in Settings.`"
     data-testid="private-access-nav-mark"
   >
@@ -21,6 +21,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { watch } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import { useAssistantStore } from '../../stores/assistant'

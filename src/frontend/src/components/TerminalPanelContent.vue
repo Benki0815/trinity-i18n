@@ -47,14 +47,14 @@
           <svg class="w-12 h-12 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <p class="text-lg font-medium mb-2">Agent is not running</p>
-          <p class="text-sm text-gray-500 mb-4">Start the agent to access the terminal</p>
+          <p class="text-lg font-medium mb-2">{{ uiText('Agent is not running') }}</p>
+          <p class="text-sm text-gray-500 mb-4">{{ uiText('Start the agent to access the terminal') }}</p>
 
           <!-- API Key Setting -->
           <div v-if="canShare" class="mb-4 p-4 bg-gray-800 rounded-lg text-left">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-sm font-medium text-gray-300">Authentication</span>
-              <span v-if="apiKeySetting.restart_required" class="text-xs text-status-warning-400">Restart required</span>
+              <span class="text-sm font-medium text-gray-300">{{ uiText('Authentication') }}</span>
+              <span v-if="apiKeySetting.restart_required" class="text-xs text-status-warning-400">{{ uiText('Restart required') }}</span>
             </div>
             <div class="space-y-2">
               <label class="flex items-center space-x-3 cursor-pointer">
@@ -66,8 +66,8 @@
                   class="text-action-primary-500 focus:ring-action-primary-500"
                 />
                 <div>
-                  <span class="text-sm text-gray-200">Use Platform API Key</span>
-                  <p class="text-xs text-gray-500">Claude uses Trinity's configured Anthropic API key</p>
+                  <span class="text-sm text-gray-200">{{ uiText('Use Platform API Key') }}</span>
+                  <p class="text-xs text-gray-500">{{ uiText('Claude uses Trinity\'s configured Anthropic API key') }}</p>
                 </div>
               </label>
               <label class="flex items-center space-x-3 cursor-pointer">
@@ -79,7 +79,7 @@
                   class="text-action-primary-500 focus:ring-action-primary-500"
                 />
                 <div>
-                  <span class="text-sm text-gray-200">Authenticate in Terminal</span>
+                  <span class="text-sm text-gray-200">{{ uiText('Authenticate in Terminal') }}</span>
                   <p class="text-xs text-gray-500">Run "claude login" after starting to use your own subscription</p>
                 </div>
               </label>
@@ -100,6 +100,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref } from 'vue'
 import AgentTerminal from './AgentTerminal.vue'
 

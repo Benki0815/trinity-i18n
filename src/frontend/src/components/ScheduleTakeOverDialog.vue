@@ -36,20 +36,20 @@
 
         <dl class="grid grid-cols-1 gap-3 text-[14px] sm:grid-cols-2">
           <div data-testid="take-over-tools">
-            <dt class="text-[12.5px] text-gray-500 dark:text-gray-400">Allowed tools</dt>
+            <dt class="text-[12.5px] text-gray-500 dark:text-gray-400">{{ uiText('Allowed tools') }}</dt>
             <dd class="text-gray-900 dark:text-gray-100">{{ toolsText }}</dd>
           </div>
           <div data-testid="take-over-model">
-            <dt class="text-[12.5px] text-gray-500 dark:text-gray-400">Model</dt>
+            <dt class="text-[12.5px] text-gray-500 dark:text-gray-400">{{ uiText('Model') }}</dt>
             <dd class="font-mono text-gray-900 dark:text-gray-100">{{ schedule.model || 'platform default' }}</dd>
           </div>
         </dl>
 
         <section data-testid="take-over-validation">
-          <h4 class="mb-1 text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Validation</h4>
-          <p v-if="!schedule.validation_enabled" class="text-[14px] text-gray-900 dark:text-gray-100">Off</p>
+          <h4 class="mb-1 text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Validation') }}</h4>
+          <p v-if="!schedule.validation_enabled" class="text-[14px] text-gray-900 dark:text-gray-100">{{ uiText('Off') }}</p>
           <template v-else>
-            <p class="text-[14px] text-gray-900 dark:text-gray-100">On, with this prompt:</p>
+            <p class="text-[14px] text-gray-900 dark:text-gray-100">{{ uiText('On, with this prompt:') }}</p>
             <pre class="mt-1 max-h-32 overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-gray-200 bg-gray-50 p-3 font-mono text-[12.5px] text-gray-900 dark:border-gray-750 dark:bg-gray-900 dark:text-gray-100">{{ schedule.validation_prompt || '(the default validation prompt)' }}</pre>
           </template>
         </section>
@@ -94,7 +94,7 @@
           <InlineError :message="error" @dismiss="$emit('dismiss-error')" />
         </div>
         <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <BaseButton variant="secondary" :disabled="busy" data-testid="take-over-cancel" @click="cancel">Cancel</BaseButton>
+          <BaseButton variant="secondary" :disabled="busy" data-testid="take-over-cancel" @click="cancel">{{ uiText('Cancel') }}</BaseButton>
           <BaseButton
             variant="primary"
             :loading="busy"
@@ -111,6 +111,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseModal from './base/BaseModal.vue'
 import BaseButton from './base/BaseButton.vue'

@@ -13,7 +13,7 @@
     v-if="list.length"
     class="max-w-[85%] flex flex-wrap justify-end gap-x-3 gap-y-0.5 text-[12.5px] text-gray-500 dark:text-gray-400"
     :title="title"
-    aria-label="People this message tagged"
+    :aria-label="uiText('People this message tagged')"
   >
     <li v-for="(t, i) in list" :key="`${t.label}-${i}`" class="inline-flex items-center gap-1" :data-state="t.state">
       <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -27,6 +27,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { tagMarkText, tagMarksTitle } from './portalMentions'
 

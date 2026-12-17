@@ -1,7 +1,7 @@
 <template>
   <div :class="embedded ? '' : 'p-6'">
     <template v-if="!embedded">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Reliability — dispatch circuit breaker</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Reliability — dispatch circuit breaker') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
         When this agent's task dispatch keeps failing with auth/billing errors, the
         breaker trips and fast-fails new tasks (instead of burning retries) until it
@@ -9,7 +9,7 @@
       </p>
     </template>
 
-    <div v-if="statusLoading" class="text-sm text-gray-400">Loading…</div>
+    <div v-if="statusLoading" class="text-sm text-gray-400">{{ uiText('Loading…') }}</div>
 
     <div v-else>
       <!-- Honest state when the platform-wide master switch is OFF (#1712).
@@ -79,7 +79,7 @@
       approved action waits until someone writes to it (ent#329).
     </p>
 
-    <div v-if="resumeLoading" class="text-sm text-gray-400">Loading…</div>
+    <div v-if="resumeLoading" class="text-sm text-gray-400">{{ uiText('Loading…') }}</div>
 
     <div v-else class="flex items-start gap-3">
       <label class="relative inline-flex items-center cursor-pointer mt-0.5">
@@ -111,6 +111,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import api from '../api'
 

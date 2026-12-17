@@ -21,7 +21,7 @@
 <template>
   <!-- px-3: the card's own text inset, so the context reads as the card's
        continuation, not a second column 12px to its left (A2 round 1). -->
-  <section class="mt-4 px-3" aria-label="About this ask" data-testid="inbox-ask-context">
+  <section class="mt-4 px-3" :aria-label="uiText('About this ask')" data-testid="inbox-ask-context">
     <!-- The smallest loaded context's shape — the meta line, a heading, one
          line, the link — in the chrome fill (opaque in dark: /60 read as no
          skeleton at all, A2 round 1), never a card-tall block. -->
@@ -30,13 +30,13 @@
       <div :class="[BAR, 'mt-5 h-3 w-24']"></div>
       <div :class="[BAR, 'mt-2 h-3.5 w-2/3']"></div>
       <div :class="[BAR, 'mt-3 h-3.5 w-32']"></div>
-      <span class="sr-only">Loading where this ask came from…</span>
+      <span class="sr-only">{{ uiText('Loading where this ask came from…') }}</span>
     </div>
 
     <template v-else-if="view.state === 'failed'">
       <LoadFailed
         dense
-        title="Couldn't load where this ask came from"
+        :title="uiText('Couldn\'t load where this ask came from')"
         message="You can still answer it above."
         :retrying="busy"
         data-testid="inbox-ask-context-failed"
@@ -52,7 +52,7 @@
         :class="[LINK, 'mt-2']"
         data-testid="inbox-ask-context-open-fallback"
         @click="emit('open-chat', `/workspace/c/${ask.chat_id}`)"
-      >Open the conversation</button>
+      >{{ uiText('Open the conversation') }}</button>
     </template>
 
     <template v-else>
@@ -142,6 +142,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import LoadFailed from '@/components/LoadFailed.vue'
 import AskMarkdown from '@/components/operator/AskMarkdown.vue'

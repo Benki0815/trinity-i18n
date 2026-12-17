@@ -19,13 +19,13 @@
     <!-- ent#738: ONE element carrying the whole sentence, so a field can point
          `aria-describedby` at it — the chip root would add the remove button's
          name to the description ("…Don't reply to this message"). -->
-    <span :id="textId || undefined" class="min-w-0 truncate" :title="excerpt"><span class="sr-only">Replying to: </span>{{ excerpt }}</span>
+    <span :id="textId || undefined" class="min-w-0 truncate" :title="excerpt"><span class="sr-only">{{ uiText('Replying to:') + ' ' }}</span>{{ excerpt }}</span>
     <button
       v-if="removable"
       type="button"
       class="ml-auto shrink-0 p-0.5 rounded hover:text-gray-900 dark:hover:text-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40"
-      title="Don't reply to this message"
-      aria-label="Don't reply to this message"
+      :title="uiText('Don\'t reply to this message')"
+      :aria-label="uiText('Don\'t reply to this message')"
       data-testid="portal-reply-chip-remove"
       @click="emit('remove')"
     >
@@ -35,6 +35,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 const props = defineProps({
   excerpt: { type: String, default: '' },
   removable: { type: Boolean, default: true },

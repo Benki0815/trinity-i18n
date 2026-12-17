@@ -14,7 +14,7 @@
   >
     <div class="mb-1 flex items-center gap-2.5">
       <TrinityMark class="h-[26px] w-[26px] flex-none text-action-primary-600 dark:text-action-primary-500" />
-      <span class="text-sm font-[550] text-gray-900 dark:text-gray-100">Set up Trinity</span>
+      <span class="text-sm font-[550] text-gray-900 dark:text-gray-100">{{ uiText('Set up Trinity') }}</span>
     </div>
 
     <p class="mb-4 text-[12.5px] tabular-nums text-gray-500 dark:text-gray-400 max-sm:mb-2" data-testid="first-run-progress">
@@ -34,7 +34,7 @@
       />
     </div>
 
-    <nav aria-label="Setup steps" class="max-sm:hidden">
+    <nav :aria-label="uiText('Setup steps')" class="max-sm:hidden">
       <ul class="flex flex-col gap-0.5">
         <li v-for="s in steps" :key="s.key">
           <!-- Colour lives on mutually exclusive arms, never a static class
@@ -92,13 +92,14 @@
         data-testid="first-run-finish-later"
         @click="$emit('close')"
       >
-        Finish later
+        {{ uiText('Finish later') }}
       </button>
     </div>
   </aside>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import TrinityMark from '../TrinityMark.vue'
 

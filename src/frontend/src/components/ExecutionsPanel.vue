@@ -28,7 +28,7 @@
         <svg class="w-3.5 h-3.5" :class="{ 'animate-spin': store.loading }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
-        Refresh
+        {{ uiText('Refresh') }}
       </button>
     </div>
 
@@ -49,23 +49,23 @@
     <!-- Stat cards -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Total</p>
+        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Total') }}</p>
         <p class="text-base font-semibold text-gray-900 dark:text-white">{{ store.stats?.total ?? '—' }}</p>
       </div>
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400" title="Runs that finished without erroring — completion, not answer quality (ent#206)">Completion</p>
+        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400" title="Runs that finished without erroring — completion, not answer quality (ent#206)">{{ uiText('Completion') }}</p>
         <p class="text-base font-semibold" :class="successRateClass">
           {{ store.stats ? store.stats.success_rate + '%' : '—' }}
         </p>
       </div>
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Failed</p>
+        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Failed') }}</p>
         <p class="text-base font-semibold" :class="store.stats?.failed_count > 0 ? 'text-status-danger-600 dark:text-status-danger-400' : 'text-gray-900 dark:text-white'">
           {{ store.stats?.failed_count ?? '—' }}
         </p>
       </div>
       <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
-        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Cost</p>
+        <p class="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Cost') }}</p>
         <p class="text-base font-semibold text-gray-900 dark:text-white">
           {{ store.stats ? formatCostCompact(store.stats.total_cost) : '—' }}
         </p>
@@ -85,7 +85,7 @@
     >
       Includes
       <span class="font-medium text-gray-700 dark:text-gray-300">{{ store.stats.deleted_agent_count }}</span>
-      execution<span v-if="store.stats.deleted_agent_count !== 1">s</span>
+      {{ uiText('execution') }}<span v-if="store.stats.deleted_agent_count !== 1">s</span>
       ({{ formatCostCompact(store.stats.deleted_agent_cost) }})
       from deleted agents, which have no tile on the dashboard.
     </p>
@@ -103,7 +103,7 @@
               ? 'border-2 border-action-primary-500 font-medium'
               : 'border border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'"
           >
-            <option value="">All agents</option>
+            <option value="">{{ uiText('All agents') }}</option>
             <option v-for="name in agentNames" :key="name" :value="name">{{ agentOptionLabel(agentsStore.agentRefForSlug(name)) }}</option>
           </select>
           <svg class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
@@ -119,13 +119,13 @@
               ? 'border-2 border-action-primary-500 font-medium'
               : 'border border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'"
           >
-            <option value="">All statuses</option>
+            <option value="">{{ uiText('All statuses') }}</option>
             <option value="running">running</option>
             <option value="queued">queued</option>
             <option value="success">success</option>
             <option value="failed">failed</option>
             <option value="error">error</option>
-            <option value="cancelled">cancelled</option>
+            <option value="cancelled">{{ uiText('cancelled') }}</option>
             <option value="skipped">skipped</option>
           </select>
           <svg class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
@@ -141,8 +141,8 @@
               ? 'border-2 border-action-primary-500 font-medium'
               : 'border border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'"
           >
-            <option value="">All triggers</option>
-            <option value="schedule">schedule</option>
+            <option value="">{{ uiText('All triggers') }}</option>
+            <option value="schedule">{{ uiText('schedule') }}</option>
             <option value="manual">manual</option>
             <option value="chat">chat</option>
             <option value="session">session</option>
@@ -166,12 +166,12 @@
               ? 'border-2 border-action-primary-500 font-medium'
               : 'border border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'"
           >
-            <option :value="1">Last 1h</option>
-            <option :value="6">Last 6h</option>
-            <option :value="24">Last 24h</option>
-            <option :value="168">Last 7d</option>
-            <option :value="720">Last 30d</option>
-            <option :value="0">All time</option>
+            <option :value="1">{{ uiText('Last 1h') }}</option>
+            <option :value="6">{{ uiText('Last 6h') }}</option>
+            <option :value="24">{{ uiText('Last 24h') }}</option>
+            <option :value="168">{{ uiText('Last 7d') }}</option>
+            <option :value="720">{{ uiText('Last 30d') }}</option>
+            <option :value="0">{{ uiText('All time') }}</option>
           </select>
           <svg class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
         </div>
@@ -181,7 +181,7 @@
           type="text"
           :value="store.filters.search"
           @input="onSearchInput"
-          placeholder="Search tasks…"
+          :placeholder="uiText('Search tasks…')"
           class="text-sm border border-gray-300 dark:border-gray-600 rounded-md px-2 py-1.5 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-action-primary-500 w-44"
         />
       </div>
@@ -204,7 +204,7 @@
           @click="store.clearFilters()"
           class="text-action-primary-600 dark:text-action-primary-400 hover:underline"
         >
-          Clear filters
+          {{ uiText('Clear filters') }}
         </button>
       </div>
     </div>
@@ -236,8 +236,8 @@
         <svg class="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
-        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">No executions yet</p>
-        <p class="text-xs text-gray-500 dark:text-gray-400">Run a task or wait for a schedule to fire.</p>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ uiText('No executions yet') }}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Run a task or wait for a schedule to fire.') }}</p>
       </div>
 
       <!-- Empty — filters returned nothing -->
@@ -245,8 +245,8 @@
         <svg class="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
         </svg>
-        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">No matching executions</p>
-        <button @click="store.clearFilters()" class="mt-1 text-xs text-action-primary-600 dark:text-action-primary-400 hover:underline">Clear filters</button>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ uiText('No matching executions') }}</p>
+        <button @click="store.clearFilters()" class="mt-1 text-xs text-action-primary-600 dark:text-action-primary-400 hover:underline">{{ uiText('Clear filters') }}</button>
       </div>
 
       <!-- Rows -->
@@ -304,7 +304,7 @@
                 @click.stop="stopExecution(row)"
                 class="px-2 py-1 text-xs font-medium text-status-danger-600 dark:text-status-danger-400 border border-status-danger-300 dark:border-status-danger-700 rounded-md hover:bg-status-danger-50 dark:hover:bg-status-danger-900/20 transition-colors"
               >
-                Stop
+                {{ uiText('Stop') }}
               </button>
               <svg class="w-4 h-4 text-gray-300 dark:text-gray-600 hidden sm:block transition-transform group-hover:translate-x-0.5 group-hover:text-action-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -330,6 +330,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import SkeletonLoader from './SkeletonLoader.vue'
 import BoundedRegion from './BoundedRegion.vue'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'

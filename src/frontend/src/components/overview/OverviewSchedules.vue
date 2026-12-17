@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Overview › Schedules (trinity-enterprise#1317).
  *
@@ -23,7 +24,7 @@ const emit = defineEmits(['navigate', 'retry'])
 <template>
   <BaseCard data-testid="overview-schedules">
     <div class="flex items-center justify-between gap-3">
-      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Schedules</h3>
+      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Schedules') }}</h3>
       <button
         v-if="state === 'ready'"
         type="button"
@@ -33,7 +34,7 @@ const emit = defineEmits(['navigate', 'retry'])
     </div>
 
     <div v-if="state === 'loading'" class="mt-3" aria-busy="true">
-      <span class="sr-only">Loading schedules…</span>
+      <span class="sr-only">{{ uiText('Loading schedules…') }}</span>
       <SkeletonLoader :count="3" height="2.5rem" gap="0.5rem" />
     </div>
 
@@ -41,22 +42,22 @@ const emit = defineEmits(['navigate', 'retry'])
       v-else-if="state === 'failed'"
       class="mt-3"
       dense
-      title="Couldn't load schedules"
+      :title="uiText('Couldn\'t load schedules')"
       message="The schedule list did not load. This is not the same as an agent with no schedules."
       @retry="emit('retry')"
     />
 
     <div v-else-if="state === 'empty'" class="flex flex-col gap-1 pb-2 pt-6" data-testid="overview-schedules-empty">
-      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">No schedules yet</p>
+      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('No schedules yet') }}</p>
       <p class="text-[12.5px] text-gray-500 dark:text-gray-400">
-        A schedule runs one of this agent's playbooks on a timer. Each one gets a row here with its next run and how its runs have gone.
+        {{ uiText('A schedule runs one of this agent\'s playbooks on a timer. Each one gets a row here with its next run and how its runs have gone.') }}
       </p>
       <p class="mt-2">
         <button
           type="button"
           class="rounded text-sm font-medium text-action-primary-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:text-action-primary-400"
           @click="emit('navigate', 'schedules')"
-        >Add a schedule</button>
+        >{{ uiText('Add a schedule') }}</button>
       </p>
     </div>
 
@@ -76,7 +77,7 @@ const emit = defineEmits(['navigate', 'retry'])
           </span>
           <span class="w-24 flex-none">
             <span class="block text-sm font-medium tabular-nums text-gray-900 dark:text-gray-100" :title="row.nextAbsolute || undefined">{{ row.next }}</span>
-            <span class="block text-[11px] text-gray-500 dark:text-gray-400">next run</span>
+            <span class="block text-[11px] text-gray-500 dark:text-gray-400">{{ uiText('next run') }}</span>
           </span>
           <span class="w-36 flex-none">
             <!-- Finished vs failed, split by a surface gap; a dashed track when nothing has finished. -->

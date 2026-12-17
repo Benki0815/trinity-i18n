@@ -21,22 +21,22 @@
 -->
 <template>
   <section class="space-y-2 rounded-lg border border-gray-200 dark:border-gray-750 p-3" data-testid="project-task-start">
-    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400">Run this task</h3>
+    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400">{{ uiText('Run this task') }}</h3>
 
-    <p v-if="state === 'loading'" class="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
+    <p v-if="state === 'loading'" class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</p>
     <p v-else-if="state === 'failed'" class="text-sm text-status-danger-700 dark:text-status-danger-400" role="alert">{{ loadError }}</p>
 
     <template v-else-if="preview">
       <ul v-if="preview.chats.length" class="space-y-1" data-testid="project-task-chats">
         <li v-for="c in preview.chats" :key="c.id" class="flex items-center gap-2 text-sm">
           <span class="min-w-0 flex-1 truncate text-gray-800 dark:text-gray-200">Chat for this task with {{ c.agent_name }}</span>
-          <BaseButton size="sm" variant="secondary" :data-testid="`project-task-chat-${c.id}`" @click="open(c.id, c.agent_name)">Open</BaseButton>
+          <BaseButton size="sm" variant="secondary" :data-testid="`project-task-chat-${c.id}`" @click="open(c.id, c.agent_name)">{{ uiText('Open') }}</BaseButton>
         </li>
       </ul>
 
-      <p v-if="archived" class="text-sm text-gray-600 dark:text-gray-300">The project is archived, so no new run can start.</p>
+      <p v-if="archived" class="text-sm text-gray-600 dark:text-gray-300">{{ uiText('The project is archived, so no new run can start.') }}</p>
       <p v-else-if="notRunning" class="text-sm text-gray-600 dark:text-gray-300" data-testid="project-task-start-not-running">{{ notRunning }}</p>
-      <p v-else-if="preview.done" class="text-sm text-gray-600 dark:text-gray-300" data-testid="project-task-start-done">This task is done. Reopen it before starting a new run.</p>
+      <p v-else-if="preview.done" class="text-sm text-gray-600 dark:text-gray-300" data-testid="project-task-start-done">{{ uiText('This task is done. Reopen it before starting a new run.') }}</p>
       <template v-else-if="canContribute && !preview.done">
         <div v-if="!available.length" class="text-sm text-gray-700 dark:text-gray-300" data-testid="project-task-start-none">
           <template v-if="preview.agents.not_on_your_list.length">
@@ -70,6 +70,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseSelect from '@/components/base/BaseSelect.vue'

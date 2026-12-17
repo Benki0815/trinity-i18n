@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Overview › Activity (trinity-enterprise#1317).
  *
@@ -124,11 +125,11 @@ function onKeydown(event) {
 <template>
   <BaseCard data-testid="overview-activity">
     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Activity</h3>
+      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Activity') }}</h3>
       <BaseSegmented
         :model-value="window"
         :options="WINDOWS"
-        aria-label="Time window"
+        :aria-label="uiText('Time window')"
         @update:model-value="emit('update:window', $event)"
       />
     </div>
@@ -146,7 +147,7 @@ function onKeydown(event) {
       v-if="state === 'failed'"
       class="h-[169px]"
       dense
-      title="Couldn't load activity"
+      :title="uiText('Couldn\'t load activity')"
       message="The run history did not load. This is not the same as an agent with no runs."
       @retry="emit('retry')"
     />
@@ -270,7 +271,7 @@ function onKeydown(event) {
         <span>What started them</span>
         <span class="flex items-center gap-3">
           <span class="inline-flex items-center gap-1.5"><i class="inline-block h-0.5 w-3 rounded bg-action-primary-500 dark:bg-action-primary-400"></i>Runs</span>
-          <span class="inline-flex items-center gap-1.5"><i class="inline-block h-0.5 w-3 rounded bg-status-danger-500"></i>Failed</span>
+          <span class="inline-flex items-center gap-1.5"><i class="inline-block h-0.5 w-3 rounded bg-status-danger-500"></i>{{ uiText('Failed') }}</span>
         </span>
       </div>
       <div v-if="split.length" class="mt-1.5 flex h-2 gap-[2px]" role="img" :aria-label="splitLabel" data-testid="overview-activity-split">

@@ -1,13 +1,13 @@
 <template>
   <div>
     <template v-if="!embedded">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">File Sharing</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('File Sharing') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        Let the agent publish files from its
+        {{ uiText('Let the agent publish files from its') }}
         <code class="font-mono text-xs bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded">/home/developer/public/</code>
         directory via time-limited download URLs. Agents call the
         <code class="font-mono text-xs bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded">share_file</code>
-        MCP tool once this toggle is on.
+        {{ uiText('MCP tool once this toggle is on.') }}
       </p>
     </template>
 
@@ -120,6 +120,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { useNotification } from '../composables'

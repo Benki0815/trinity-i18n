@@ -1,17 +1,14 @@
 <template>
   <div>
     <template v-if="!embedded">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Trinity access key</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Trinity access key') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        The agent-scoped key this agent uses to call Trinity's own MCP tools. It is
-        what makes the
-        <span class="font-medium">Permissions</span> matrix apply — a container
-        configured with somebody's personal key acts as that person instead, and
-        the matrix is silently bypassed.
+        {{ uiText('The agent-scoped key this agent uses to call Trinity\'s own MCP tools. It is\n        what makes the') }}
+        <span class="font-medium">{{ uiText('Permissions') }}</span> {{ uiText('matrix apply — a container\n        configured with somebody\'s personal key acts as that person instead, and\n        the matrix is silently bypassed.') }}
       </p>
     </template>
 
-    <div v-if="loading" class="text-sm text-gray-400">Loading…</div>
+    <div v-if="loading" class="text-sm text-gray-400">{{ uiText('Loading…') }}</div>
 
     <div v-else class="space-y-4">
       <!-- Health -->
@@ -30,13 +27,13 @@
 
       <!-- Key metadata (never the secret — only the hash is stored) -->
       <dl v-if="status.exists && status.key_prefix" class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-        <dt class="text-gray-500 dark:text-gray-400">Key</dt>
+        <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Key') }}</dt>
         <dd class="text-gray-900 dark:text-gray-100">
           <code class="font-mono text-xs">{{ status.key_prefix }}…</code>
         </dd>
         <dt class="text-gray-500 dark:text-gray-400">Scope</dt>
         <dd class="text-gray-900 dark:text-gray-100">{{ status.scope || '—' }}</dd>
-        <dt class="text-gray-500 dark:text-gray-400">Created</dt>
+        <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Created') }}</dt>
         <dd class="text-gray-900 dark:text-gray-100">{{ fmt(status.created_at) }}</dd>
         <dt class="text-gray-500 dark:text-gray-400">Last MCP call</dt>
         <dd class="text-gray-900 dark:text-gray-100">
@@ -103,6 +100,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import api from '../api'
 

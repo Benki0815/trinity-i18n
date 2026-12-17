@@ -22,7 +22,7 @@
           :disabled="watch.busy === f.id"
           data-testid="finding-dismiss"
           @click="watch.dismiss(f.id)"
-        >Dismiss</BaseButton>
+        >{{ uiText('Dismiss') }}</BaseButton>
       </div>
 
       <!-- A proposed change: the same confirm card the assistant's own cards use -->
@@ -40,7 +40,7 @@
             :disabled="Boolean(watch.busy)"
             data-testid="finding-confirm"
             @click="watch.confirm(f, fleet)"
-          >Confirm</BaseButton>
+          >{{ uiText('Confirm') }}</BaseButton>
         </div>
         <p v-else class="text-[12.5px] font-medium" :class="OUTCOME[watch.results[f.id]].tone">{{ OUTCOME[watch.results[f.id]].words }}</p>
       </div>
@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

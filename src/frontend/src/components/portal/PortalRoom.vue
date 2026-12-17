@@ -24,7 +24,7 @@
 
     <!-- Header: who is in the room (ent#361 AC#2) -->
     <header class="shrink-0 flex items-center gap-2 px-3 sm:px-4 h-14 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
-      <button class="sm:hidden -ml-1 p-2 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200" aria-label="Menu" @click="$emit('open-menu')">
+      <button class="sm:hidden -ml-1 p-2 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200" :aria-label="uiText('Menu')" @click="$emit('open-menu')">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
 
@@ -32,7 +32,7 @@
         <!-- ent#473: the room's name, renameable in place by any human member. -->
         <PortalEditableTitle
           :value="room?.name || ''"
-          placeholder="Room"
+          :placeholder="uiText('Room')"
           :rename="rename ? saveName : null"
           label="Rename this room"
           text-class="font-semibold text-sm"
@@ -83,21 +83,21 @@
           ref="peopleToggle"
           :class="HEADER_ACTION_CLASS"
           :aria-expanded="peopleOpen ? 'true' : 'false'"
-          title="People in this room"
+          :title="uiText('People in this room')"
           data-testid="room-people-toggle"
           @click="peopleOpen = !peopleOpen; addOpen = false"
           :aria-label="`People in this room: ${peopleCount}`"
         >
           <!-- Phone width keeps the room's title readable: an icon + the count. -->
           <svg class="sm:hidden w-4 h-4 inline -mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.36-1.86M17 20H7m10 0v-2c0-.66-.13-1.28-.36-1.86M7 20H2v-2a3 3 0 015.36-1.86M7 20v-2c0-.66.13-1.28.36-1.86m0 0a5 5 0 019.28 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          <span class="hidden sm:inline">People · </span>{{ peopleCount }}
+          <span class="hidden sm:inline">{{ uiText('People ·') }} </span>{{ peopleCount }}
         </button>
         <button
           v-if="!isClosed && !roomGone"
           :class="HEADER_ACTION_CLASS"
-          title="Add another agent to this conversation"
+          :title="uiText('Add another agent to this conversation')"
           @click="addOpen = !addOpen; peopleOpen = false"
-        >+ Add agent</button>
+        >{{ uiText('+ Add agent') }}</button>
         <!-- ent#625: the theme switch, filled by the shell (see PortalConversation). -->
         <slot name="header-end" />
       </div>
@@ -115,7 +115,7 @@
     <!-- Add-agent picker (AC#3) -->
     <div v-if="addOpen" class="shrink-0 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2">
       <p v-if="!addable.length" class="text-xs text-gray-500 dark:text-gray-400">
-        Every agent shared with you is already here.
+        {{ uiText('Every agent shared with you is already here.') }}
       </p>
       <div v-else class="flex flex-wrap gap-1.5">
         <button
@@ -138,14 +138,14 @@
     <div class="relative flex-1 min-h-0 flex flex-col">
     <div ref="scrollEl" class="flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 py-5" @scroll.passive="onTranscriptScroll">
       <div class="max-w-[var(--ws-message-max,64rem)] mx-auto space-y-6">
-        <p v-if="loading" class="text-center text-sm text-gray-400">Loading…</p>
+        <p v-if="loading" class="text-center text-sm text-gray-400">{{ uiText('Loading…') }}</p>
         <!-- trinity-enterprise#701: the room answered "not found" — the reader
              left it, was removed, or was never in it. Say so and offer the way
              out, rather than an empty room with a live composer. -->
         <div v-else-if="roomGone" class="py-16 text-center space-y-3" data-testid="room-gone">
-          <p class="text-sm font-medium">You're no longer in this room.</p>
-          <p class="text-xs">You may have left it, or been removed by the person who manages it.</p>
-          <BaseButton variant="secondary" size="sm" @click="emit('left-room', roomId)">Back to chats</BaseButton>
+          <p class="text-sm font-medium">{{ uiText('You\'re no longer in this room.') }}</p>
+          <p class="text-xs">{{ uiText('You may have left it, or been removed by the person who manages it.') }}</p>
+          <BaseButton variant="secondary" size="sm" @click="emit('left-room', roomId)">{{ uiText('Back to chats') }}</BaseButton>
         </div>
 
         <div v-for="m in messages" :key="m.seq">
@@ -406,7 +406,7 @@
             class="ml-auto shrink-0"
             data-testid="portal-room-carry-notice-dismiss"
             @click="emit('dismiss-carry-notice')"
-          >Dismiss</BaseButton>
+          >{{ uiText('Dismiss') }}</BaseButton>
         </div>
       </div>
     </div>
@@ -414,6 +414,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { heldThrough } from '@/utils/readThrough'
 /**
  * A multi-agent chat, backed by a room (ent#361).

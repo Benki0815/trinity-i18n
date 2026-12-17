@@ -11,9 +11,9 @@
 -->
 <template>
   <div data-testid="task-refs">
-    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400">GitHub issues and PRs</h3>
+    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400">{{ uiText('GitHub issues and PRs') }}</h3>
     <p v-if="!refs.length" class="mt-1 text-sm text-gray-500 dark:text-gray-400" data-testid="task-refs-empty">
-      Link the GitHub issue or PR this work happens in. Trinity only reads its title and state; a merged PR or a closed issue is evidence for the done claim, not a done.
+      {{ uiText('Link the GitHub issue or PR this work happens in. Trinity only reads its title and state; a merged PR or a closed issue is evidence for the done claim, not a done.') }}
     </p>
     <ul v-else class="mt-1 divide-y divide-gray-100 dark:divide-gray-750 rounded-md border border-gray-200 dark:border-gray-750">
       <li v-for="r in refs" :key="r.id" class="flex items-center gap-2 px-3 py-2 text-sm" :data-testid="`task-ref-${r.id}`">
@@ -39,12 +39,12 @@
           :disabled="removing === r.id"
           :data-testid="`task-ref-remove-${r.id}`"
           @click="remove(r)"
-        >Remove</button>
+        >{{ uiText('Remove') }}</button>
       </li>
     </ul>
 
     <div v-if="verifying && evidence.length" class="mt-2 rounded-md bg-gray-50 dark:bg-gray-900 px-3 py-2" data-testid="task-ref-evidence">
-      <p class="text-xs font-medium text-gray-700 dark:text-gray-300">Evidence for the done claim</p>
+      <p class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('Evidence for the done claim') }}</p>
       <ul class="mt-1 flex flex-wrap gap-x-3 gap-y-1">
         <li v-for="r in evidence" :key="r.id" class="flex items-center gap-1.5 text-xs">
           <span class="font-mono text-gray-700 dark:text-gray-300">{{ refLabel(r) }}</span>
@@ -60,16 +60,17 @@
           v-model="text"
           :maxlength="REF_TEXT_MAX"
           placeholder="owner/repo#123 or a GitHub issue or PR link"
-          aria-label="GitHub issue or PR"
+          :aria-label="uiText('GitHub issue or PR')"
           :error="error"
         />
       </div>
-      <BaseButton type="submit" size="sm" variant="secondary" :loading="adding" loading-label="Adding…" :disabled="!text.trim()" data-testid="task-ref-add">Add</BaseButton>
+      <BaseButton type="submit" size="sm" variant="secondary" :loading="adding" loading-label="Adding…" :disabled="!text.trim()" data-testid="task-ref-add">{{ uiText('Add') }}</BaseButton>
     </form>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

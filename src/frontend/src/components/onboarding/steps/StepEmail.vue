@@ -35,7 +35,7 @@
         v-if="codeSent"
         v-model="code"
         label="Confirmation code"
-        placeholder="6-digit code"
+        :placeholder="uiText('6-digit code')"
         inputmode="numeric"
         autocomplete="one-time-code"
         :disabled="saving"
@@ -62,7 +62,7 @@
           data-testid="first-run-email-change"
           @click="reset"
         >
-          Use a different email
+          {{ uiText('Use a different email') }}
         </BaseButton>
       </div>
     </form>
@@ -71,6 +71,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import { useAuthStore } from '../../../stores/auth'
 import BaseButton from '../../base/BaseButton.vue'

@@ -30,7 +30,7 @@
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load loops"
+      :title="uiText('Couldn\'t load loops')"
       :message="store.error || 'The loops for this chat could not be read.'"
       :retrying="store.loading"
       @retry="store.fetchLoops()"
@@ -49,7 +49,7 @@
         <p class="text-sm font-semibold">{{ emptyCopy.title }}</p>
         <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400 max-w-[36ch] mx-auto">{{ emptyCopy.body }}</p>
         <BaseButton size="sm" variant="primary" class="mt-4" @click="showForm = true">
-          Start a loop
+          {{ uiText('Start a loop') }}
         </BaseButton>
       </div>
 
@@ -111,13 +111,13 @@
           </select>
         </label>
         <label class="block text-[11px] text-gray-500 dark:text-gray-400">
-          Do this each run
+          {{ uiText('Do this each run') }}
           <textarea
             v-model="form.message"
             rows="2"
             data-testid="portal-loop-message"
             class="mt-0.5 w-full text-xs rounded border-gray-300 dark:border-gray-600 dark:bg-gray-800"
-            placeholder="Take the next item and…"
+            :placeholder="uiText('Take the next item and…')"
           ></textarea>
         </label>
         <p v-if="errors.message" class="text-[11px] text-status-danger-600 dark:text-status-danger-400">{{ errors.message }}</p>
@@ -138,7 +138,7 @@
         <p v-if="errors.max_cost_usd" class="text-[11px] text-status-danger-600 dark:text-status-danger-400">{{ errors.max_cost_usd }}</p>
 
         <p class="text-[11px] text-gray-500 dark:text-gray-400">
-          It also stops by itself after
+          {{ uiText('It also stops by itself after') }}
           <strong>{{ GUARDRAIL_DEFAULTS.no_progress_threshold }}</strong>
           identical replies in a row, and after
           <strong>{{ GUARDRAIL_DEFAULTS.max_consecutive_failures }}</strong>
@@ -150,7 +150,7 @@
           <BaseButton size="sm" variant="primary" :disabled="store.starting" @click="onStart">
             {{ store.starting ? 'Starting…' : 'Start' }}
           </BaseButton>
-          <BaseButton size="sm" variant="secondary" @click="showForm = false">Cancel</BaseButton>
+          <BaseButton size="sm" variant="secondary" @click="showForm = false">{{ uiText('Cancel') }}</BaseButton>
         </div>
       </div>
 
@@ -160,13 +160,14 @@
         variant="secondary"
         @click="showForm = true"
       >
-        Start another loop
+        {{ uiText('Start another loop') }}
       </BaseButton>
     </template>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, watch } from 'vue'
 import { usePortalLoopsStore } from '@/stores/portalLoops'
 import { useClientPortalStore } from '@/stores/clientPortal'

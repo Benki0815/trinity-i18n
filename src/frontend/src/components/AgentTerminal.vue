@@ -61,7 +61,7 @@
           @click="connect"
           class="px-3 py-1 text-xs font-medium bg-status-success-600 hover:bg-status-success-700 text-white rounded-lg transition-colors"
         >
-          Connect
+          {{ uiText('Connect') }}
         </button>
         <!-- Disconnect Button -->
         <button
@@ -69,7 +69,7 @@
           @click="disconnect"
           class="px-3 py-1 text-xs font-medium bg-status-danger-600 hover:bg-status-danger-700 text-white rounded-lg transition-colors"
         >
-          Disconnect
+          {{ uiText('Disconnect') }}
         </button>
       </div>
     </div>
@@ -91,6 +91,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { readStoredToken } from '@/utils/platformSession'
 import { Terminal } from '@xterm/xterm'

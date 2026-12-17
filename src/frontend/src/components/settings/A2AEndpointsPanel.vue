@@ -8,7 +8,7 @@
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h2 class="text-lg font-medium text-gray-900 dark:text-white">Outbound A2A endpoints</h2>
+          <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Outbound A2A endpoints') }}</h2>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
             Agents on other instances (or any A2A server) that agents here may call. An agent picks a
             target by name and never supplies a URL; every agent on this instance may call every
@@ -22,7 +22,7 @@
           <BaseToggle
             :model-value="store.outboundEnabled"
             :disabled="switching || view.state !== 'ready' && view.state !== 'empty'"
-            aria-label="Allow outbound A2A calls"
+            :aria-label="uiText('Allow outbound A2A calls')"
             data-testid="a2a-outbound-toggle"
             @update:model-value="toggleOutbound"
           />
@@ -32,14 +32,14 @@
 
     <div class="p-6 space-y-5">
       <div v-if="view.state === 'loading'" aria-busy="true">
-        <span class="sr-only">Loading outbound endpoints…</span>
+        <span class="sr-only">{{ uiText('Loading outbound endpoints…') }}</span>
         <SkeletonLoader :count="3" height="2rem" gap="0.75rem" />
       </div>
 
       <LoadFailed
         v-else-if="view.state === 'failed'"
         dense
-        title="Couldn't load the outbound endpoints"
+        :title="uiText('Couldn\'t load the outbound endpoints')"
         :message="store.endpointsError"
         :retrying="store.endpointsLoading"
         @retry="store.loadEndpoints()"
@@ -60,7 +60,7 @@
           class="rounded-md border border-status-warning-200 dark:border-status-warning-500/30 bg-status-warning-50 dark:bg-status-warning-500/10 px-4 py-3 text-sm text-status-warning-700 dark:text-status-warning-300"
           data-testid="a2a-outbound-off"
         >
-          Outbound calls are off: a registered endpoint cannot be called until the switch above is on.
+          {{ uiText('Outbound calls are off: a registered endpoint cannot be called until the switch above is on.') }}
         </div>
 
         <!-- The list: bounded viewport, sticky header, stated total (principle 28). -->
@@ -72,14 +72,13 @@
                   <th class="px-3 py-2 text-left font-medium">Name</th>
                   <th class="px-3 py-2 text-left font-medium">URL</th>
                   <th class="px-3 py-2 text-left font-medium">Auth</th>
-                  <th class="px-3 py-2 text-right font-medium"><span class="sr-only">Actions</span></th>
+                  <th class="px-3 py-2 text-right font-medium"><span class="sr-only">{{ uiText('Actions') }}</span></th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                 <tr v-if="view.state === 'empty'">
                   <td colspan="4" class="px-3 py-6 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="a2a-endpoints-empty">
-                    No endpoints yet. Register the first one below — for another Trinity instance,
-                    use its agent's A2A URL and the AAuth scheme.
+                    {{ uiText('No endpoints yet. Register the first one below — for another Trinity instance,\n                    use its agent\'s A2A URL and the AAuth scheme.') }}
                   </td>
                 </tr>
                 <tr v-for="ep in store.endpoints" :key="ep.id" :data-testid="`a2a-endpoint-${ep.name}`">
@@ -91,8 +90,8 @@
                     </BaseBadge>
                   </td>
                   <td class="px-3 py-2 text-right whitespace-nowrap">
-                    <BaseButton variant="ghost" size="sm" :disabled="busy" @click="edit(ep)">Edit</BaseButton>
-                    <BaseButton variant="ghost" size="sm" :disabled="busy" :data-testid="`a2a-remove-${ep.name}`" @click="askRemove(ep)">Remove</BaseButton>
+                    <BaseButton variant="ghost" size="sm" :disabled="busy" @click="edit(ep)">{{ uiText('Edit') }}</BaseButton>
+                    <BaseButton variant="ghost" size="sm" :disabled="busy" :data-testid="`a2a-remove-${ep.name}`" @click="askRemove(ep)">{{ uiText('Remove') }}</BaseButton>
                   </td>
                 </tr>
               </tbody>
@@ -139,7 +138,7 @@
                 : 'The stored credential is sent as Authorization: Bearer.'"
               data-testid="a2a-endpoint-scheme"
             >
-              <option value="bearer">Bearer credential</option>
+              <option value="bearer">{{ uiText('Bearer credential') }}</option>
               <option value="aauth">AAuth (signed as the agent)</option>
             </BaseSelect>
             <BaseInput
@@ -158,14 +157,14 @@
               class="text-xs text-status-warning-700 dark:text-status-warning-300 self-end"
               data-testid="a2a-endpoint-drop-note"
             >
-              Saving drops the stored credential — an AAuth endpoint holds none.
+              {{ uiText('Saving drops the stored credential — an AAuth endpoint holds none.') }}
             </p>
           </div>
           <div class="flex items-center gap-2">
             <BaseButton type="submit" :disabled="busy || !canSave" :loading="saving" loading-label="Saving…" data-testid="a2a-endpoint-save">
               {{ editing ? 'Save changes' : 'Register' }}
             </BaseButton>
-            <BaseButton v-if="editing" variant="secondary" :disabled="busy" @click="resetForm">Cancel</BaseButton>
+            <BaseButton v-if="editing" variant="secondary" :disabled="busy" @click="resetForm">{{ uiText('Cancel') }}</BaseButton>
           </div>
         </form>
       </template>
@@ -183,6 +182,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, reactive, onMounted } from 'vue'
 import { useA2aFederationStore } from '../../stores/a2aFederation'
 import { viewState } from '../../utils/loadingState'

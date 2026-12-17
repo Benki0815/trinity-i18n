@@ -422,7 +422,7 @@
           <template v-else-if="store.error">
             <p :class="STAGE_TITLE">{{ ROSTER_LOAD_FAILED_TITLE }}</p>
             <p :class="STAGE_BODY">{{ store.error }}</p>
-            <button :class="STAGE_ACTION" @click="store.fetchRoster()">Try again</button>
+            <button :class="STAGE_ACTION" @click="store.fetchRoster()">{{ uiText('Try again') }}</button>
           </template>
           <template v-else>
             <p :class="STAGE_TITLE">This conversation isn't available on this instance</p>
@@ -483,7 +483,7 @@
           <p :class="STAGE_BODY">
             They're not enabled on this instance, or not for your account. Ask an administrator if you expected them.
           </p>
-          <button :class="STAGE_ACTION" @click="router.push('/workspace')">Back to chats</button>
+          <button :class="STAGE_ACTION" @click="router.push('/workspace')">{{ uiText('Back to chats') }}</button>
         </div>
 
         <!-- #3140: a chat URL this viewer cannot open. Before the conversation,
@@ -590,7 +590,7 @@
                 class="ml-auto shrink-0 underline hover:no-underline text-status-warning-700 dark:text-status-warning-300"
                 data-testid="portal-title-notice-dismiss"
                 @click="titleNoticeDismissed = true"
-              >Dismiss</button>
+              >{{ uiText('Dismiss') }}</button>
             </div>
           </template>
           <template #empty>
@@ -658,7 +658,7 @@
           <template v-else-if="store.error">
             <p :class="STAGE_TITLE">{{ ROSTER_LOAD_FAILED_TITLE }}</p>
             <p :class="STAGE_BODY">{{ store.error }}</p>
-            <button :class="STAGE_ACTION" @click="store.fetchRoster()">Try again</button>
+            <button :class="STAGE_ACTION" @click="store.fetchRoster()">{{ uiText('Try again') }}</button>
           </template>
           <!-- ent#1201: accepted, and the agent is on its way. One line, no
                agent name, in the place the conversation will mount — the
@@ -993,6 +993,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import PortalUndoToast from '@/components/portal/PortalUndoToast.vue'
 import { ref, computed, watch, onMounted, onBeforeUnmount, onUnmounted, nextTick, toRaw } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

@@ -130,7 +130,7 @@
               @click="retryLastMessage"
               class="ml-2 text-xs text-status-danger-600 dark:text-status-danger-400 hover:text-status-danger-700 dark:hover:text-status-danger-300 underline"
             >
-              Retry
+              {{ uiText('Retry') }}
             </button>
           </div>
         </div>
@@ -224,7 +224,7 @@
             </div>
 
             <div>
-              <div class="text-xs font-medium text-gray-700 dark:text-gray-300">Type</div>
+              <div class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('Type') }}</div>
               <div class="text-gray-900 dark:text-gray-100">{{ mode === 'feedback' ? '💬 Feedback' : (mode === 'feature' ? '✨ Feature request' : '🐛 Bug report') }}</div>
             </div>
             <div>
@@ -232,7 +232,7 @@
               <div class="text-gray-900 dark:text-gray-100 break-words">{{ pendingPayload.title }}</div>
             </div>
             <div>
-              <div class="text-xs font-medium text-gray-700 dark:text-gray-300">Description</div>
+              <div class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('Description') }}</div>
               <div class="text-gray-900 dark:text-gray-100 whitespace-pre-wrap break-words">{{ pendingPayload.description }}</div>
             </div>
             <div v-if="pendingPayload.email">
@@ -262,7 +262,7 @@
                 :disabled="bugSubmitting"
                 class="flex-1 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm"
               >
-                Back
+                {{ uiText('Back') }}
               </button>
               <button
                 @click="submitReport"
@@ -316,6 +316,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { useI18n } from '../i18n'
 const { t } = useI18n()
 import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'

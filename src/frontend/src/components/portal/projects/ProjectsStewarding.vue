@@ -9,7 +9,7 @@
     <SkeletonLoader v-if="view.state === 'loading'" :count="3" height="4.5rem" gap="0.75rem" />
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load the projects you steward"
+      :title="uiText('Couldn\'t load the projects you steward')"
       :message="state.error"
       :retrying="state.loading"
       @retry="store.fetchStewarding()"
@@ -17,9 +17,9 @@
     <template v-else>
       <InlineError v-if="view.stale" :message="state.error" @dismiss="store.fetchStewarding()" />
       <div v-if="view.state === 'empty'" class="py-12 text-center" data-testid="stewarding-empty">
-        <p class="text-base font-semibold text-gray-900 dark:text-gray-100">You don't steward any projects</p>
+        <p class="text-base font-semibold text-gray-900 dark:text-gray-100">{{ uiText('You don\'t steward any projects') }}</p>
         <p class="mx-auto mt-1.5 max-w-[48ch] text-sm text-gray-600 dark:text-gray-300">
-          A project's steward keeps it moving: verifies finished tasks, unblocks stuck ones and says how it's going. You're the steward of projects you create, unless you name someone else.
+          {{ uiText('A project\'s steward keeps it moving: verifies finished tasks, unblocks stuck ones and says how it\'s going. You\'re the steward of projects you create, unless you name someone else.') }}
         </p>
       </div>
       <ul v-else class="space-y-2">
@@ -41,7 +41,7 @@
             <ul v-if="lines(d).length" class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700 dark:text-gray-300">
               <li v-for="line in lines(d)" :key="line.key" :data-testid="`stewarding-${d.project.id}-${line.key}`">{{ line.text }}</li>
             </ul>
-            <p v-else class="mt-2 text-sm text-gray-600 dark:text-gray-300">Nothing needs you here.</p>
+            <p v-else class="mt-2 text-sm text-gray-600 dark:text-gray-300">{{ uiText('Nothing needs you here.') }}</p>
           </button>
         </li>
       </ul>
@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import SkeletonLoader from '@/components/SkeletonLoader.vue'

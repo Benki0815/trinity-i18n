@@ -126,7 +126,7 @@
           :title="card.run.title"
           :data-testid="`skill-run-${card.name}`"
           @click="$emit('run')"
-        >Run</BaseButton>
+        >{{ uiText('Run') }}</BaseButton>
         <BaseButton
           size="sm"
           variant="secondary"
@@ -198,6 +198,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

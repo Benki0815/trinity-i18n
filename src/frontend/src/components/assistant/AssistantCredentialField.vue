@@ -83,14 +83,14 @@
           loading-label="Storing…"
           :disabled="!value || store.sending"
           data-testid="assistant-credential-save"
-        >Save</BaseButton>
+        >{{ uiText('Save') }}</BaseButton>
         <BaseButton
           variant="secondary"
           size="sm"
           :disabled="running || store.sending"
           data-testid="assistant-credential-cancel"
           @click="cancel"
-        >Cancel</BaseButton>
+        >{{ uiText('Cancel') }}</BaseButton>
       </div>
     </template>
     <p
@@ -107,6 +107,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import BaseButton from '../base/BaseButton.vue'
 import BaseInput from '../base/BaseInput.vue'

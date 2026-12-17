@@ -76,7 +76,7 @@
 
       <!-- Context -->
       <div v-if="item.context && Object.keys(item.context).length > 0" class="p-4 border-b border-gray-200 dark:border-gray-700">
-        <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Context</h3>
+        <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{{ uiText('Context') }}</h3>
         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
           <dl class="space-y-1.5">
             <div v-for="(value, key) in item.context" :key="key" class="flex items-start gap-3 text-sm">
@@ -98,7 +98,7 @@
 
       <!-- Already responded info -->
       <div v-if="item.status !== 'pending'" class="p-4 border-b border-gray-200 dark:border-gray-700">
-        <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Response</h3>
+        <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{{ uiText('Response') }}</h3>
         <div class="bg-status-success-50 dark:bg-status-success-900/20 rounded-lg p-3 space-y-1">
           <!-- #3246: a row the platform ended is not a person's answer — say who
                ended it and why (utils/operatorQueue.js::queueEndingText). -->
@@ -178,7 +178,7 @@
             v-model="responseText"
             rows="4"
             class="w-full text-sm rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
-            placeholder="Type your answer..."
+            :placeholder="uiText('Type your answer...')"
           ></textarea>
           <button
             @click="submitQuestionResponse"
@@ -188,14 +188,14 @@
               ? 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600'
               : 'bg-gray-300 dark:bg-gray-600 cursor-not-allowed'"
           >
-            Send Answer
+            {{ uiText('Send Answer') }}
           </button>
         </div>
 
         <!-- trinity-enterprise#1066: a credential ask has no respond box — it is
              answered only through the secret field in the person's Workspace. -->
         <p v-else-if="responseKind === 'credential'" class="text-sm" data-testid="queue-credential-notice">
-          Answered in the person's Workspace, through the secret field. It can't be answered from here.
+          {{ uiText('Answered in the person\'s Workspace, through the secret field. It can\'t be answered from here.') }}
         </p>
 
         <!-- Alert type: acknowledge button -->
@@ -219,6 +219,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, computed } from 'vue'
 import { renderMarkdown } from '../../utils/markdown'
 import { useOperatorQueueStore } from '../../stores/operatorQueue'

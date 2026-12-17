@@ -13,7 +13,7 @@
 <template>
   <div v-if="rows.length" data-testid="queue-proposal">
     <p class="text-[11px] font-mono font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-      Proposed action
+      {{ uiText('Proposed action') }}
     </p>
     <dl
       class="mt-1 rounded-lg bg-gray-50 dark:bg-gray-900/50 px-3 py-2 space-y-1"
@@ -34,6 +34,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { proposalRows } from '../../utils/operatorQueue'
 

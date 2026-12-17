@@ -92,7 +92,7 @@
           v-if="gitChangesCount === 0 && ahead === 0 && gitBehind === 0"
           variant="neutral"
           size="sm"
-          title="Nothing to push or pull"
+          :title="uiText('Nothing to push or pull')"
           data-testid="agent-header-git-insync"
         >in sync</BaseBadge>
       </div>
@@ -135,14 +135,14 @@
           <path v-if="tags.length" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536M9 13l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 16.536 9 17l.464-3.536z" />
           <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        <span v-if="!tags.length">Add tag</span>
+        <span v-if="!tags.length">{{ uiText('Add tag') }}</span>
       </button>
     </div>
 
     <BaseModal
       v-if="showTags"
       v-model="editorOpen"
-      aria-label="Agent tags"
+      :aria-label="uiText('Agent tags')"
       panel-class="relative w-full max-w-sm rounded-lg bg-white p-4 shadow-xl dark:bg-gray-800"
     >
       <h2 class="text-[14px] font-semibold text-gray-900 dark:text-gray-100 mb-3">Tags</h2>
@@ -159,13 +159,14 @@
         />
       </div>
       <div class="mt-4 flex justify-end">
-        <BaseButton variant="secondary" size="sm" @click="editorOpen = false">Done</BaseButton>
+        <BaseButton variant="secondary" size="sm" @click="editorOpen = false">{{ uiText('Done') }}</BaseButton>
       </div>
     </BaseModal>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseBadge from './base/BaseBadge.vue'
 import BaseButton from './base/BaseButton.vue'

@@ -30,7 +30,7 @@
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
           </svg>
-          <span>Add</span>
+          <span>{{ uiText('Add') }}</span>
         </button>
 
         <div v-else class="relative">
@@ -67,7 +67,7 @@
         v-if="tags.length === 0 && !editable"
         class="text-xs text-gray-500 dark:text-gray-400 italic"
       >
-        No tags
+        {{ uiText('No tags') }}
       </span>
     </div>
 
@@ -77,6 +77,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch, nextTick } from 'vue'
 
 const props = defineProps({

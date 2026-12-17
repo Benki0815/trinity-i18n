@@ -75,7 +75,7 @@
           v-if="isExpanded"
           @click.stop="store.toggleExpand(item.id)"
           class="flex-shrink-0 p-1 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded"
-          aria-label="Collapse"
+          :aria-label="uiText('Collapse')"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -112,7 +112,7 @@
         class="mx-4 mb-4 rounded-lg bg-status-info-50 dark:bg-status-info-900/20 px-3 py-2 text-sm text-status-info-700 dark:text-status-info-300"
         data-testid="queue-addressed-waiting"
       >
-        Waiting on <span class="font-semibold">{{ addressedWaiting }}</span>.
+        {{ uiText('Waiting on') }} <span class="font-semibold">{{ addressedWaiting }}</span>.
         Only they can decide this, from their Workspace Inbox.
       </p>
 
@@ -223,7 +223,7 @@
             v-model="responseText"
             rows="3"
             class="w-full text-sm rounded-lg border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-blue-500 focus:border-blue-500"
-            placeholder="Type your answer..."
+            :placeholder="uiText('Type your answer...')"
             @click.stop
           ></textarea>
           <div class="flex justify-end">
@@ -235,7 +235,7 @@
                 ? 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600'
                 : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'"
             >
-              Send Answer
+              {{ uiText('Send Answer') }}
             </button>
           </div>
         </div>
@@ -244,7 +244,7 @@
              the value is typed into the masked field in the person's
              Workspace, and the backend refuses any other answer. -->
         <p v-else-if="responseKind === 'credential'" class="text-xs" data-testid="queue-credential-notice">
-          Answered in the person's Workspace, through the secret field. It can't be answered from here.
+          {{ uiText('Answered in the person\'s Workspace, through the secret field. It can\'t be answered from here.') }}
         </p>
 
         <!-- Alert: acknowledge -->
@@ -253,7 +253,7 @@
             @click.stop="store.acknowledgeItem(item.id)"
             class="px-5 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
           >
-            Got it
+            {{ uiText('Got it') }}
           </button>
         </div>
       </div>
@@ -262,6 +262,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch } from 'vue'
 import AskMarkdown from './AskMarkdown.vue'
 import { useOperatorQueueStore } from '../../stores/operatorQueue'

@@ -3,9 +3,9 @@
     <!-- Header -->
     <div class="flex items-center justify-between mb-4">
       <div>
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white">Loops</h3>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Loops') }}</h3>
         <p class="text-sm text-gray-500 dark:text-gray-400">
-          Run a task repeatedly — fixed count or until a stop signal. Each iteration runs sequentially.
+          {{ uiText('Run a task repeatedly — fixed count or until a stop signal. Each iteration runs sequentially.') }}
         </p>
       </div>
       <button
@@ -24,7 +24,7 @@
       <form @submit.prevent="submit" class="space-y-4">
         <!-- Message template -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message template <span class="text-status-danger-500">*</span></label>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Message template') }} <span class="text-status-danger-500">*</span></label>
           <textarea
             v-model="form.message"
             rows="4"
@@ -33,15 +33,15 @@
             class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
           ></textarea>
           <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Use <code class="px-1 bg-gray-200 dark:bg-gray-700 rounded">{{ RUN_VAR }}</code> for the 1-indexed run number and
-            <code class="px-1 bg-gray-200 dark:bg-gray-700 rounded">{{ PREV_VAR }}</code> for the previous iteration's output.
+            {{ uiText('Use') }} <code class="px-1 bg-gray-200 dark:bg-gray-700 rounded">{{ RUN_VAR }}</code> for the 1-indexed run number and
+            <code class="px-1 bg-gray-200 dark:bg-gray-700 rounded">{{ PREV_VAR }}</code> {{ uiText('for the previous iteration\'s output.') }}
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Max runs -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max runs <span class="text-status-danger-500">*</span></label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Max runs') }} <span class="text-status-danger-500">*</span></label>
             <input
               v-model.number="form.max_runs"
               type="number"
@@ -55,14 +55,14 @@
 
           <!-- Stop signal -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Stop signal</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Stop signal') }}</label>
             <input
               v-model="form.stop_signal"
               type="text"
               placeholder="optional — substring that ends the loop"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">If a response contains this text, the loop stops early.</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ uiText('If a response contains this text, the loop stops early.') }}</p>
           </div>
 
           <!-- Delay -->
@@ -85,7 +85,7 @@
               type="number"
               min="10"
               max="7200"
-              placeholder="agent default"
+              :placeholder="uiText('agent default')"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
           </div>
@@ -98,10 +98,10 @@
               type="number"
               min="1"
               max="604800"
-              placeholder="no deadline"
+              :placeholder="uiText('no deadline')"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Total wall-clock limit; checked between runs. Must be ≥ the per-run timeout.</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ uiText('Total wall-clock limit; checked between runs. Must be ≥ the per-run timeout.') }}</p>
           </div>
 
           <!-- Max cost (USD budget) #1155 -->
@@ -112,7 +112,7 @@
               type="number"
               min="0.01"
               step="0.01"
-              placeholder="no budget"
+              :placeholder="uiText('no budget')"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Hard USD budget; checked between runs (the current run always finishes).</p>
@@ -120,7 +120,7 @@
 
           <!-- No-progress threshold (doom-loop detection) #1157 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">No-progress threshold</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('No-progress threshold') }}</label>
             <input
               v-model.number="form.no_progress_threshold"
               type="number"
@@ -133,19 +133,19 @@
 
           <!-- Failure policy (#1167) -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">On iteration failure</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('On iteration failure') }}</label>
             <select
               v-model="form.on_failure"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             >
               <option value="abort">Abort — stop the loop (default)</option>
-              <option value="continue">Continue — skip to next run</option>
+              <option value="continue">{{ uiText('Continue — skip to next run') }}</option>
             </select>
           </div>
 
           <!-- Max consecutive failures (continue mode only) -->
           <div v-if="form.on_failure === 'continue'">
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max consecutive failures</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Max consecutive failures') }}</label>
             <input
               v-model.number="form.max_consecutive_failures"
               type="number"
@@ -153,20 +153,20 @@
               max="100"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
-            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Abort the loop as failed after this many failures in a row.</p>
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('Abort the loop as failed after this many failures in a row.') }}</p>
           </div>
         </div>
 
         <!-- Model -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Model</label>
-          <ModelSelector v-model="form.model" placeholder="Agent default" />
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Model') }}</label>
+          <ModelSelector v-model="form.model" :placeholder="uiText('Agent default')" />
         </div>
 
         <!-- Allowed tools -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Allowed tools</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ uiText('Allowed tools') }}</label>
             <button
               type="button"
               @click="toggleAllTools"
@@ -213,7 +213,7 @@
             @click="resetForm"
             class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
           >
-            Reset
+            {{ uiText('Reset') }}
           </button>
           <button
             type="submit"
@@ -228,12 +228,12 @@
 
     <!-- Loading -->
     <div v-if="store.loading && !store.loops.length" class="text-center py-8 text-gray-500 dark:text-gray-400">
-      Loading loops…
+      {{ uiText('Loading loops…') }}
     </div>
 
     <!-- Empty -->
     <div v-else-if="!store.loops.length" class="text-center py-8 text-gray-500 dark:text-gray-400">
-      No loops yet. Start one with “Run Loop”.
+      {{ uiText('No loops yet. Start one with “Run Loop”.') }}
     </div>
 
     <!-- Loop list -->
@@ -295,7 +295,7 @@
 
           <!-- Deadline (#1156) -->
           <div v-if="loop.max_duration_seconds" class="text-xs text-gray-600 dark:text-gray-400">
-            <span class="font-medium text-gray-500 dark:text-gray-400">Deadline:</span>
+            <span class="font-medium text-gray-500 dark:text-gray-400">{{ uiText('Deadline:') }}</span>
             {{ formatSeconds(loop.elapsed_seconds) }} / {{ formatSeconds(loop.max_duration_seconds) }} elapsed
           </div>
 
@@ -309,7 +309,7 @@
           <div>
             <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">Runs</p>
             <div v-if="!loop.runs || !loop.runs.length" class="text-sm text-gray-500 dark:text-gray-400">
-              No runs yet.
+              {{ uiText('No runs yet.') }}
             </div>
             <!-- #1925 triage — NOT a tab strip: a bounded wide table. Horizontal scroll
                  INSIDE the container is the correct treatment for unbounded column width
@@ -322,9 +322,9 @@
                   <tr class="text-left text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
                     <th class="py-1 pr-4 font-medium">#</th>
                     <th class="py-1 pr-4 font-medium">Status</th>
-                    <th class="py-1 pr-4 font-medium">Cost</th>
-                    <th class="py-1 pr-4 font-medium">Duration</th>
-                    <th class="py-1 font-medium">Response</th>
+                    <th class="py-1 pr-4 font-medium">{{ uiText('Cost') }}</th>
+                    <th class="py-1 pr-4 font-medium">{{ uiText('Duration') }}</th>
+                    <th class="py-1 font-medium">{{ uiText('Response') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -347,7 +347,7 @@
 
           <!-- Last full response -->
           <div v-if="loop.last_response">
-            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Last response</p>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{{ uiText('Last response') }}</p>
             <div
               class="prose prose-sm dark:prose-invert max-w-none max-h-80 overflow-y-auto p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md"
               v-html="renderMarkdown(loop.last_response)"
@@ -360,6 +360,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, onMounted, onUnmounted, watch } from 'vue'
 import { useLoopsStore } from '../stores/loops'
 import { renderMarkdown } from '../utils/markdown'

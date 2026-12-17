@@ -219,7 +219,7 @@
           variant="secondary"
           :data-testid="`${tid.prefix}-undo-${ask.id}`"
           @click="undoDismiss(ask)"
-        >Undo</BaseButton>
+        >{{ uiText('Undo') }}</BaseButton>
       </div>
 
       <!-- ent#429: the conversation this ask was raised against. Shown only when
@@ -239,7 +239,7 @@
         :data-testid="`${tid.prefix}-open-thread-${ask.id}`"
         @click="emit('open-thread', { id: askThreadLink(ask, currentSessionId), agent_name: ask.agent_name })"
       >
-        Open the conversation
+        {{ uiText('Open the conversation') }}
         <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
       </button>
 
@@ -419,7 +419,7 @@
             title="End this ask without answering. The agent is told you chose not to decide."
             :data-testid="`${tid.prefix}-dismiss-${ask.id}`"
             @click="dismiss(ask)"
-          >Dismiss</BaseButton>
+          >{{ uiText('Dismiss') }}</BaseButton>
         </div>
 
         <p v-if="errors[ask.id] || store.askDismissErrors[ask.id]" class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ errors[ask.id] || store.askDismissErrors[ask.id] }}</p>
@@ -429,6 +429,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, reactive, ref, watch, onBeforeUnmount } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

@@ -306,7 +306,7 @@
                   inputmode="numeric"
                   autocomplete="one-time-code"
                   aria-label="Confirmation code"
-                  placeholder="6-digit code"
+                  :placeholder="uiText('6-digit code')"
                   v-model="adminEmailCode"
                   :disabled="savingAdminEmail"
                   :class="[SETTINGS_TEXT_INPUT_CLASS, 'w-32']"
@@ -362,7 +362,7 @@
                 <!-- Public URL -->
                 <div>
                   <label for="public-url" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Public URL
+                    {{ uiText('Public URL') }}
                   </label>
                   <div class="mt-1 flex gap-2">
                     <input
@@ -382,7 +382,7 @@
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      Save
+                      {{ uiText('Save') }}
                     </button>
                   </div>
                   <!-- Status -->
@@ -391,7 +391,7 @@
                       <svg class="h-4 w-4 text-status-success-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                       </svg>
-                      <span class="text-status-success-700 dark:text-status-success-400">Saved</span>
+                      <span class="text-status-success-700 dark:text-status-success-400">{{ uiText('Saved') }}</span>
                     </template>
                     <!-- #2691: a saved URL is a string an admin typed. On a
                          provisioned install the tick waits until a request for
@@ -482,14 +482,14 @@
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      Save
+                      {{ uiText('Save') }}
                     </button>
                   </div>
                   <div v-if="platformDefaultModelSaveSuccess" class="mt-1 flex items-center text-sm text-status-success-700 dark:text-status-success-400">
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    Saved
+                    {{ uiText('Saved') }}
                   </div>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
                     Model used for schedules and chats where no model is explicitly selected.
@@ -515,7 +515,7 @@
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    Saved
+                    {{ uiText('Saved') }}
                   </div>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
                     Secure-by-default. When on, newly created agents require a verified email on
@@ -545,14 +545,14 @@
                       :disabled="savingCeiling"
                       class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      Save
+                      {{ uiText('Save') }}
                     </button>
                   </div>
                   <div v-if="ceilingSaveSuccess" class="mt-1 flex items-center text-sm text-status-success-700 dark:text-status-success-400">
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    Saved
+                    {{ uiText('Saved') }}
                   </div>
                   <p v-if="ceilingError" class="mt-1 text-sm text-status-danger-600 dark:text-status-danger-400">
                     {{ ceilingError }}
@@ -592,10 +592,10 @@
                       @click="saveProactiveLimits"
                       :disabled="savingProactive"
                       class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >Save</button>
+                    >{{ uiText('Save') }}</button>
                     <span v-if="proactiveSaveSuccess" class="inline-flex items-center text-sm text-status-success-700 dark:text-status-success-400">
                       <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                      Saved
+                      {{ uiText('Saved') }}
                     </span>
                   </div>
                   <p v-for="w in proactiveWarnings" :key="w" class="mt-1 text-xs text-status-warning-700 dark:text-status-warning-400">⚠ {{ w }}</p>
@@ -655,7 +655,7 @@
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    Saved
+                    {{ uiText('Saved') }}
                   </div>
                   <p v-if="brainOrbError" class="mt-2 text-sm text-status-danger-600 dark:text-status-danger-400">
                     {{ brainOrbError }}
@@ -715,14 +715,14 @@
                         @click="saveElevenLabsKey"
                         :disabled="savingElevenLabs || !elevenLabs.apiKeyInput.trim()"
                         class="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50"
-                      >Save</button>
+                      >{{ uiText('Save') }}</button>
                       <button
                         v-if="elevenLabs.keyConfigured && elevenLabs.keySource === 'override'"
                         type="button"
                         @click="clearElevenLabsKey"
                         :disabled="savingElevenLabs"
                         class="px-3 py-1.5 text-sm font-medium rounded-md border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
-                      >Clear</button>
+                      >{{ uiText('Clear') }}</button>
                     </div>
                     <p
                       v-if="sttCapability.tone === 'bad' || sttCapability.tone === 'unverified'"
@@ -758,7 +758,7 @@
                         @click="saveElevenLabsDefaultVoice"
                         :disabled="savingElevenLabs"
                         class="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50"
-                      >Save</button>
+                      >{{ uiText('Save') }}</button>
                     </div>
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                       Agents without their own voice ID fall back to this one.
@@ -769,7 +769,7 @@
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    Saved
+                    {{ uiText('Saved') }}
                   </div>
                   <p v-if="elevenLabsError" class="mt-2 text-sm text-status-danger-600 dark:text-status-danger-400">
                     {{ elevenLabsError }}
@@ -944,7 +944,7 @@
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      Save
+                      {{ uiText('Save') }}
                     </button>
                     <button
                       v-if="githubPatStatus.configured && githubPatStatus.source === 'settings'"
@@ -1085,7 +1085,7 @@
                 <!-- Slack Client ID -->
                 <div>
                   <label for="slack-client-id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Client ID
+                    {{ uiText('Client ID') }}
                   </label>
                   <div class="mt-1">
                     <input
@@ -1314,12 +1314,12 @@
                   </summary>
                   <div class="mt-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 space-y-2">
                     <p><strong>1.</strong> Create a Slack App at <a href="https://api.slack.com/apps" target="_blank" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">api.slack.com/apps</a></p>
-                    <p><strong>2.</strong> Copy <strong>Client ID</strong>, <strong>Client Secret</strong>, and <strong>Signing Secret</strong> from Basic Information and save above</p>
+                    <p><strong>2.</strong> Copy <strong>{{ uiText('Client ID') }}</strong>, <strong>Client Secret</strong>, and <strong>Signing Secret</strong> from Basic Information and save above</p>
                     <p><strong>3.</strong> Add Bot Token Scopes: <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:history</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:write</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">chat:write</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">chat:write.customize</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">users:read.email</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">app_mentions:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">channels:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">channels:manage</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">reactions:write</code></p>
                     <p><strong>4.</strong> Enable <strong>Socket Mode</strong> and create an App-Level Token with <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">connections:write</code> scope. Paste it above as App Token.</p>
                     <p><strong>5.</strong> Subscribe to events: <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">message.im</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">app_mention</code></p>
                     <p><strong>6.</strong> Add OAuth Redirect URL: <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs break-all">https://YOUR_DOMAIN/api/public/slack/oauth/callback</code></p>
-                    <p><strong>7.</strong> Click <strong>Connect</strong> above to start receiving messages</p>
+                    <p><strong>7.</strong> Click <strong>{{ uiText('Connect') }}</strong> above to start receiving messages</p>
                     <p><strong>8.</strong> Install the app to your workspace, then bind agents to channels from each agent's Settings › Channels</p>
                   </div>
                 </details>
@@ -1381,7 +1381,7 @@ Example:
                 <!-- Character Count -->
                 <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400">
                   <span>{{ trinityPrompt.length }} characters</span>
-                  <span v-if="hasChanges" class="text-state-autonomous-700 dark:text-state-autonomous-400">Unsaved changes</span>
+                  <span v-if="hasChanges" class="text-state-autonomous-700 dark:text-state-autonomous-400">{{ uiText('Unsaved changes') }}</span>
                 </div>
 
                 <!-- Action Buttons -->
@@ -1391,7 +1391,7 @@ Example:
                     :disabled="saving || !trinityPrompt"
                     class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Clear
+                    {{ uiText('Clear') }}
                   </button>
                   <button
                     @click="savePrompt"
@@ -1420,7 +1420,7 @@ Example:
             </div>
             <div class="px-6 py-4">
               <div v-if="buildInfo.loading.value" class="text-sm text-gray-500 dark:text-gray-400">
-                Loading…
+                {{ uiText('Loading…') }}
               </div>
               <div v-else-if="buildInfo.error.value" class="text-sm text-status-danger-600 dark:text-status-danger-400">
                 Failed to load build info.
@@ -1539,7 +1539,7 @@ Example:
                     class="w-56 shrink-0"
                   >
                     <option value="user">{{ WORKSPACE_ONLY_ROLE_LABEL }}</option>
-                    <option value="operator">operator</option>
+                    <option value="operator">{{ uiText('operator') }}</option>
                     <option value="creator">creator</option>
                     <option value="admin">admin</option>
                   </BaseSelect>
@@ -1574,13 +1574,13 @@ Example:
                           Role at first sign-in
                         </th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                          Source
+                          {{ uiText('Source') }}
                         </th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                           Added
                         </th>
                         <th scope="col" class="relative px-6 py-3">
-                          <span class="sr-only">Actions</span>
+                          <span class="sr-only">{{ uiText('Actions') }}</span>
                         </th>
                       </tr>
                     </thead>
@@ -1671,7 +1671,7 @@ Example:
                 <span>
                   {{ workspaceOnlyCount }} {{ workspaceOnlyCount === 1 ? 'account works' : 'accounts work' }}
                   in the Workspace only (role <code>user</code>). Raise anyone who operates agents to
-                  <code>operator</code>.
+                  <code>{{ uiText('operator') }}</code>.
                 </span>
                 <BaseButton variant="ghost" size="sm" type="button" @click="showWorkspaceOnlyUsers = !showWorkspaceOnlyUsers">
                   {{ showWorkspaceOnlyUsers ? 'Show all users' : 'Show only these' }}
@@ -1690,7 +1690,7 @@ Example:
                     <tr>
                       <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">User</th>
                       <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Email</th>
-                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Role</th>
+                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ uiText('Role') }}</th>
                       <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Last Login</th>
                       <!-- #995 — enterprise user management actions; column only when entitled -->
                       <th v-if="umEntitled" scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
@@ -1724,7 +1724,7 @@ Example:
                         >
                           <option value="admin">admin</option>
                           <option value="creator">creator</option>
-                          <option value="operator">operator</option>
+                          <option value="operator">{{ uiText('operator') }}</option>
                           <option value="user">{{ WORKSPACE_ONLY_ROLE_LABEL }}</option>
                         </select>
                         <span v-else class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-purple-100 text-accent-purple-800 dark:bg-accent-purple-900 dark:text-accent-purple-200">
@@ -1739,7 +1739,7 @@ Example:
                           <span v-if="u.suspended_at" class="px-2 py-0.5 font-medium rounded-full bg-status-danger-100 text-status-danger-700 dark:bg-status-danger-900/50 dark:text-status-danger-300">
                             Deactivated
                           </span>
-                          <button @click="openActivity(u)" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">Activity</button>
+                          <button @click="openActivity(u)" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">{{ uiText('Activity') }}</button>
                           <template v-if="u.username !== currentUsername && u.username !== 'admin'">
                             <button v-if="u.suspended_at" @click="reactivateUser(u)" :disabled="umBusy" class="text-status-success-700 dark:text-status-success-400 hover:underline disabled:opacity-50">Reactivate</button>
                             <button v-else @click="suspendUser(u)" :disabled="umBusy" class="text-status-danger-600 dark:text-status-danger-400 hover:underline disabled:opacity-50">Deactivate</button>
@@ -1759,7 +1759,7 @@ Example:
             <div class="relative w-full max-w-md h-full bg-white dark:bg-gray-800 shadow-xl overflow-y-auto">
               <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between sticky top-0 bg-white dark:bg-gray-800">
                 <div>
-                  <h3 class="text-base font-medium text-gray-900 dark:text-white">Activity</h3>
+                  <h3 class="text-base font-medium text-gray-900 dark:text-white">{{ uiText('Activity') }}</h3>
                   <p class="text-xs text-gray-500 dark:text-gray-400">{{ activityUser.name || activityUser.username }}</p>
                 </div>
                 <button @click="closeActivity" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl leading-none">&times;</button>
@@ -1900,7 +1900,7 @@ Example:
                     :disabled="!newTemplateRepo || savingGithubTemplates"
                     class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Add
+                    {{ uiText('Add') }}
                   </button>
                 </div>
                 <p v-if="templateValidationError" class="text-sm text-status-danger-600 dark:text-status-danger-400">
@@ -1919,7 +1919,7 @@ Example:
                           Display Name
                         </th>
                         <th scope="col" class="relative px-6 py-3">
-                          <span class="sr-only">Actions</span>
+                          <span class="sr-only">{{ uiText('Actions') }}</span>
                         </th>
                       </tr>
                     </thead>
@@ -2321,7 +2321,7 @@ Example:
               </svg>
             </div>
             <div class="ml-3">
-              <h3 class="text-sm font-medium text-status-danger-800 dark:text-status-danger-300">Error</h3>
+              <h3 class="text-sm font-medium text-status-danger-800 dark:text-status-danger-300">{{ uiText('Error') }}</h3>
               <p class="mt-1 text-sm text-status-danger-700 dark:text-status-danger-400">{{ error }}</p>
             </div>
           </div>
@@ -2355,6 +2355,7 @@ Example:
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useRole } from '../composables/useRole'

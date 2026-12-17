@@ -1,7 +1,7 @@
 <template>
   <SettingsSection title="Web">
     <ChannelConfigRow
-      title="Public links"
+      :title="uiText('Public links')"
       hint="Shareable chat pages outsiders open in a browser."
       :agent-name="agentName"
       :status-url="`/api/agents/${agentName}/public-links`"
@@ -14,10 +14,10 @@
 
     <SettingRow label="Portal clients" hint="People you've shared this agent with, who sign in by email." testid="channels-portal-clients">
       <template #action>
-        <BaseButton size="sm" variant="secondary" @click="portalOpen = true">Manage</BaseButton>
+        <BaseButton size="sm" variant="secondary" @click="portalOpen = true">{{ uiText('Manage') }}</BaseButton>
       </template>
     </SettingRow>
-    <ChannelConfigDialog v-if="portalOpen" title="Portal clients" @close="portalOpen = false">
+    <ChannelConfigDialog v-if="portalOpen" :title="uiText('Portal clients')" @close="portalOpen = false">
       <PortalClientsPanel :agent-name="agentName" />
     </ChannelConfigDialog>
 
@@ -28,13 +28,14 @@
           :to="{ query: { ...$route.query, tab: 'settings', section: 'storage' } }"
           class="text-sm font-medium text-action-primary-600 hover:text-action-primary-700 dark:text-action-primary-400 dark:hover:text-action-primary-300"
           data-testid="channels-storage-link"
-        >Settings › Storage</router-link>
+        >{{ uiText('Settings › Storage') }}</router-link>
       </template>
     </SettingRow>
   </SettingsSection>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref } from 'vue'
 import { publicLinksStatus } from '../../../utils/channelsPane'
 import BaseButton from '../../base/BaseButton.vue'

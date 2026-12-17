@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Guided credential setup checklist (trinity-enterprise#127).
  *
@@ -195,9 +196,9 @@ watch(
   <BaseCard flush>
     <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-start justify-between gap-3">
       <div>
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white">Credential Setup</h3>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Credential Setup') }}</h3>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-          What this agent needs, what is already set, and where to get each one.
+          {{ uiText('What this agent needs, what is already set, and where to get each one.') }}
         </p>
       </div>
       <button

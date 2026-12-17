@@ -15,11 +15,11 @@
       class="px-2 py-1 rounded font-semibold text-action-primary-300 hover:bg-gray-800 dark:hover:bg-gray-700 transition"
       data-testid="portal-undo-toast-undo"
       @click="$emit('undo')"
-    >Undo</button>
+    >{{ uiText('Undo') }}</button>
     <button
       type="button"
       class="p-1 rounded text-gray-400 hover:text-white hover:bg-gray-800 dark:hover:bg-gray-700 transition"
-      aria-label="Dismiss"
+      :aria-label="uiText('Dismiss')"
       @click="$emit('dismiss')"
     >
       <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The Workspace's one Undo toast (ent#841). Dismisses itself after
  * `UNDO_TOAST_MS`; a new close restarts the clock, so closing two chats in a

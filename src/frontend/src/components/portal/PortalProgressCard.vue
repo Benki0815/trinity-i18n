@@ -7,7 +7,7 @@
     v-if="shouldShow && allDone"
     class="mb-6 flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-750 bg-white dark:bg-gray-800 px-4 py-2"
     data-testid="portal-progress-card-collapsed"
-    aria-label="Your setup progress"
+    :aria-label="uiText('Your setup progress')"
     role="region"
   >
     <span
@@ -19,19 +19,19 @@
       </svg>
     </span>
     <p class="text-sm text-gray-900 dark:text-gray-100 truncate">
-      You're all set up <span class="text-gray-500 dark:text-gray-400">· {{ steps.length }} of {{ steps.length }} steps complete</span>
+      {{ uiText('You\'re all set up') }} <span class="text-gray-500 dark:text-gray-400">· {{ steps.length }} of {{ steps.length }} steps complete</span>
     </p>
   </div>
   <div
     v-else-if="shouldShow"
     class="mb-6 rounded-lg border border-gray-200 dark:border-gray-750 bg-white dark:bg-gray-800 shadow-sm overflow-hidden"
     data-testid="portal-progress-card"
-    aria-label="Your setup progress"
+    :aria-label="uiText('Your setup progress')"
     role="region"
   >
     <!-- Header -->
     <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-750">
-      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Getting set up</p>
+      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Getting set up') }}</p>
       <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
         {{ doneCount }} of {{ steps.length }} steps complete
       </p>
@@ -80,6 +80,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 
 const props = defineProps({

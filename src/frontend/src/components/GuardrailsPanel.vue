@@ -4,10 +4,9 @@
   <div :class="embedded ? '' : 'p-6'">
     <div :class="embedded ? '' : 'mb-6'">
       <template v-if="!embedded">
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Guardrails</h3>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Guardrails') }}</h3>
         <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-          Per-agent execution caps. Leave a field blank to inherit the platform default.
-          Changes require an agent restart to take effect.
+          {{ uiText('Per-agent execution caps. Leave a field blank to inherit the platform default.\n          Changes require an agent restart to take effect.') }}
         </p>
       </template>
 
@@ -94,6 +93,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, onMounted, watch } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import BaseToggle from './base/BaseToggle.vue'

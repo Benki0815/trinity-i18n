@@ -19,7 +19,7 @@
       v-else-if="!svg"
       class="h-32 animate-pulse rounded-lg bg-gray-100 motion-reduce:animate-none dark:bg-gray-800"
       aria-busy="true"
-    ><span class="sr-only">Rendering diagram…</span></div>
+    ><span class="sr-only">{{ uiText('Rendering diagram…') }}</span></div>
 
     <!-- The SVG has been through the app's one DOMPurify policy. -->
     <div ref="diagramEl" v-else class="canvas-diagram overflow-x-auto" v-html="svg"></div>
@@ -29,7 +29,8 @@
 <script>
 /**
  * State every diagram on the page SHARES — in a plain `<script>` block, not
- * `<script setup>`, because the SFC compiler moves every top-level binding of
+ * `<script setup>import { uiText } from '@/utils/uiText'
+`, because the SFC compiler moves every top-level binding of
  * a setup block INTO `setup()`, which makes it per-instance. That is exactly
  * what these must not be: mermaid begins every `render(id)` by deleting any
  * element already carrying that id from the live document, so a per-instance

@@ -7,14 +7,14 @@
 -->
 <template>
   <div class="space-y-4" data-testid="project-log">
-    <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Log</h2>
+    <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Log') }}</h2>
 
     <SkeletonLoader v-if="view.state === 'loading'" :count="4" height="3.5rem" gap="0.5rem" />
-    <LoadFailed v-else-if="view.state === 'failed'" title="Couldn't load the log" :message="state.error" dense @retry="load" />
+    <LoadFailed v-else-if="view.state === 'failed'" :title="uiText('Couldn\'t load the log')" :message="state.error" dense @retry="load" />
     <template v-else>
       <InlineError v-if="view.stale" :message="state.error" @dismiss="load" />
       <p v-if="view.state === 'empty'" class="rounded-lg border border-dashed border-gray-300 dark:border-gray-700 p-6 text-center text-sm text-gray-600 dark:text-gray-300" data-testid="project-log-empty">
-        Nothing recorded yet. Agents on the project add an entry for each decision, deliverable or blocker; use Wrap up at the end of a chat to have one record what it did.
+        {{ uiText('Nothing recorded yet. Agents on the project add an entry for each decision, deliverable or blocker; use Wrap up at the end of a chat to have one record what it did.') }}
       </p>
       <ol v-else class="max-h-[32rem] space-y-2 overflow-y-auto pr-1">
         <li v-for="e in state.rows" :key="e.id" class="rounded-lg border border-gray-200 dark:border-gray-750 bg-white dark:bg-gray-800 px-3 py-2.5">
@@ -53,6 +53,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

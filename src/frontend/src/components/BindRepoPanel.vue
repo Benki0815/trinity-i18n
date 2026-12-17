@@ -14,7 +14,7 @@
     <div class="flex items-start justify-between gap-4">
       <div>
         <h3 class="text-sm font-medium text-gray-900 dark:text-white">
-          Bind to your own repo
+          {{ uiText('Bind to your own repo') }}
         </h3>
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
           <template v-if="isTokenless">
@@ -156,7 +156,7 @@
               :disabled="binding"
               class="text-action-primary-600 focus:ring-action-primary-500 border-gray-300 dark:border-gray-600"
             />
-            Public
+            {{ uiText('Public') }}
           </label>
         </div>
       </fieldset>
@@ -191,7 +191,7 @@
           :disabled="binding"
           class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-action-primary-500 disabled:opacity-50"
         >
-          Cancel
+          {{ uiText('Cancel') }}
         </button>
       </div>
     </form>
@@ -199,6 +199,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { useAuthStore } from '../stores/auth'

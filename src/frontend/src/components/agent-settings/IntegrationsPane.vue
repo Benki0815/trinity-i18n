@@ -8,18 +8,18 @@
     their step lands; the rows below open them.
   -->
   <div class="space-y-6">
-    <SettingsSection title="Programmatic access" description="How MCP clients reach this agent, and the key the agent uses to call Trinity.">
+    <SettingsSection :title="uiText('Programmatic access')" description="How MCP clients reach this agent, and the key the agent uses to call Trinity.">
       <div class="px-4 py-3">
-        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Expose via MCP</p>
+        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Expose via MCP') }}</p>
         <p class="mt-0.5 mb-3 text-[12.5px] text-gray-600 dark:text-gray-400">
-          Publish this agent as its own MCP tool. Callers still need ownership or a share to chat with it.
+          {{ uiText('Publish this agent as its own MCP tool. Callers still need ownership or a share to chat with it.') }}
         </p>
         <McpExposedPanel :agent-name="agentName" :notify="notify" embedded />
       </div>
       <div class="px-4 py-3">
-        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Trinity access key</p>
+        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Trinity access key') }}</p>
         <p class="mt-0.5 mb-3 text-[12.5px] text-gray-600 dark:text-gray-400">
-          The agent-scoped key this agent uses to call Trinity's own tools. It is what makes the agent-to-agent permissions apply.
+          {{ uiText('The agent-scoped key this agent uses to call Trinity\'s own tools. It is what makes the agent-to-agent permissions apply.') }}
         </p>
         <AgentMcpKeyPanel :agent-name="agentName" :notify="notify" embedded />
       </div>
@@ -32,7 +32,7 @@
         testid="integrations-connector"
       >
         <template #action>
-          <BaseButton variant="secondary" size="sm" @click="connectorOpen = true">Manage</BaseButton>
+          <BaseButton variant="secondary" size="sm" @click="connectorOpen = true">{{ uiText('Manage') }}</BaseButton>
         </template>
       </SettingRow>
       <ChannelConfigDialog v-if="connectorOpen" title="MCP connector" @close="connectorOpen = false">
@@ -51,6 +51,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import SettingsSection from './SettingsSection.vue'
 import SettingRow from './SettingRow.vue'

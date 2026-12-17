@@ -34,7 +34,7 @@
             @pointerdown.stop.prevent="startZoneDrag(z, $event)"
           >
             <span class="zname">{{ z.dept }}</span>
-            <span class="zstat" title="Counts include only agents you can access">{{ z.count }} agent{{ z.count === 1 ? '' : 's' }} · {{ z.running }} running</span>
+            <span class="zstat" :title="uiText('Counts include only agents you can access')">{{ z.count }} agent{{ z.count === 1 ? '' : 's' }} · {{ z.running }} running</span>
           </div>
         </div>
       </template>
@@ -228,10 +228,10 @@
 
     <!-- Zoom controls (bottom-left, Vue Flow-style) -->
     <div class="gv-zoomctl">
-      <button type="button" title="Zoom in" aria-label="Zoom in" @click="zoomStep(1.2)">
+      <button type="button" :title="uiText('Zoom in')" :aria-label="uiText('Zoom in')" @click="zoomStep(1.2)">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
       </button>
-      <button type="button" title="Zoom out" aria-label="Zoom out" @click="zoomStep(1 / 1.2)">
+      <button type="button" :title="uiText('Zoom out')" :aria-label="uiText('Zoom out')" @click="zoomStep(1 / 1.2)">
         <svg viewBox="0 0 24 24"><path d="M5 12h14"></path></svg>
       </button>
       <button type="button" title="Fit view" aria-label="Fit view" @click="fitView">
@@ -304,7 +304,7 @@
       <p v-if="newDeptError" class="err">{{ newDeptError }}</p>
       <div class="row">
         <button type="button" class="primary" @click="confirmNewDept">Create</button>
-        <button type="button" @click="closeNewDept">Cancel</button>
+        <button type="button" @click="closeNewDept">{{ uiText('Cancel') }}</button>
       </div>
     </div>
 
@@ -312,7 +312,7 @@
     <div v-if="assignMode" class="gv-assignbanner">
       Adding agents to <b>{{ assignMode.dept }}</b> — click tiles to assign
       <span class="cnt">{{ assignMode.count }} so far</span>
-      <button type="button" @click="endAssignMode">Done</button>
+      <button type="button" @click="endAssignMode">{{ uiText('Done') }}</button>
     </div>
 
     <!-- The core pair landing on a fresh install (ent#1419): said, not shown half -->
@@ -331,8 +331,8 @@
     <!-- Org toast: completed verbs (+Undo); failures persist until dismissed -->
     <div v-if="orgToast" class="gv-orgtoast" :class="orgToast.type" role="status">
       <span class="msg">{{ orgToast.message }}</span>
-      <button v-if="orgToast.undo" type="button" class="undo" @click="undoToast">Undo</button>
-      <button type="button" class="x" aria-label="Dismiss" @click="dismissToast">✕</button>
+      <button v-if="orgToast.undo" type="button" class="undo" @click="undoToast">{{ uiText('Undo') }}</button>
+      <button type="button" class="x" :aria-label="uiText('Dismiss')" @click="dismissToast">✕</button>
     </div>
 
     <!-- Persistence notice (ent#413): the server could not load or save the
@@ -340,12 +340,12 @@
          keeps working from this browser's copy. -->
     <div v-if="gridStore.persistNotice" class="gv-orgtoast gv-persist error" role="status">
       <span class="msg">{{ gridStore.persistNotice }}</span>
-      <button type="button" class="x" aria-label="Dismiss" @click="gridStore.dismissPersistNotice()">✕</button>
+      <button type="button" class="x" :aria-label="uiText('Dismiss')" @click="gridStore.dismissPersistNotice()">✕</button>
     </div>
 
     <!-- Board-level legend: the activity chart's trigger colors, once -->
     <div class="gv-legend" title="Execution trigger types (14-day activity chart)">
-      <span><i class="ls"></i>Scheduled</span>
+      <span><i class="ls"></i>{{ uiText('Scheduled') }}</span>
       <span><i class="lm"></i>Manual · MCP</span>
       <span><i class="le"></i>External</span>
       <span v-if="showLines" class="lrep" title="Reporting line (manager → report)">
@@ -357,6 +357,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import AgentTile from './AgentTile.vue'
 // Side-effect import: registers the info-tile catalog into GRID_WIDGETS.

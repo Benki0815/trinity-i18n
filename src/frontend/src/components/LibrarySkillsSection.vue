@@ -44,7 +44,7 @@
         loading-label="Syncing…"
         title="Pull the latest skills from the library repository"
         @click="onSync"
-      >Sync now</BaseButton>
+      >{{ uiText('Sync now') }}</BaseButton>
     </div>
 
     <InlineError v-if="store.syncError" :message="store.syncError" class="mb-3" />
@@ -100,7 +100,7 @@
           :loading="store.syncing"
           loading-label="Syncing…"
           @click="onSync"
-        >Sync now</BaseButton>
+        >{{ uiText('Sync now') }}</BaseButton>
         <p v-else class="mt-3 text-[12.5px] text-gray-600 dark:text-gray-400">Ask your admin to run a sync.</p>
       </BaseCard>
 
@@ -166,7 +166,7 @@
                     variant="warning"
                     :title="DEPRECATED_TITLE"
                     :data-testid="`skill-deprecated-library-${s.name}`"
-                  >deprecated</BaseBadge>
+                  >{{ uiText('deprecated') }}</BaseBadge>
                 </div>
                 <!-- trinity-enterprise#584: the one empty state, never a guess
                      from the body (the backend's first-line fallback is gone). -->
@@ -239,6 +239,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import { viewState } from '../utils/loadingState'
 import { useSkillsLibraryStore } from '../stores/skillsLibrary'

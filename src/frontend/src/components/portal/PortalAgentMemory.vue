@@ -1,20 +1,20 @@
 <template>
 <section data-testid="portal-agent-memory">
-  <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">What it remembers about you</h2>
+  <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">{{ uiText('What it remembers about you') }}</h2>
   <div v-if="!memoryLoaded && !memoryError" class="space-y-2" aria-busy="true">
     <div v-for="row in 2" :key="row" class="animate-pulse motion-reduce:animate-none h-10 rounded-xl bg-gray-100 dark:bg-gray-800/60"></div>
-    <span class="sr-only">Loading what this agent remembers about you…</span>
+    <span class="sr-only">{{ uiText('Loading what this agent remembers about you…') }}</span>
   </div>
   <LoadFailed
     v-else-if="memoryError"
     dense
-    title="Couldn't load memory"
+    :title="uiText('Couldn\'t load memory')"
     :message="memoryError"
     @retry="loadMemory"
   />
   <template v-else>
     <p v-if="!memory.notes" class="text-sm text-gray-400">
-      Nothing yet. When it learns something about you — in a chat, or in a scheduled run addressed to you — it shows here.
+      {{ uiText('Nothing yet. When it learns something about you — in a chat, or in a scheduled run addressed to you — it shows here.') }}
     </p>
     <div v-else class="rounded-xl border border-gray-200 dark:border-gray-800 px-3 py-2.5">
       <p class="text-sm whitespace-pre-wrap break-words" data-testid="portal-agent-memory-notes">{{ memory.notes }}</p>
@@ -22,7 +22,7 @@
     </div>
 
     <template v-if="memoryWrites.length">
-      <h3 class="mt-3 mb-1 text-[11px] font-medium text-gray-400">Changes</h3>
+      <h3 class="mt-3 mb-1 text-[11px] font-medium text-gray-400">{{ uiText('Changes') }}</h3>
       <InlineError
         v-if="memoryUndoError"
         class="mb-2"
@@ -50,7 +50,7 @@
               :loading="store.memoryUndoing === w.id"
               loading-label="Undoing…"
               @click="undo(w.id)"
-            >Undo</BaseButton>
+            >{{ uiText('Undo') }}</BaseButton>
           </div>
           <!-- ent#962 ruling 13: what the change did, as lines added and removed
                against the version before — on every row, conversation and
@@ -91,6 +91,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * ent#637 — what this agent remembers about YOU, and which runs changed it.
  *

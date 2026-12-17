@@ -1,16 +1,15 @@
 <template>
   <div class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg p-6">
-    <h2 class="text-lg font-medium text-gray-900 dark:text-white">Personal GitHub Token</h2>
+    <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Personal GitHub Token') }}</h2>
     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
       Add your own GitHub Personal Access Token so you can create agents from
       repositories you have access to. When set, new agents you create from a
-      <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">github:</code> repo
-      use your token instead of the platform's shared token.
+      <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">github:</code> {{ uiText('repo\n      use your token instead of the platform\'s shared token.') }}
     </p>
 
     <div class="mt-4 max-w-xl">
       <label for="user-github-pat" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-        Personal Access Token
+        {{ uiText('Personal Access Token') }}
       </label>
       <div class="mt-1 flex gap-2">
         <div class="relative flex-1">
@@ -45,7 +44,7 @@
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
           </svg>
-          Save
+          {{ uiText('Save') }}
         </button>
         <button
           v-if="status.configured"
@@ -53,7 +52,7 @@
           :disabled="removing"
           class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50"
         >
-          Remove
+          {{ uiText('Remove') }}
         </button>
       </div>
 
@@ -62,13 +61,13 @@
         {{ message }}
       </p>
       <p v-else-if="status.configured" class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-        A personal token is configured. Your new agents use it to clone GitHub repos.
+        {{ uiText('A personal token is configured. Your new agents use it to clone GitHub repos.') }}
       </p>
       <p v-else-if="!status.has_global" class="mt-2 text-sm text-status-warning-700 dark:text-status-warning-400">
-        No personal token, and the platform has no shared token — creating an agent from a repo will need one of these.
+        {{ uiText('No personal token, and the platform has no shared token — creating an agent from a repo will need one of these.') }}
       </p>
       <p v-else class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-        No personal token — your new agents fall back to the platform's shared token.
+        {{ uiText('No personal token — your new agents fall back to the platform\'s shared token.') }}
       </p>
 
       <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
@@ -80,6 +79,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, onMounted } from 'vue'
 import { SETTINGS_TEXT_INPUT_CLASS } from './fieldStyles'
 import axios from 'axios'

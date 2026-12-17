@@ -9,7 +9,7 @@
           <button
             @click="zoomOut"
             class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
-            title="Zoom out"
+            :title="uiText('Zoom out')"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
@@ -23,12 +23,12 @@
             max="20"
             step="0.5"
             class="w-20 h-1 accent-blue-500"
-            title="Zoom level"
+            :title="uiText('Zoom level')"
           />
           <button
             @click="zoomIn"
             class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
-            title="Zoom in"
+            :title="uiText('Zoom in')"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -45,7 +45,7 @@
               v-model="hideInactiveAgents"
               class="w-3 h-3 rounded border-gray-300 dark:border-gray-600 text-blue-500 focus:ring-blue-500"
             />
-            <span>Active only</span>
+            <span>{{ uiText('Active only') }}</span>
           </label>
         </div>
 
@@ -58,7 +58,7 @@
           <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
           </svg>
-          <span>Jump to Now</span>
+          <span>{{ uiText('Jump to Now') }}</span>
         </button>
       </div>
 
@@ -66,33 +66,33 @@
       <div class="flex items-center space-x-4 text-xs text-gray-500 dark:text-gray-400">
         <!-- Activity type legend -->
         <div class="hidden sm:flex items-center space-x-3 border-r border-gray-300 dark:border-gray-600 pr-3">
-          <span class="flex items-center space-x-1" title="Manual task executions">
+          <span class="flex items-center space-x-1" :title="uiText('Manual task executions')">
             <span class="w-2 h-2 rounded" style="background-color: #22c55e"></span>
-            <span>Manual</span>
+            <span>{{ uiText('Manual') }}</span>
           </span>
           <span class="flex items-center space-x-1" title="MCP executions (via Claude Code)">
             <span class="w-2 h-2 rounded" style="background-color: #ec4899"></span>
             <span>MCP</span>
           </span>
-          <span class="flex items-center space-x-1" title="Scheduled task executions">
+          <span class="flex items-center space-x-1" :title="uiText('Scheduled task executions')">
             <span class="w-2 h-2 rounded" style="background-color: #8b5cf6"></span>
-            <span>Scheduled</span>
+            <span>{{ uiText('Scheduled') }}</span>
           </span>
           <span class="flex items-center space-x-1" title="Agent-triggered executions (called by another agent)">
             <span class="w-2 h-2 rounded" style="background-color: #06b6d4"></span>
-            <span>Agent-Triggered</span>
+            <span>{{ uiText('Agent-Triggered') }}</span>
           </span>
           <span class="flex items-center space-x-1" title="Paid executions (via Nevermined payment)">
             <span class="w-2 h-2 rounded" style="background-color: #eab308"></span>
-            <span>Paid</span>
+            <span>{{ uiText('Paid') }}</span>
           </span>
-          <span class="flex items-center space-x-1" title="Public link executions">
+          <span class="flex items-center space-x-1" :title="uiText('Public link executions')">
             <span class="w-2 h-2 rounded" style="background-color: #0d9488"></span>
-            <span>Public</span>
+            <span>{{ uiText('Public') }}</span>
           </span>
           <span class="flex items-center space-x-1" title="Schedule marker (shows next scheduled run time)">
             <span class="text-accent-purple-500 text-xs font-bold">▼</span>
-            <span>Next Run</span>
+            <span>{{ uiText('Next Run') }}</span>
           </span>
         </div>
         <span v-if="isLiveMode" class="flex items-center space-x-1">
@@ -397,6 +397,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { formatCostCompact } from '../composables/useFormatters'
 import { useRouter } from 'vue-router'

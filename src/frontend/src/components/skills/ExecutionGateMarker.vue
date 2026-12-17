@@ -13,7 +13,7 @@
     variant="locked"
     :title="sentence"
     data-testid="execution-gate-marker"
-  >ran without approval</BaseBadge>
+  >{{ uiText('ran without approval') }}</BaseBadge>
   <p
     v-else-if="selfApproved"
     class="flex items-center gap-1.5 text-[12.5px] text-state-locked-700 dark:text-state-locked-400"
@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 

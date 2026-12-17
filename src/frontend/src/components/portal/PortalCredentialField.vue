@@ -32,7 +32,7 @@
         data-1p-ignore="true"
         data-lpignore="true"
         :disabled="sending"
-        placeholder="Type or paste the value"
+        :placeholder="uiText('Type or paste the value')"
         :data-testid="`${prefix}-input-${ask.id}`"
       />
       <BaseButton
@@ -51,7 +51,7 @@
         loading-label="Storing…"
         :disabled="!value"
         :data-testid="`${prefix}-send-${ask.id}`"
-      >Send</BaseButton>
+      >{{ uiText('Send') }}</BaseButton>
     </div>
     <p class="mt-1 text-xs" :data-testid="`${prefix}-caption-${ask.id}`">
       <template v-if="destination">
@@ -68,6 +68,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 import BaseButton from '../base/BaseButton.vue'
 import BaseInput from '../base/BaseInput.vue'

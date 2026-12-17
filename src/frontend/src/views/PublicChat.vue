@@ -193,7 +193,7 @@
               @click="codeSent = false; code = ''"
               class="w-full py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
             >
-              Use a different email
+              {{ uiText('Use a different email') }}
             </button>
           </form>
 
@@ -294,6 +294,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'

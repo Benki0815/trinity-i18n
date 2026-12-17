@@ -13,15 +13,15 @@
     testid="storage-github-auth"
   >
     <template #value>
-      <span v-if="!status" class="block h-3 w-24 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true"><span class="sr-only">Loading token status…</span></span>
-      <BaseBadge v-else-if="status.configured" variant="success" size="sm">Agent token set</BaseBadge>
-      <BaseBadge v-else-if="status.has_global" variant="info" size="sm">Platform token</BaseBadge>
-      <BaseBadge v-else variant="warning" size="sm">No token — push and pull may fail</BaseBadge>
+      <span v-if="!status" class="block h-3 w-24 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true"><span class="sr-only">{{ uiText('Loading token status…') }}</span></span>
+      <BaseBadge v-else-if="status.configured" variant="success" size="sm">{{ uiText('Agent token set') }}</BaseBadge>
+      <BaseBadge v-else-if="status.has_global" variant="info" size="sm">{{ uiText('Platform token') }}</BaseBadge>
+      <BaseBadge v-else variant="warning" size="sm">{{ uiText('No token — push and pull may fail') }}</BaseBadge>
     </template>
     <template #action>
       <template v-if="status && canEdit">
         <BaseButton variant="secondary" size="sm" @click="openModal">{{ status.configured ? 'Replace' : 'Set token' }}</BaseButton>
-        <BaseButton v-if="status.configured" variant="ghost" size="sm" :disabled="saving" @click="confirmClear = true">Clear</BaseButton>
+        <BaseButton v-if="status.configured" variant="ghost" size="sm" :disabled="saving" @click="confirmClear = true">{{ uiText('Clear') }}</BaseButton>
       </template>
     </template>
     <template v-if="clearError" #editor>
@@ -44,7 +44,7 @@
         :disabled="saving"
       />
       <div class="flex justify-end gap-2">
-        <BaseButton variant="ghost" :disabled="saving" @click="closeModal">Cancel</BaseButton>
+        <BaseButton variant="ghost" :disabled="saving" @click="closeModal">{{ uiText('Cancel') }}</BaseButton>
         <BaseButton type="submit" :disabled="!newPat" :loading="saving" loading-label="Checking…">Save token</BaseButton>
       </div>
     </form>
@@ -62,6 +62,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, onMounted } from 'vue'
 import { useAgentsStore } from '../../stores/agents'
 import { useAgentRestartStore } from '../../stores/agentRestart'

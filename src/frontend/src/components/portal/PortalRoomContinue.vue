@@ -14,7 +14,7 @@
         loading-label="Continuing…"
         data-testid="room-continue"
         @click="onContinue"
-      >Continue</BaseButton>
+      >{{ uiText('Continue') }}</BaseButton>
     </div>
     <InlineError
       v-if="error"
@@ -26,6 +26,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed } from 'vue'
 import { useClientPortalStore } from '@/stores/clientPortal'
 import BaseButton from '@/components/base/BaseButton.vue'

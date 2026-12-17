@@ -7,7 +7,7 @@
   <div class="space-y-8">
     <!-- Header -->
     <div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">System Credential Vault</h3>
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('System Credential Vault') }}</h3>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
         Store a shared secret once and grant it to agents. An agent fetches a granted value by
         name at runtime; the value is scrubbed from its saved transcript. Values are encrypted
@@ -21,7 +21,7 @@
       v-if="adminRequired"
       class="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800/50"
     >
-      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Administrator access required</p>
+      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Administrator access required') }}</p>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
         Managing vault credentials and grants requires an administrator signed in interactively
         (not an API key). Ask an administrator to add credentials or grant one to your agent.
@@ -41,8 +41,7 @@
           {{ rewrapResult.failed }} credential(s) could not be decrypted
         </p>
         <p class="mt-1 text-sm text-status-warning-700 dark:text-status-warning-300">
-          These entries were encrypted under a key this instance no longer has. Restore the
-          previous key as <code>CREDENTIAL_ENCRYPTION_KEY_SECONDARY</code>, then re-encrypt the
+          {{ uiText('These entries were encrypted under a key this instance no longer has. Restore the\n          previous key as') }} <code>CREDENTIAL_ENCRYPTION_KEY_SECONDARY</code>, then re-encrypt the
           vault. Until then, agents fetching those credentials get a decrypt error.
         </p>
         <button
@@ -59,12 +58,12 @@
 
       <!-- Entries -->
       <section class="space-y-3">
-        <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">Credentials</h4>
+        <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Credentials') }}</h4>
 
-        <p v-if="loading && !entries.length" class="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
+        <p v-if="loading && !entries.length" class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</p>
 
         <div v-else-if="!entries.length" class="text-sm text-gray-500 dark:text-gray-400">
-          No credentials yet — add one below.
+          {{ uiText('No credentials yet — add one below.') }}
         </div>
 
         <div
@@ -88,18 +87,18 @@
                 type="button"
                 @click="toggleEdit(e)"
                 class="text-xs px-2 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200"
-              >Update value</button>
+              >{{ uiText('Update value') }}</button>
               <button
                 type="button"
                 @click="toggleGrants(e)"
                 class="text-xs px-2 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200"
-              >Grants</button>
+              >{{ uiText('Grants') }}</button>
               <button
                 type="button"
                 @click="remove(e)"
                 :disabled="busy"
                 class="text-xs px-2 py-1 rounded text-status-danger-600 dark:text-status-danger-400 hover:text-status-danger-800 disabled:opacity-50"
-              >Delete</button>
+              >{{ uiText('Delete') }}</button>
             </div>
           </div>
 
@@ -117,19 +116,19 @@
               @click="saveValue(e)"
               :disabled="busy || !editValue"
               class="text-xs px-3 py-1.5 rounded bg-action-primary-600 text-white hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
-            >Save</button>
+            >{{ uiText('Save') }}</button>
             <button
               type="button"
               @click="cancelEdit"
               class="text-xs px-2 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200"
-            >Cancel</button>
+            >{{ uiText('Cancel') }}</button>
           </div>
 
           <!-- Per-entry grants -->
           <div v-if="grantsOpenId === e.id" class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700 space-y-2">
-            <p v-if="grantsLoading && !grants.length" class="text-xs text-gray-500 dark:text-gray-400">Loading grants…</p>
+            <p v-if="grantsLoading && !grants.length" class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Loading grants…') }}</p>
             <div v-else-if="!grants.length" class="text-xs text-gray-500 dark:text-gray-400">
-              Not granted to any agent yet.
+              {{ uiText('Not granted to any agent yet.') }}
             </div>
             <div
               v-for="g in grants"
@@ -142,12 +141,12 @@
                 @click="revoke(e, g.agent_name)"
                 :disabled="busy"
                 class="text-xs text-status-danger-600 dark:text-status-danger-400 hover:text-status-danger-800 disabled:opacity-50"
-              >Revoke</button>
+              >{{ uiText('Revoke') }}</button>
             </div>
             <div class="flex items-center gap-2 pt-1">
               <input
                 v-model="newGrantAgent"
-                placeholder="Agent name"
+                :placeholder="uiText('Agent name')"
                 :class="inputCls"
                 @keyup.enter="grant(e)"
               />
@@ -156,7 +155,7 @@
                 @click="grant(e)"
                 :disabled="busy || !newGrantAgent.trim()"
                 class="text-xs px-3 py-1.5 rounded bg-action-primary-600 text-white hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
-              >Grant</button>
+              >{{ uiText('Grant') }}</button>
             </div>
           </div>
         </div>
@@ -164,7 +163,7 @@
 
       <!-- Add credential -->
       <section class="space-y-3 p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-        <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">Add a credential</h4>
+        <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Add a credential') }}</h4>
         <form @submit.prevent="add" class="space-y-3">
           <input v-model="form.name" placeholder="Name (e.g. openai-api-key)" required :class="inputCls" />
           <input
@@ -183,8 +182,7 @@
         </form>
         <p v-if="addError" class="text-xs text-status-danger-600 dark:text-status-danger-400">{{ addError }}</p>
         <p class="text-xs text-gray-500 dark:text-gray-400">
-          The value is encrypted and never shown again. Grant it to an agent below, then the agent
-          fetches it by name at runtime.
+          {{ uiText('The value is encrypted and never shown again. Grant it to an agent below, then the agent\n          fetches it by name at runtime.') }}
         </p>
       </section>
 
@@ -192,12 +190,11 @@
            Tucked away (collapsed) so Rewrap is not a permanent primary fixture;
            running it reports counts, and any failures raise the banner above. -->
       <details class="text-sm">
-        <summary class="cursor-pointer text-gray-700 dark:text-gray-300 select-none">Key-rotation maintenance</summary>
+        <summary class="cursor-pointer text-gray-700 dark:text-gray-300 select-none">{{ uiText('Key-rotation maintenance') }}</summary>
         <div class="mt-3 space-y-2 pl-1">
           <p class="text-xs text-gray-500 dark:text-gray-400">
-            After rotating <code>CREDENTIAL_ENCRYPTION_KEY</code>, re-encrypt every entry onto the
-            new key. Keep the previous key as <code>CREDENTIAL_ENCRYPTION_KEY_SECONDARY</code> until
-            this reports 0 failures.
+            {{ uiText('After rotating') }} <code>CREDENTIAL_ENCRYPTION_KEY</code>, re-encrypt every entry onto the
+            new key. Keep the previous key as <code>CREDENTIAL_ENCRYPTION_KEY_SECONDARY</code> {{ uiText('until\n            this reports 0 failures.') }}
           </p>
           <button
             type="button"
@@ -227,6 +224,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, onMounted } from 'vue'
 import axios from 'axios'
 

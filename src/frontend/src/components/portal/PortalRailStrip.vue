@@ -15,7 +15,7 @@
     v-if="tabs.length"
     type="button"
     class="sm:hidden w-full flex items-center gap-2 border-t border-gray-200 dark:border-gray-700 px-4 py-2 text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
-    aria-label="Open the conversation rail"
+    :aria-label="uiText('Open the conversation rail')"
     data-testid="portal-rail-strip"
     @click="$emit('open')"
   >
@@ -31,6 +31,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { RAIL_SIGNAL_LIVE, RAIL_SIGNAL_UPDATED, stripSegments } from './portalRail'
 

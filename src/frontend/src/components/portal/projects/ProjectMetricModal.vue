@@ -12,12 +12,11 @@
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <form class="space-y-4" data-testid="project-metric-form" @submit.prevent="submit">
-      <h2 id="project-metric-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add a metric</h2>
+      <h2 id="project-metric-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Add a metric') }}</h2>
       <SkeletonLoader v-if="view.state === 'loading'" :count="2" height="2.5rem" gap="0.75rem" />
-      <LoadFailed v-else-if="view.state === 'failed'" title="Couldn't load the metrics" :message="loadError" :retrying="loading" @retry="load" />
+      <LoadFailed v-else-if="view.state === 'failed'" :title="uiText('Couldn\'t load the metrics')" :message="loadError" :retrying="loading" @retry="load" />
       <p v-else-if="view.state === 'empty'" class="text-sm text-gray-600 dark:text-gray-300" data-testid="project-metric-none">
-        None of this project's agents declares a metric the project doesn't already track.
-        An agent's owner can declare one from the agent's Dashboard tab with <strong>Declare metric</strong>, or under <code>metrics:</code> in its template. It shows up here right away.
+        {{ uiText('None of this project\'s agents declares a metric the project doesn\'t already track.\n        An agent\'s owner can declare one from the agent\'s Dashboard tab with') }} <strong>{{ uiText('Declare metric') }}</strong>, or under <code>{{ uiText('metrics:') }}</code> in its template. It shows up here right away.
       </p>
       <template v-else>
         <BaseSelect id="project-metric-agent" v-model="agent" label="Agent">
@@ -30,13 +29,14 @@
       <InlineError v-if="submitError" :message="submitError" @dismiss="submitError = ''" />
       <div class="flex justify-end gap-2">
         <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ view.state === 'ready' ? 'Cancel' : 'Close' }}</BaseButton>
-        <BaseButton v-if="view.state === 'ready'" type="submit" :loading="saving" loading-label="Adding…" :disabled="!metric" data-testid="project-metric-save">Add</BaseButton>
+        <BaseButton v-if="view.state === 'ready'" type="submit" :loading="saving" loading-label="Adding…" :disabled="!metric" data-testid="project-metric-save">{{ uiText('Add') }}</BaseButton>
       </div>
     </form>
   </BaseModal>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

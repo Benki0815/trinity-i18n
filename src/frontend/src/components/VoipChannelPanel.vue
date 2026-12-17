@@ -2,8 +2,7 @@
   <div>
     <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Voice Calls (Twilio / VoIP)</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-      Connect a Twilio voice sender so this agent can place outbound phone calls.
-      Each agent brings its own Twilio account. Outbound only.
+      {{ uiText('Connect a Twilio voice sender so this agent can place outbound phone calls.\n      Each agent brings its own Twilio account. Outbound only.') }}
     </p>
 
     <!-- Loading -->
@@ -17,7 +16,7 @@
 
     <!-- Access Denied -->
     <div v-else-if="accessDenied" class="text-sm text-gray-500 dark:text-gray-400">
-      Only the agent owner can manage voice-call settings.
+      {{ uiText('Only the agent owner can manage voice-call settings.') }}
     </div>
 
     <!-- Connected State -->
@@ -35,7 +34,7 @@
                 <span
                   v-if="!binding.enabled"
                   class="ml-2 px-1.5 py-0.5 text-xs rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
-                >Disabled</span>
+                >{{ uiText('Disabled') }}</span>
               </p>
               <p class="text-xs text-gray-500 dark:text-gray-400">
                 AccountSid: {{ truncatedSid }}
@@ -64,13 +63,13 @@
 
       <!-- Daily cap -->
       <div v-if="binding.daily_call_cap" class="text-xs text-gray-500 dark:text-gray-400">
-        Daily call cap: <strong>{{ binding.daily_call_cap }}</strong> calls / 24h
+        {{ uiText('Daily call cap:') }} <strong>{{ binding.daily_call_cap }}</strong> {{ uiText('calls / 24h') }}
       </div>
 
       <!-- Voice picker (persisted per-agent voice, #28) -->
       <div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700">
         <label for="voip-voice" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-          Agent voice
+          {{ uiText('Agent voice') }}
         </label>
         <div class="flex items-center gap-2">
           <select
@@ -90,7 +89,7 @@
           </button>
         </div>
         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-          Applies to outbound calls and the in-app voice overlay. Default is Kore.
+          {{ uiText('Applies to outbound calls and the in-app voice overlay. Default is Kore.') }}
         </p>
       </div>
     </div>
@@ -100,7 +99,7 @@
       <form @submit.prevent="connectBinding" class="space-y-3 max-w-lg">
         <div>
           <label for="voip-account-sid" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Twilio Account SID
+            {{ uiText('Twilio Account SID') }}
           </label>
           <input
             id="voip-account-sid"
@@ -113,23 +112,23 @@
         </div>
         <div>
           <label for="voip-auth-token" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Auth Token
+            {{ uiText('Auth Token') }}
           </label>
           <input
             id="voip-auth-token"
             v-model="form.authToken"
             type="password"
-            placeholder="Paste your Twilio Auth Token"
+            :placeholder="uiText('Paste your Twilio Auth Token')"
             :disabled="connecting"
             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-action-primary-500 disabled:bg-gray-100 dark:disabled:bg-gray-900"
           />
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            From Twilio Console — stored encrypted, never displayed back.
+            {{ uiText('From Twilio Console — stored encrypted, never displayed back.') }}
           </p>
         </div>
         <div>
           <label for="voip-from" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            From Number
+            {{ uiText('From Number') }}
           </label>
           <input
             id="voip-from"
@@ -145,7 +144,7 @@
         </div>
         <div>
           <label for="voip-cap" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Daily call cap <span class="text-gray-500 dark:text-gray-400">(optional)</span>
+            {{ uiText('Daily call cap') }} <span class="text-gray-500 dark:text-gray-400">(optional)</span>
           </label>
           <input
             id="voip-cap"
@@ -157,7 +156,7 @@
             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-action-primary-500 disabled:bg-gray-100 dark:disabled:bg-gray-900 text-sm"
           />
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            Maximum outbound calls per 24h. Defaults to 50 if left blank.
+            {{ uiText('Maximum outbound calls per 24h. Defaults to 50 if left blank.') }}
           </p>
         </div>
         <button
@@ -190,6 +189,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '../api'
 import { VOICES, DEFAULT_VOICE_NAME } from '../constants/voices'

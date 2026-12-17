@@ -3,7 +3,7 @@
        carry the state, a short word names it, one line says what was heard. -->
   <section
     class="shrink-0 h-14 flex items-center gap-3 px-3 sm:px-6 border-b border-gray-200 dark:border-gray-750 bg-gray-50 dark:bg-gray-900"
-    aria-label="Direct call"
+    :aria-label="uiText('Direct call')"
     data-testid="direct-call-stage"
   >
     <CallBars :state="barsState" :amplitude="call.amplitude.value || 0" :muted="call.muted.value" :size="32" />
@@ -47,7 +47,7 @@
     <button
       type="button"
       class="shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white bg-status-danger-600 hover:bg-status-danger-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-status-danger-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
-      aria-label="End call"
+      :aria-label="uiText('End call')"
       title="End call (Esc when it is quiet)"
       data-testid="direct-call-end"
       @click="$emit('end')"
@@ -61,6 +61,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import CallBars from './CallBars.vue'
 import { directBarsState, directDetail, directStateText } from './portalDirectCall'

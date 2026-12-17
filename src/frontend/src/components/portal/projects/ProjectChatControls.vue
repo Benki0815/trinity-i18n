@@ -30,7 +30,7 @@
       class="invisible inline-flex items-center rounded-md border border-transparent px-2.5 py-1 text-[12.5px] leading-[1.35]"
       aria-hidden="true"
       data-testid="project-room-agents-chip-slot"
-    ><BaseBadge variant="neutral" size="sm">0 not on it</BaseBadge></span>
+    ><BaseBadge variant="neutral" size="sm">{{ uiText('0 not on it') }}</BaseBadge></span>
     <template v-if="actions.linked">
       <button
         type="button"
@@ -54,10 +54,10 @@
         size="sm"
         variant="ghost"
         data-testid="project-chat-wrapup"
-        title="Ask the agent to record this chat's outcomes in the project log and tasks"
+        :title="uiText('Ask the agent to record this chat\'s outcomes in the project log and tasks')"
         @click="$emit('wrap-up', project)"
-      >Wrap up</BaseButton>
-      <BaseButton size="sm" variant="ghost" :loading="busy" data-testid="project-chat-detach" @click="detach">Detach</BaseButton>
+      >{{ uiText('Wrap up') }}</BaseButton>
+      <BaseButton size="sm" variant="ghost" :loading="busy" data-testid="project-chat-detach" @click="detach">{{ uiText('Detach') }}</BaseButton>
     </template>
     <BaseButton v-else-if="actions.canAdd" size="sm" variant="ghost" data-testid="project-chat-open" aria-label="Add this chat to a project" @click="dialogOpen = true">
       <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="FOLDER" /></svg>
@@ -73,7 +73,7 @@
             <option value="" disabled>{{ kind === 'room' ? 'Choose a project…' : `Choose a project with ${agentName}…` }}</option>
             <option v-for="p in candidates" :key="p.id" :value="p.id">{{ p.name }}</option>
           </BaseSelect>
-          <BaseButton type="submit" :disabled="!picked" :loading="busy">Add</BaseButton>
+          <BaseButton type="submit" :disabled="!picked" :loading="busy">{{ uiText('Add') }}</BaseButton>
         </form>
         <p v-else class="text-sm text-gray-600 dark:text-gray-300">
           {{ kind === 'room' ? 'There is no open project you can add this room to yet.' : `${agentName} isn't on any project you can add to yet.` }}
@@ -83,7 +83,7 @@
           <BaseButton variant="secondary" data-testid="project-chat-make" @click="makeProject">Make this chat a new project</BaseButton>
         </div>
         <div class="flex justify-end">
-          <BaseButton variant="ghost" @click="dialogOpen = false">Cancel</BaseButton>
+          <BaseButton variant="ghost" @click="dialogOpen = false">{{ uiText('Cancel') }}</BaseButton>
         </div>
       </div>
     </BaseModal>
@@ -116,7 +116,7 @@
               :disabled="Boolean(adding) && adding !== r.name"
               data-testid="project-room-agent-add"
               @click="addRoomAgent(r.name)"
-            >Add</BaseButton>
+            >{{ uiText('Add') }}</BaseButton>
             <!-- trinity-enterprise#1131 part 2: a member asks the creator to add it. -->
             <BaseButton
               v-else-if="r.action === 'request'"
@@ -135,7 +135,7 @@
         </p>
         <InlineError v-if="agentsError" :message="agentsError" @dismiss="agentsError = ''" />
         <div class="flex justify-end">
-          <BaseButton variant="ghost" @click="agentsOpen = false">Close</BaseButton>
+          <BaseButton variant="ghost" @click="agentsOpen = false">{{ uiText('Close') }}</BaseButton>
         </div>
       </div>
     </BaseModal>
@@ -152,6 +152,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

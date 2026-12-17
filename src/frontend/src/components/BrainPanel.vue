@@ -28,7 +28,7 @@
 
     <!-- Post-voice processing (#73) -->
     <div class="mt-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/40 p-4">
-      <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Post-voice processing</div>
+      <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{{ uiText('Post-voice processing') }}</div>
 
       <template v-if="!writeAvailable">
         <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -62,7 +62,7 @@
             class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
             {{ saving ? 'Saving…' : 'Save' }}
           </button>
-          <span v-if="saved" class="text-xs text-green-600 dark:text-green-400">Saved</span>
+          <span v-if="saved" class="text-xs text-green-600 dark:text-green-400">{{ uiText('Saved') }}</span>
           <span v-if="error" class="text-xs text-red-500">{{ error }}</span>
           <span v-if="enabled && !prompt.trim()" class="text-xs text-amber-500">Add a prompt for processing to run.</span>
         </div>
@@ -94,6 +94,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'

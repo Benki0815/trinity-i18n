@@ -30,7 +30,7 @@
     <div class="shrink-0 border-t border-gray-200 dark:border-gray-800 p-3 space-y-3">
       <div>
         <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 mb-1">
-          <span>Messages</span>
+          <span>{{ uiText('Messages') }}</span>
           <span :class="msgNearLimit ? 'text-status-warning-700 dark:text-status-warning-400 font-medium' : ''">{{ messageCount }} / {{ maxMessages }}</span>
         </div>
         <div class="h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
@@ -40,7 +40,7 @@
 
       <div v-if="maxCost">
         <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 mb-1">
-          <span>Cost</span>
+          <span>{{ uiText('Cost') }}</span>
           <span :class="costNearLimit ? 'text-status-warning-700 dark:text-status-warning-400 font-medium' : ''">${{ cost.toFixed(3) }} / ${{ maxCost.toFixed(2) }}</span>
         </div>
         <div class="h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
@@ -48,7 +48,7 @@
         </div>
       </div>
       <div v-else class="flex items-center justify-between text-[11px] text-gray-400">
-        <span>Cost</span><span>${{ cost.toFixed(3) }} · no cap</span>
+        <span>{{ uiText('Cost') }}</span><span>${{ cost.toFixed(3) }} · no cap</span>
       </div>
 
       <div v-if="expiresAt" class="flex items-center justify-between text-[11px] text-gray-400">
@@ -59,6 +59,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import PortalAvatar from '../portal/PortalAvatar.vue'
 

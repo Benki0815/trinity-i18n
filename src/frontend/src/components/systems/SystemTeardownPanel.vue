@@ -7,7 +7,7 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-          Remove a deployed system
+          {{ uiText('Remove a deployed system') }}
         </h3>
         <p class="mt-1 max-w-xl text-xs text-gray-500 dark:text-gray-400">
           The inverse of installing one: preview everything a removal would touch,
@@ -37,19 +37,17 @@
     >
       <!-- `text-sm`, like its twin in TeardownPreview and the panel h3 above. -->
       <h4 class="text-sm font-semibold text-status-warning-900 dark:text-status-warning-100 flex items-center gap-2">
-        <span aria-hidden="true">❓</span> Outcome unknown — removal may still be running
+        <span aria-hidden="true">❓</span> {{ uiText('Outcome unknown — removal may still be running') }}
       </h4>
       <p class="mt-2 text-sm text-status-warning-800 dark:text-status-warning-200">
         {{ store.teardownOutcomeUnknown }}
       </p>
       <p class="mt-2 text-sm text-status-warning-800 dark:text-status-warning-200">
-        <strong>Do not simply try again.</strong> Check your agent list first to see
-        which members are gone — the server keeps removing them even though this
-        request gave up waiting.
+        <strong>{{ uiText('Do not simply try again.') }}</strong> {{ uiText('Check your agent list first to see\n        which members are gone — the server keeps removing them even though this\n        request gave up waiting.') }}
       </p>
       <div class="mt-3 flex flex-wrap gap-2">
-        <BaseButton @click="goToFleet">Check the agent list</BaseButton>
-        <BaseButton variant="secondary" @click="startOver">Start over</BaseButton>
+        <BaseButton @click="goToFleet">{{ uiText('Check the agent list') }}</BaseButton>
+        <BaseButton variant="secondary" @click="startOver">{{ uiText('Start over') }}</BaseButton>
       </div>
     </div>
 
@@ -75,7 +73,7 @@
            shorter one to the row costs no magic number and no override of
            either recipe's padding. -->
       <div>
-        <label :for="nameFieldId" :class="[LABEL_CLASS, 'mb-1']">System name</label>
+        <label :for="nameFieldId" :class="[LABEL_CLASS, 'mb-1']">{{ uiText('System name') }}</label>
         <div class="flex flex-wrap items-stretch gap-3">
           <BaseInput
             :id="nameFieldId"
@@ -95,11 +93,11 @@
             data-testid="teardown-preview"
             @click="preview"
           >
-            Preview removal
+            {{ uiText('Preview removal') }}
           </BaseButton>
         </div>
         <p :id="`${nameFieldId}-help`" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-          The name the manifest deployed under — the prefix its agents share.
+          {{ uiText('The name the manifest deployed under — the prefix its agents share.') }}
         </p>
       </div>
 
@@ -117,9 +115,9 @@
         v-if="!store.teardownPreview && store.teardownPreviewedName"
         class="text-sm text-gray-600 dark:text-gray-400"
       >
-        The name changed since the last preview. Preview
+        {{ uiText('The name changed since the last preview. Preview') }}
         <span class="font-mono">{{ store.teardownName.trim() || '…' }}</span>
-        before removing anything.
+        {{ uiText('before removing anything.') }}
       </p>
 
       <template v-if="store.teardownPreview && store.teardownPreviewIsCurrent">
@@ -142,7 +140,7 @@
           >
             Remove {{ checked.length }} agent{{ checked.length === 1 ? '' : 's' }}
           </BaseButton>
-          <BaseButton variant="ghost" @click="startOver">Cancel</BaseButton>
+          <BaseButton variant="ghost" @click="startOver">{{ uiText('Cancel') }}</BaseButton>
           <span
             v-if="blockedReason"
             class="text-xs text-gray-500 dark:text-gray-400"
@@ -157,6 +155,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Remove a deployed system (trinity-enterprise#454).
  *

@@ -57,7 +57,7 @@
         @click="refreshAll"
         :disabled="monitoringStore.loading"
         class="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg"
-        title="Refresh"
+        :title="uiText('Refresh')"
       >
         <ArrowPathIcon class="w-5 h-5" :class="{ 'animate-spin': monitoringStore.loading }" />
       </button>
@@ -78,7 +78,7 @@
       class="mb-4 px-4 py-2 rounded-lg bg-status-danger-50 dark:bg-status-danger-900/20 text-status-danger-700 dark:text-status-danger-300 text-sm flex items-center justify-between"
     >
       <span>{{ monitoringError }}</span>
-      <button @click="monitoringError = ''" class="ml-3 text-status-danger-500 hover:text-status-danger-700" title="Dismiss">
+      <button @click="monitoringError = ''" class="ml-3 text-status-danger-500 hover:text-status-danger-700" :title="uiText('Dismiss')">
         <XCircleIcon class="w-4 h-4" />
       </button>
     </div>
@@ -87,23 +87,23 @@
     <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
         <div class="text-3xl font-bold text-gray-900 dark:text-white">{{ monitoringStore.summary.total_agents }}</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400">Total Agents</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Total Agents') }}</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-status-success-500">
         <div class="text-3xl font-bold text-status-success-700 dark:text-status-success-400">{{ monitoringStore.summary.healthy }}</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400">Healthy</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Healthy') }}</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-status-warning-500">
         <div class="text-3xl font-bold text-status-warning-700 dark:text-status-warning-400">{{ monitoringStore.summary.degraded }}</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400">Degraded</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Degraded') }}</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-status-danger-500">
         <div class="text-3xl font-bold text-status-danger-600 dark:text-status-danger-400">{{ monitoringStore.summary.unhealthy }}</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400">Unhealthy</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Unhealthy') }}</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-status-danger-700">
         <div class="text-3xl font-bold text-status-danger-700 dark:text-status-danger-500">{{ monitoringStore.summary.critical }}</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400">Critical</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Critical') }}</div>
       </div>
     </div>
 
@@ -126,7 +126,7 @@
         data-testid="alerts-list"
         tabindex="0"
         role="region"
-        aria-label="Active alerts"
+        :aria-label="uiText('Active alerts')"
       >
         <div
           v-for="alert in monitoringStore.alerts"
@@ -152,7 +152,7 @@
     <!-- Agent Health Grid -->
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow">
       <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-        <h2 class="text-lg font-medium text-gray-900 dark:text-white">Agent Health Status</h2>
+        <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Agent Health Status') }}</h2>
 
         <!-- Status filter -->
         <div class="flex items-center gap-2">
@@ -160,12 +160,12 @@
             v-model="statusFilter"
             class="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200"
           >
-            <option value="">All Statuses</option>
-            <option value="healthy">Healthy</option>
-            <option value="degraded">Degraded</option>
-            <option value="unhealthy">Unhealthy</option>
-            <option value="critical">Critical</option>
-            <option value="unknown">Unknown</option>
+            <option value="">{{ uiText('All Statuses') }}</option>
+            <option value="healthy">{{ uiText('Healthy') }}</option>
+            <option value="degraded">{{ uiText('Degraded') }}</option>
+            <option value="unhealthy">{{ uiText('Unhealthy') }}</option>
+            <option value="critical">{{ uiText('Critical') }}</option>
+            <option value="unknown">{{ uiText('Unknown') }}</option>
           </select>
         </div>
       </div>
@@ -239,7 +239,7 @@
 
               <!-- Last check time -->
               <div class="text-right">
-                <div class="text-xs text-gray-400">Last check</div>
+                <div class="text-xs text-gray-400">{{ uiText('Last check') }}</div>
                 <div class="text-sm text-gray-600 dark:text-gray-300">
                   {{ agent.last_check_at ? formatRelativeTime(agent.last_check_at) : 'Never' }}
                 </div>
@@ -251,7 +251,7 @@
                 @click.stop="triggerAgentCheck(agent.name)"
                 :disabled="checkingAgent === agent.name"
                 class="p-2 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg"
-                title="Trigger health check"
+                :title="uiText('Trigger health check')"
               >
                 <ArrowPathIcon class="w-4 h-4" :class="{ 'animate-spin': checkingAgent === agent.name }" />
               </button>
@@ -263,7 +263,7 @@
 
         <div v-if="filteredAgents.length === 0" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
           <HeartIcon class="w-12 h-12 mx-auto mb-4 text-gray-300 dark:text-gray-600" />
-          <p class="text-lg font-medium">No agents found</p>
+          <p class="text-lg font-medium">{{ uiText('No agents found') }}</p>
           <p class="text-sm mt-1">
             {{ statusFilter ? 'No agents match the selected filter' : 'No agents are being monitored' }}
           </p>
@@ -285,6 +285,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMonitoringStore } from '../stores/monitoring'

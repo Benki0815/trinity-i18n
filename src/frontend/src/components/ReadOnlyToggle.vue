@@ -24,7 +24,7 @@
         (disabled || loading) ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
       ]"
     >
-      <span class="sr-only">Toggle read-only mode</span>
+      <span class="sr-only">{{ uiText('Toggle read-only mode') }}</span>
       <span
         class="inline-block transform rounded-full bg-white shadow transition-transform"
         :class="[
@@ -68,6 +68,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * ReadOnlyToggle - Toggle control for agent read-only mode
  *

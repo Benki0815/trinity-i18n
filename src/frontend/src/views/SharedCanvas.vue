@@ -15,7 +15,7 @@
     <div class="mx-auto max-w-3xl px-4 py-8 print:max-w-none print:px-0 print:py-0">
 
       <div v-if="view.state === 'loading'" class="py-16 text-center text-sm text-gray-500" data-testid="shared-canvas-loading">
-        Loading…
+        {{ uiText('Loading…') }}
       </div>
 
       <!-- Every refusal says which one it is and what to do about it. -->
@@ -97,6 +97,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import api from '../api'

@@ -10,7 +10,7 @@
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load projects"
+      :title="uiText('Couldn\'t load projects')"
       :message="store.listError"
       :retrying="store.listLoading"
       dense
@@ -25,7 +25,7 @@
         <p class="mx-auto mt-1.5 max-w-[36ch] text-xs text-gray-500 dark:text-gray-400">
           Add {{ who }} to a project from its Members &amp; access, or make this chat a project from the chat header.
         </p>
-        <BaseButton size="sm" variant="secondary" class="mt-4" @click="$emit('open-projects', null)">All projects</BaseButton>
+        <BaseButton size="sm" variant="secondary" class="mt-4" @click="$emit('open-projects', null)">{{ uiText('All projects') }}</BaseButton>
       </div>
 
       <ul v-else class="space-y-2">
@@ -56,6 +56,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

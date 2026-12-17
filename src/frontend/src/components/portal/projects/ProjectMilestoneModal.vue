@@ -21,14 +21,14 @@
   >
     <form class="space-y-4" data-testid="project-milestone-form" @submit.prevent="save">
       <h2 id="project-milestone-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ milestone ? 'Edit milestone' : 'Add a milestone' }}</h2>
-      <BaseInput id="milestone-name" v-model="form.name" label="Name" :error="errors.name" placeholder="Ten design partners live" data-testid="project-milestone-name" />
+      <BaseInput id="milestone-name" v-model="form.name" label="Name" :error="errors.name" :placeholder="uiText('Ten design partners live')" data-testid="project-milestone-name" />
       <BaseTextarea
         id="milestone-reached-means"
         v-model="form.reached_means"
         label="Reached means (optional)"
         :rows="2"
         :error="errors.reached_means"
-        placeholder="Ten companies use the beta every week"
+        :placeholder="uiText('Ten companies use the beta every week')"
         help="In words. Add a target below to say it as a number too."
       />
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -39,11 +39,11 @@
       </div>
 
       <fieldset class="space-y-2">
-        <legend class="text-sm font-[550] text-gray-900 dark:text-gray-100">Targets</legend>
+        <legend class="text-sm font-[550] text-gray-900 dark:text-gray-100">{{ uiText('Targets') }}</legend>
         <SkeletonLoader v-if="optionsView.state === 'loading'" :count="1" height="2.5rem" />
-        <LoadFailed v-else-if="optionsView.state === 'failed'" title="Couldn't load the metrics" :message="optionsError" dense @retry="loadOptions" />
+        <LoadFailed v-else-if="optionsView.state === 'failed'" :title="uiText('Couldn\'t load the metrics')" :message="optionsError" dense @retry="loadOptions" />
         <p v-else-if="!agentsWithMetrics.length && !form.targets.length" class="text-sm text-gray-600 dark:text-gray-300" data-testid="project-milestone-no-metrics">
-          None of this project's agents declares a metric yet. An agent's owner declares one from the agent's Dashboard tab; it shows up here right away.
+          {{ uiText('None of this project\'s agents declares a metric yet. An agent\'s owner declares one from the agent\'s Dashboard tab; it shows up here right away.') }}
         </p>
         <div
           v-for="(t, i) in form.targets"
@@ -58,13 +58,13 @@
             <option v-for="m in metricChoices(t)" :key="m.name" :value="m.name">{{ m.label }}{{ m.unit ? ` (${m.unit})` : '' }}</option>
           </BaseSelect>
           <BaseSelect :id="`milestone-target-direction-${i}`" v-model="t.direction" label="Good is" size="sm">
-            <option value="">As declared</option>
-            <option value="up">Higher</option>
-            <option value="down">Lower</option>
-            <option value="hold">Exactly</option>
+            <option value="">{{ uiText('As declared') }}</option>
+            <option value="up">{{ uiText('Higher') }}</option>
+            <option value="down">{{ uiText('Lower') }}</option>
+            <option value="hold">{{ uiText('Exactly') }}</option>
           </BaseSelect>
           <BaseInput :id="`milestone-target-value-${i}`" v-model="t.target" label="Target" type="number" step="any" placeholder="10" :data-testid="`project-milestone-target-value-${i}`" />
-          <BaseButton class="self-end" size="sm" variant="ghost" :aria-label="`Remove target ${i + 1}`" @click="removeTarget(i)">Remove</BaseButton>
+          <BaseButton class="self-end" size="sm" variant="ghost" :aria-label="`Remove target ${i + 1}`" @click="removeTarget(i)">{{ uiText('Remove') }}</BaseButton>
           <p v-if="errors[`target_${i}`]" class="col-span-full text-xs text-status-danger-700 dark:text-status-danger-400" role="alert">{{ errors[`target_${i}`] }}</p>
         </div>
         <BaseButton
@@ -73,20 +73,20 @@
           variant="ghost"
           data-testid="project-milestone-target-add"
           @click="addTarget"
-        >Add target</BaseButton>
+        >{{ uiText('Add target') }}</BaseButton>
       </fieldset>
 
       <InlineError v-if="saveError" :message="saveError" @dismiss="saveError = ''" />
       <div class="flex items-center gap-2">
-        <BaseButton v-if="milestone" variant="ghost" data-testid="project-milestone-delete" @click="confirmDelete = true">Delete</BaseButton>
+        <BaseButton v-if="milestone" variant="ghost" data-testid="project-milestone-delete" @click="confirmDelete = true">{{ uiText('Delete') }}</BaseButton>
         <span class="flex-1"></span>
-        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">Cancel</BaseButton>
+        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ uiText('Cancel') }}</BaseButton>
         <BaseButton type="submit" :loading="saving" loading-label="Saving…" data-testid="project-milestone-save">{{ milestone ? 'Save' : 'Add milestone' }}</BaseButton>
       </div>
     </form>
     <ConfirmDialog
       v-model:visible="confirmDelete"
-      title="Delete this milestone?"
+      :title="uiText('Delete this milestone?')"
       :message="`“${milestone ? milestone.name : ''}” and its targets go. Its tasks stay on the project, under no milestone.`"
       confirm-text="Delete milestone"
       cancel-text="Keep it"
@@ -96,6 +96,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, reactive, ref, watch } from 'vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

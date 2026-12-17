@@ -3,10 +3,10 @@
        with its state on the right, and its config in a dialog. -->
   <SettingRow :label="title" :hint="hint" :testid="`channel-row-${channelId}`">
     <template #value>
-      <span v-if="loading" class="text-xs text-gray-500 dark:text-gray-400">Checking…</span>
+      <span v-if="loading" class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Checking…') }}</span>
       <template v-else-if="failed">
-        <BaseBadge size="sm" variant="warning">Couldn't check</BaseBadge>
-        <BaseButton size="sm" variant="ghost" @click="fetchStatus">Retry</BaseButton>
+        <BaseBadge size="sm" variant="warning">{{ uiText('Couldn\'t check') }}</BaseBadge>
+        <BaseButton size="sm" variant="ghost" @click="fetchStatus">{{ uiText('Retry') }}</BaseButton>
       </template>
       <span v-else-if="!badge" class="text-xs text-gray-600 dark:text-gray-300">{{ status.label }}</span>
       <BaseBadge v-else-if="status.connected" size="sm" :variant="status.warn ? 'warning' : 'success'">
@@ -30,6 +30,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, reactive, watch } from 'vue'
 import api from '../api'
 import BaseBadge from './base/BaseBadge.vue'

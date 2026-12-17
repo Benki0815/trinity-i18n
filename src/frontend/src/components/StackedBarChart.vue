@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Executions-per-day stacked-by-type bar chart (#1107).
  *
@@ -232,7 +233,7 @@ function showLabel(i) {
           <span class="font-mono">{{ hoverDay.by_type[b] }}</span>
         </div>
         <div class="flex items-center justify-between gap-3 mt-1 pt-1 border-t border-gray-700 dark:border-gray-600">
-          <span>Total</span><span class="font-mono">{{ hoverDay.total }}</span>
+          <span>{{ uiText('Total') }}</span><span class="font-mono">{{ hoverDay.total }}</span>
         </div>
       </div>
     </Teleport>

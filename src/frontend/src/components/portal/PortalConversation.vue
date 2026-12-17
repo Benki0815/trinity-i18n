@@ -37,7 +37,7 @@
     <header class="shrink-0 flex items-center gap-2 px-3 sm:px-4 h-14 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
       <button
         class="sm:hidden -ml-1 p-2 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
-        aria-label="Menu"
+        :aria-label="uiText('Menu')"
         @click="$emit('open-menu')"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
@@ -127,7 +127,7 @@
           @click="emit('new-chat')"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-          <span class="hidden md:inline">New chat</span>
+          <span class="hidden md:inline">{{ uiText('New chat') }}</span>
           <kbd class="hidden lg:inline text-[11px] font-mono text-gray-500 dark:text-gray-400">{{ newChatHotkey }}</kbd>
         </button>
         <!-- ent#359 AC #4: star from the header too. Hidden until the thread
@@ -250,13 +250,13 @@
         class="ml-auto shrink-0 underline hover:no-underline text-gray-500 dark:text-gray-400"
         data-testid="portal-voice-end"
         @click="endVoiceCall()"
-      >End call</button>
+      >{{ uiText('End call') }}</button>
       <button
         v-else
         type="button"
         class="ml-auto shrink-0 underline hover:no-underline text-gray-500 dark:text-gray-400"
         @click="voiceEndNotice = ''"
-      >Dismiss</button>
+      >{{ uiText('Dismiss') }}</button>
     </div>
 
     <!-- trinity-enterprise#1046: a Direct call is a strip above the thread, not a cover
@@ -313,7 +313,7 @@
               v-if="earlierFailed"
               :class="META_INK_CLASS"
               data-testid="portal-history-earlier-failed"
-            >Couldn't load earlier messages</span>
+            >{{ uiText('Couldn\'t load earlier messages') }}</span>
             <BaseButton
               variant="ghost"
               size="sm"
@@ -322,7 +322,7 @@
               :disabled="earlierBlocked"
               data-testid="portal-history-earlier"
               @click="showEarlier"
-            >Show earlier</BaseButton>
+            >{{ uiText('Show earlier') }}</BaseButton>
           </template>
           <span v-else :class="META_INK_CLASS" data-testid="portal-history-start">Start of this chat</span>
         </div>
@@ -647,7 +647,7 @@
             type="button"
             class="shrink-0 underline hover:no-underline text-gray-500 dark:text-gray-400"
             @click="voiceError = ''"
-          >Dismiss</button>
+          >{{ uiText('Dismiss') }}</button>
         </p>
         <!-- trinity-enterprise#1066: a message the server refused because it
              looked like a secret. The text is kept nowhere on this side — no
@@ -670,7 +670,7 @@
             type="button"
             class="shrink-0 underline hover:no-underline text-gray-500 dark:text-gray-400"
             @click="cancelError = ''"
-          >Dismiss</button>
+          >{{ uiText('Dismiss') }}</button>
         </p>
         <!-- ent#523 AC 10: an agent that cannot take a message says so BEFORE
              the person types a paragraph into it. A label, never a disabled
@@ -987,6 +987,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { heldPast, heldThrough, READ_UP_TO_NOW } from '@/utils/readThrough'
 import ProjectChatControls from './projects/ProjectChatControls.vue'
 import { wrapUpPrompt } from './projects/projectsUtils'

@@ -1,7 +1,7 @@
 <template>
   <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50" @click.self="$emit('close')">
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md mx-4 p-6">
-      <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Agent Avatar</h3>
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">{{ uiText('Agent Avatar') }}</h3>
 
       <!-- Reference image + current avatar preview -->
       <div class="flex justify-center items-center gap-4 mb-4">
@@ -11,7 +11,7 @@
             class="w-16 h-16 rounded-full object-cover border-2 border-gray-300 dark:border-gray-600"
             alt="Reference"
           />
-          <span class="text-[10px] text-gray-500 dark:text-gray-400 mt-1 block">Reference</span>
+          <span class="text-[10px] text-gray-500 dark:text-gray-400 mt-1 block">{{ uiText('Reference') }}</span>
         </div>
         <div v-if="hasReference" class="text-gray-300 dark:text-gray-600">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -20,13 +20,13 @@
         </div>
         <div class="text-center">
           <AgentAvatar :name="agentName" :avatar-url="currentAvatarUrl" size="xl" />
-          <span v-if="hasReference" class="text-[10px] text-gray-500 dark:text-gray-400 mt-1 block">Current</span>
+          <span v-if="hasReference" class="text-[10px] text-gray-500 dark:text-gray-400 mt-1 block">{{ uiText('Current') }}</span>
         </div>
       </div>
 
       <!-- Identity prompt input -->
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-        Identity Prompt
+        {{ uiText('Identity Prompt') }}
       </label>
       <textarea
         v-model="identityPrompt"
@@ -59,7 +59,7 @@
             :disabled="generating"
             class="px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white transition-colors"
           >
-            Cancel
+            {{ uiText('Cancel') }}
           </button>
           <button
             @click="generate"
@@ -79,6 +79,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch } from 'vue'
 import api from '@/api'
 import AgentAvatar from './AgentAvatar.vue'

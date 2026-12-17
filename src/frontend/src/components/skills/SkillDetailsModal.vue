@@ -59,13 +59,14 @@
       </p>
 
       <div class="mt-5 flex justify-end">
-        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">Close</BaseButton>
+        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ uiText('Close') }}</BaseButton>
       </div>
     </template>
   </BaseModal>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import BaseButton from '../base/BaseButton.vue'
 import BaseModal from '../base/BaseModal.vue'
 import { computed } from 'vue'

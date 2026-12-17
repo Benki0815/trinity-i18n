@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-2" role="group" aria-label="6-digit sign-in code">
+  <div class="flex items-center gap-2" role="group" :aria-label="uiText('6-digit sign-in code')">
     <input
       v-for="(d, i) in digits"
       :key="i"
@@ -20,6 +20,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, nextTick } from 'vue'
 
 const props = defineProps({

@@ -13,7 +13,7 @@
 <template>
   <fieldset class="mt-3" data-testid="agent-kind-picker">
     <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-      What is this repository?
+      {{ uiText('What is this repository?') }}
     </legend>
     <div class="mt-1 space-y-2">
       <label
@@ -46,6 +46,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   // 'agent' (default) | 'deployment'
   modelValue: { type: String, default: 'agent' },

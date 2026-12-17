@@ -1,11 +1,10 @@
 <template>
   <div class="p-6">
     <p class="mb-4 text-xs text-gray-500 dark:text-gray-400">
-      A canvas is a surface this agent keeps <em>current</em> — it writes and rewrites it with
+      {{ uiText('A canvas is a surface this agent keeps') }} <em>current</em> — it writes and rewrites it with
       <code class="rounded bg-gray-100 px-1 dark:bg-gray-800">set_canvas</code>.
       Reports are the other half: published once, and they accumulate.
-      A canvas marked <span class="font-medium">shared</span> also appears on this agent's
-      Workspace page for the people it works with.
+      A canvas marked <span class="font-medium">shared</span> {{ uiText('also appears on this agent\'s\n      Workspace page for the people it works with.') }}
     </p>
 
     <p v-if="error" class="mb-3 text-xs text-status-danger-600 dark:text-status-danger-400">
@@ -31,6 +30,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import api from '../../api'
 import { useSessionsStore } from '../../stores/sessions'

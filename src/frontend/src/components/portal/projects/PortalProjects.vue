@@ -10,12 +10,12 @@
       <button
         type="button"
         class="sm:hidden -ml-1 p-2 text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
-        aria-label="Menu"
+        :aria-label="uiText('Menu')"
         @click="$emit('open-menu')"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
-      <span class="text-sm font-medium text-gray-900 dark:text-gray-100">Projects</span>
+      <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Projects') }}</span>
       <span class="flex-1"></span>
       <slot name="header-end" />
     </header>
@@ -36,6 +36,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref } from 'vue'
 import ProjectPage from './ProjectPage.vue'
 import ProjectsList from './ProjectsList.vue'

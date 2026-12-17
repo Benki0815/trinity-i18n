@@ -18,7 +18,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Agents <span class="text-gray-400">({{ selected.length }} selected)</span></label>
+          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{{ uiText('Agents') }} <span class="text-gray-400">({{ selected.length }} selected)</span></label>
           <div class="max-h-44 overflow-y-auto rounded-lg border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
             <label v-for="a in roster" :key="a.name" class="flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50">
               <input type="checkbox" :value="a.name" v-model="selected" class="rounded text-action-primary-600 focus:ring-action-primary-500" />
@@ -56,7 +56,7 @@
       </div>
 
       <div class="px-5 py-4 border-t border-gray-200 dark:border-gray-800 flex justify-end gap-2">
-        <button class="px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" @click="$emit('close')">Cancel</button>
+        <button class="px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" @click="$emit('close')">{{ uiText('Cancel') }}</button>
         <button
           class="px-4 py-2 text-sm rounded-lg bg-action-primary-600 hover:bg-action-primary-700 text-white disabled:opacity-40 disabled:cursor-not-allowed"
           :disabled="!canCreate || creating"
@@ -68,6 +68,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed } from 'vue'
 import PortalAvatar from '../portal/PortalAvatar.vue'
 

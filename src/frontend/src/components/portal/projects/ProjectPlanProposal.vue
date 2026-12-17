@@ -23,7 +23,7 @@
 -->
 <template>
   <BaseCard v-if="plan" data-testid="project-plan-proposal">
-    <p class="text-[11px] font-mono font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Proposed plan</p>
+    <p class="text-[11px] font-mono font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Proposed plan') }}</p>
     <h2 class="mt-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
       {{ proposal.proposed_by }} proposed a plan for this project
     </h2>
@@ -73,7 +73,7 @@
         />
         <div class="mt-2 flex flex-wrap gap-2">
           <BaseButton type="submit" variant="secondary" :loading="busy" loading-label="Declining…" data-testid="project-plan-decline-send">Send decline</BaseButton>
-          <BaseButton variant="ghost" :disabled="busy" @click="declining = false">Cancel</BaseButton>
+          <BaseButton variant="ghost" :disabled="busy" @click="declining = false">{{ uiText('Cancel') }}</BaseButton>
         </div>
       </form>
       <div v-else class="mt-3 flex flex-wrap gap-2">
@@ -103,6 +103,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, defineComponent, h, ref } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseCard from '@/components/base/BaseCard.vue'

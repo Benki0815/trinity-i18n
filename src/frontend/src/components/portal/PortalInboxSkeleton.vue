@@ -39,15 +39,15 @@
       <button
         type="button"
         class="sm:hidden -ml-2 h-11 w-11 shrink-0 flex items-center justify-center rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-750 focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40"
-        aria-label="Menu"
+        :aria-label="uiText('Menu')"
         data-testid="inbox-skeleton-menu"
         @click="$emit('open-menu')"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
       <div class="min-w-0 flex-1">
-        <h1 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Inbox</h1>
-        <p class="text-[12.5px] text-gray-600 dark:text-gray-300 max-sm:hidden">What needs you, and what came back, across your agents.</p>
+        <h1 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Inbox') }}</h1>
+        <p class="text-[12.5px] text-gray-600 dark:text-gray-300 max-sm:hidden">{{ uiText('What needs you, and what came back, across your agents.') }}</p>
       </div>
       <BaseButton v-if="tab !== 'action'" variant="ghost" size="sm" class="max-sm:min-h-11" disabled>{{ markAllLabel(0) }}</BaseButton>
       <div class="shrink-0 flex items-center min-h-8"><slot name="header-end" /></div>
@@ -66,7 +66,7 @@
         <PortalInboxSkeleton part="pane" />
       </div>
     </div>
-    <span class="sr-only">Loading your inbox…</span>
+    <span class="sr-only">{{ uiText('Loading your inbox…') }}</span>
   </div>
 
   <!-- ================================= ROWS ================================ -->
@@ -87,7 +87,7 @@
         <div class="mt-1 h-5 flex items-center"><div :class="[BLOCK, 'h-4 w-16 rounded-full']"></div></div>
       </div>
     </div>
-    <span v-if="announce" class="sr-only">Loading your inbox…</span>
+    <span v-if="announce" class="sr-only">{{ uiText('Loading your inbox…') }}</span>
   </div>
 
   <!-- ================================= PANE ================================ -->
@@ -104,6 +104,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BaseButton from '@/components/base/BaseButton.vue'

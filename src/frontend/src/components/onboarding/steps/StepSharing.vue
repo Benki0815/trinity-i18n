@@ -18,7 +18,7 @@
     />
 
     <div class="mt-5 space-y-3">
-      <BaseBadge variant="neutral">Off by default</BaseBadge>
+      <BaseBadge variant="neutral">{{ uiText('Off by default') }}</BaseBadge>
       <p class="text-[12.5px] leading-[1.5] text-gray-500 dark:text-gray-400">
         {{ CONSENT_COPY.shared.detail }}
       </p>
@@ -31,7 +31,7 @@
         <div class="px-3 pb-3 pt-1">
           <LoadFailed
             v-if="previewView.state === 'failed'"
-            title="Couldn't build the preview"
+            :title="uiText('Couldn\'t build the preview')"
             :detail="store.error"
             retryable
             @retry="loadPreview"
@@ -47,7 +47,7 @@
               <div class="h-3 w-3/4 rounded bg-gray-200 dark:bg-gray-800"></div>
               <div class="h-3 w-5/6 rounded bg-gray-100 dark:bg-gray-800/60"></div>
               <div class="h-3 w-2/3 rounded bg-gray-100 dark:bg-gray-800/60"></div>
-              <span class="sr-only">Loading…</span>
+              <span class="sr-only">{{ uiText('Loading…') }}</span>
             </div>
             <pre v-else class="max-h-48 overflow-auto rounded bg-gray-50 dark:bg-gray-900 p-2 text-xs text-gray-700 dark:text-gray-300"><code>{{ prettyPreview }}</code></pre>
           </div>
@@ -87,6 +87,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import { useTelemetrySharingStore } from '../../../stores/telemetrySharing'
 import { viewState } from '../../../utils/loadingState'

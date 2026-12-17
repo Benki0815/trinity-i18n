@@ -55,7 +55,7 @@
         class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/85 text-center px-6 pointer-events-none"
       >
         <div class="text-3xl text-amber-400/80">◇</div>
-        <div class="text-sm text-gray-300">This agent hasn't rendered its mind yet.</div>
+        <div class="text-sm text-gray-300">{{ uiText('This agent hasn\'t rendered its mind yet.') }}</div>
         <div class="text-xs text-gray-500 max-w-md">
           The Brain Orb reads a visualization the agent produces in its own container.
           It will appear here once the agent has exported it.
@@ -66,6 +66,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /*
  * Brain Orb host (#58, trinity-enterprise). The orb itself is a verbatim,
  * first-party static page under /brain-orb/ (served from the frontend origin,

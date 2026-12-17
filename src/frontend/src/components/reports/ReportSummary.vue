@@ -5,11 +5,11 @@
          silently than the JSON dump it replaces — the reader can no longer tell
          "this is how the agent filed it" from "this is not what it meant". -->
     <p v-if="fallback" class="mb-2 text-xs text-gray-500 dark:text-gray-400">
-      Unrecognised report format — showing a summary of what it contains.
+      {{ uiText('Unrecognised report format — showing a summary of what it contains.') }}
     </p>
 
     <p v-if="!entries.length" class="text-sm text-gray-500 dark:text-gray-400">
-      This report has no readable content.
+      {{ uiText('This report has no readable content.') }}
     </p>
 
     <dl v-else class="divide-y divide-gray-100 dark:divide-gray-800">
@@ -41,6 +41,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The CLIENT-FACING fallback for a payload no typed renderer can present (#2162).
  *

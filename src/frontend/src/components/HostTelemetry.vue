@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, onMounted, onUnmounted } from 'vue'
 import SparklineChart from './SparklineChart.vue'
 import { readStoredToken } from '../utils/platformSession'
@@ -138,7 +139,7 @@ onUnmounted(() => {
         :title="`Memory ${formatMemory(hostStats?.memory?.used_gb, hostStats?.memory?.total_gb)}`"
       >
         <span class="dot bg-accent-purple-500"></span>
-        <span class="stat-label">Mem</span>
+        <span class="stat-label">{{ uiText('Mem') }}</span>
         <span class="spark">
           <SparklineChart
             :data="memHistory"
@@ -156,7 +157,7 @@ onUnmounted(() => {
       <!-- Disk -->
       <span class="stat-item" data-metric="disk" :title="`Disk ${formatPercent(hostStats?.disk?.percent)}%`">
         <span class="dot bg-status-success-500"></span>
-        <span class="stat-label">Disk</span>
+        <span class="stat-label">{{ uiText('Disk') }}</span>
         <span class="disk-bar">
           <span
             class="disk-fill"

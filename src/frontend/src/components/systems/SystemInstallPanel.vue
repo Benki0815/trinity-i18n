@@ -17,28 +17,26 @@
     <div v-else-if="store.outcomeUnknown">
       <div class="rounded-lg border-2 border-status-warning-400 dark:border-status-warning-600 bg-status-warning-50 dark:bg-status-warning-900/20 p-4">
         <h3 class="font-semibold text-status-warning-900 dark:text-status-warning-100 flex items-center gap-2">
-          <span aria-hidden="true">❓</span> Outcome unknown — deployment may still be running
+          <span aria-hidden="true">❓</span> {{ uiText('Outcome unknown — deployment may still be running') }}
         </h3>
         <p class="mt-2 text-sm text-status-warning-800 dark:text-status-warning-200">
           {{ store.outcomeUnknown }}
         </p>
         <p class="mt-2 text-sm text-status-warning-800 dark:text-status-warning-200">
-          <strong>Do not simply try again.</strong> Check your agent list first — deploying the
-          same manifest a second time creates a duplicate, suffixed copy of every agent that
-          did get created.
+          <strong>{{ uiText('Do not simply try again.') }}</strong> {{ uiText('Check your agent list first — deploying the\n          same manifest a second time creates a duplicate, suffixed copy of every agent that\n          did get created.') }}
         </p>
         <div class="mt-3 flex flex-wrap gap-2">
           <button
             class="rounded-lg bg-action-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-action-primary-700"
             @click="goToAgents"
           >
-            Check the agent list
+            {{ uiText('Check the agent list') }}
           </button>
           <button
             class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
             @click="startOver"
           >
-            Start over
+            {{ uiText('Start over') }}
           </button>
         </div>
       </div>
@@ -68,17 +66,17 @@
         <!-- Pick from bundled -->
         <div v-if="source === 'bundled'" class="mt-4">
           <div v-if="store.bundledLoading" class="text-sm text-gray-500 dark:text-gray-400">
-            Loading bundled systems…
+            {{ uiText('Loading bundled systems…') }}
           </div>
           <div
             v-else-if="!store.bundled.length"
             class="rounded-lg border border-dashed border-gray-300 dark:border-gray-600 p-6 text-center"
           >
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              No bundled system manifests are available on this instance.
+              {{ uiText('No bundled system manifests are available on this instance.') }}
             </p>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              You can still paste or upload a manifest.
+              {{ uiText('You can still paste or upload a manifest.') }}
             </p>
           </div>
           <ul v-else class="grid gap-3 sm:grid-cols-2">
@@ -99,13 +97,13 @@
                   v-if="!m.valid"
                   class="shrink-0 rounded-full bg-status-danger-100 dark:bg-status-danger-900/40 px-2 py-0.5 text-xs font-medium text-status-danger-800 dark:text-status-danger-200"
                 >
-                  cannot deploy
+                  {{ uiText('cannot deploy') }}
                 </span>
                 <span
                   v-else-if="m.already_deployed"
                   class="shrink-0 rounded-full bg-status-warning-100 dark:bg-status-warning-900/40 px-2 py-0.5 text-xs font-medium text-status-warning-800 dark:text-status-warning-200"
                 >
-                  already installed
+                  {{ uiText('already installed') }}
                 </span>
               </div>
               <!-- Plain text, never v-html (H-005). -->
@@ -129,7 +127,7 @@
                   v-if="m.sets_prompt"
                   class="rounded bg-status-warning-100 dark:bg-status-warning-900/40 px-2 py-0.5 text-status-warning-800 dark:text-status-warning-200"
                 >
-                  replaces global prompt
+                  {{ uiText('replaces global prompt') }}
                 </span>
                 <span
                   v-if="m.permissions_preset"
@@ -155,10 +153,10 @@
             class="flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 p-6 text-center hover:border-action-primary-400"
           >
             <span class="text-sm font-medium text-gray-700 dark:text-gray-200">
-              Choose a .yaml or .yml manifest
+              {{ uiText('Choose a .yaml or .yml manifest') }}
             </span>
             <span class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              Read in your browser — the file itself is never uploaded
+              {{ uiText('Read in your browser — the file itself is never uploaded') }}
             </span>
             <input
               type="file"
@@ -172,7 +170,7 @@
             {{ uploadError }}
           </p>
           <p v-else-if="uploadName" class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Loaded <span class="font-mono">{{ uploadName }}</span>
+            {{ uiText('Loaded') }} <span class="font-mono">{{ uploadName }}</span>
           </p>
         </div>
       </div>
@@ -181,7 +179,7 @@
       <div>
         <div class="flex items-baseline justify-between">
           <label for="manifest-yaml" class="text-sm font-medium text-gray-700 dark:text-gray-200">
-            Manifest YAML
+            {{ uiText('Manifest YAML') }}
           </label>
           <span v-if="store.manifestText" class="text-xs text-gray-500 dark:text-gray-400">
             {{ store.manifestText.length }} characters
@@ -243,6 +241,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Install a multi-agent system from a manifest (trinity-enterprise#126).
  *

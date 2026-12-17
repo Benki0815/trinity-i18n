@@ -44,7 +44,7 @@
          expands IN PLACE (no nested scroll region: the chat pane stays the single
          scroll axis, and the set itself is belted server-side at ≤24). -->
     <div v-if="playbooks.length && !isMemberViewer" class="mt-7">
-      <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2 text-left">Things you can ask</div>
+      <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2 text-left">{{ uiText('Things you can ask') }}</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button
           v-for="(p, i) in hintPlan.visible"
@@ -91,6 +91,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import PortalAvatar from './PortalAvatar.vue'
 import PortalSkeleton from './PortalSkeleton.vue'

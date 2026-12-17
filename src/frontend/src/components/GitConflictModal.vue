@@ -48,7 +48,7 @@
               </div>
               <div class="ml-4 text-left">
                 <p class="text-sm font-medium text-gray-900 dark:text-white">Stash & Reapply (Recommended)</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Save local changes, pull remote, then reapply your changes</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ uiText('Save local changes, pull remote, then reapply your changes') }}</p>
               </div>
             </button>
 
@@ -62,7 +62,7 @@
                 </svg>
               </div>
               <div class="ml-4 text-left">
-                <p class="text-sm font-medium text-gray-900 dark:text-white">Force Replace Local</p>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Force Replace Local') }}</p>
                 <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">Discard all local changes and reset to remote (destructive!)</p>
               </div>
             </button>
@@ -81,7 +81,7 @@
               </div>
               <div class="ml-4 text-left">
                 <p class="text-sm font-medium text-gray-900 dark:text-white">Pull First, Then Push (Recommended)</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Fetch remote changes, merge with yours, then push</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ uiText('Fetch remote changes, merge with yours, then push') }}</p>
               </div>
             </button>
 
@@ -95,7 +95,7 @@
                 </svg>
               </div>
               <div class="ml-4 text-left">
-                <p class="text-sm font-medium text-gray-900 dark:text-white">Force Push</p>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Force Push') }}</p>
                 <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">Overwrite remote with your local changes (destructive!)</p>
               </div>
             </button>
@@ -108,7 +108,7 @@
             @click="$emit('dismiss')"
             class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
           >
-            Cancel
+            {{ uiText('Cancel') }}
           </button>
         </div>
       </div>
@@ -131,11 +131,10 @@
             </div>
             <div class="ml-4 flex-1">
               <h3 class="text-lg font-medium text-gray-900 dark:text-white">
-                Your agent cannot sync
+                {{ uiText('Your agent cannot sync') }}
               </h3>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Your agent's branch and <code class="font-mono text-xs">{{ pullBranchLabel }}</code> have diverged —
-                each side has commits the other doesn't. Pull First and Force Push would both lose data.
+                {{ uiText('Your agent\'s branch and') }} <code class="font-mono text-xs">{{ pullBranchLabel }}</code> {{ uiText('have diverged —\n                each side has commits the other doesn\'t. Pull First and Force Push would both lose data.') }}
               </p>
               <p v-if="divergenceSummary" class="mt-2 text-sm text-gray-600 dark:text-gray-300">
                 {{ divergenceSummary }}
@@ -156,7 +155,7 @@
               <div class="ml-4 text-left">
                 <p class="text-sm font-medium text-gray-900 dark:text-white">Adopt latest upstream (preserve my state)</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Reset the agent's source files to <code class="font-mono">{{ pullBranchLabel }}</code> while keeping
+                  {{ uiText('Reset the agent\'s source files to') }} <code class="font-mono">{{ pullBranchLabel }}</code> while keeping
                   its workspace / persistent state intact. Recommended.
                 </p>
               </div>
@@ -172,7 +171,7 @@
                 </svg>
               </div>
               <div class="ml-4 text-left">
-                <p class="text-sm font-medium text-gray-900 dark:text-white">Force push anyway</p>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Force push anyway') }}</p>
                 <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">
                   Overwrites the remote working branch with your local history. Does NOT bring in
                   {{ pullBranchLabel }}'s commits. Destructive.
@@ -187,7 +186,7 @@
             @click="$emit('dismiss')"
             class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
           >
-            Cancel
+            {{ uiText('Cancel') }}
           </button>
         </div>
       </div>
@@ -196,6 +195,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 
 const props = defineProps({

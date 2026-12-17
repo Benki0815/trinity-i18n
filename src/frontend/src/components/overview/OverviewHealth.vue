@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Overview › Health (trinity-enterprise#1317).
  *
@@ -81,11 +82,11 @@ const BLOCK = {
 <template>
   <BaseCard data-testid="overview-health">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Health</h3>
+      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Health') }}</h3>
       <div v-if="state === 'ready'" class="flex flex-wrap items-center gap-1.5">
         <BaseBadge :variant="verdict.variant" size="sm" dot data-testid="overview-health-verdict">{{ verdict.label }}</BaseBadge>
-        <BaseBadge v-if="health?.circuit_breaker?.open" variant="danger" size="sm">Circuit open, see header</BaseBadge>
-        <BaseBadge v-if="health?.docker?.oom_killed" variant="danger" size="sm">Out of memory</BaseBadge>
+        <BaseBadge v-if="health?.circuit_breaker?.open" variant="danger" size="sm">{{ uiText('Circuit open, see header') }}</BaseBadge>
+        <BaseBadge v-if="health?.docker?.oom_killed" variant="danger" size="sm">{{ uiText('Out of memory') }}</BaseBadge>
       </div>
     </div>
 
@@ -93,7 +94,7 @@ const BLOCK = {
       v-if="state === 'failed'"
       class="mt-3"
       dense
-      title="Couldn't load health"
+      :title="uiText('Couldn\'t load health')"
       message="The health check did not answer. This says nothing about the agent itself."
       @retry="emit('retry')"
     />
@@ -105,7 +106,7 @@ const BLOCK = {
           :class="uptime === '—' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-900 dark:text-gray-100'"
           data-testid="overview-health-uptime"
         >{{ uptime }}</span>
-        <span class="text-[12.5px] text-gray-500 dark:text-gray-400">reachable, last 24h</span>
+        <span class="text-[12.5px] text-gray-500 dark:text-gray-400">{{ uiText('reachable, last 24h') }}</span>
       </p>
 
       <ScanlineReveal class="mt-3 block h-[28px]" :loading="!historyLoaded && !historyFailed" :reveal="!!strip">
@@ -127,7 +128,7 @@ const BLOCK = {
         </template>
       </ScanlineReveal>
       <p class="mt-1 flex h-4 justify-between text-[11px] tabular-nums text-gray-500 dark:text-gray-400">
-        <template v-if="strip"><span>{{ strip.spanLabel }}</span><span>Now</span></template>
+        <template v-if="strip"><span>{{ strip.spanLabel }}</span><span>{{ uiText('Now') }}</span></template>
       </p>
 
       <p v-if="historyFailed" class="mt-3 text-[12.5px] text-gray-500 dark:text-gray-400" data-testid="overview-health-history-failed">

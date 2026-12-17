@@ -7,17 +7,17 @@
   <BaseModal
     data-ws-key-list="true"
     :model-value="modelValue"
-    aria-label="Keyboard shortcuts"
+    :aria-label="uiText('Keyboard shortcuts')"
     panel-class="relative w-full max-w-lg rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800 max-h-[85vh] overflow-y-auto"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <div data-testid="ws-key-list">
       <div class="flex items-start justify-between gap-4">
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Keyboard shortcuts</h2>
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Keyboard shortcuts') }}</h2>
         <button
           type="button"
           class="shrink-0 -m-1 p-1 rounded text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition"
-          aria-label="Close"
+          :aria-label="uiText('Close')"
           data-testid="ws-key-list-close"
           @click="$emit('update:modelValue', false)"
         >
@@ -57,6 +57,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The `⌥/` key list (ent#621).
  *

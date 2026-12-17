@@ -251,13 +251,13 @@
                 @click="revokeKey(key.id)"
                 class="inline-flex items-center px-3 py-1.5 border border-status-warning-300 dark:border-status-warning-600 shadow-sm text-xs font-medium rounded text-status-warning-700 dark:text-status-warning-300 bg-white dark:bg-gray-700 hover:bg-status-warning-50 dark:hover:bg-status-warning-900/30"
               >
-                Revoke
+                {{ uiText('Revoke') }}
               </button>
               <button
                 @click="deleteKey(key.id)"
                 class="inline-flex items-center px-3 py-1.5 border border-status-danger-300 dark:border-status-danger-600 shadow-sm text-xs font-medium rounded text-status-danger-700 dark:text-status-danger-300 bg-white dark:bg-gray-700 hover:bg-status-danger-50 dark:hover:bg-status-danger-900/30"
               >
-                Delete
+                {{ uiText('Delete') }}
               </button>
             </div>
           </div>
@@ -508,6 +508,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import {
   PAGE_SIZE, keyCounts, filterKeys, pageOf, emptyReason,
 } from '../../utils/mcpKeyList'

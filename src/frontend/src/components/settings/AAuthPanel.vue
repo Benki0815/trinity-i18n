@@ -21,14 +21,14 @@
 
     <div class="p-6 space-y-5">
       <div v-if="view.state === 'loading'" aria-busy="true">
-        <span class="sr-only">Loading AAuth settings…</span>
+        <span class="sr-only">{{ uiText('Loading AAuth settings…') }}</span>
         <SkeletonLoader :count="4" height="2rem" gap="1rem" />
       </div>
 
       <LoadFailed
         v-else-if="view.state === 'failed'"
         dense
-        title="Couldn't load the AAuth settings"
+        :title="uiText('Couldn\'t load the AAuth settings')"
         :message="store.aauthError"
         :retrying="store.aauthLoading"
         @retry="store.loadAAuth()"
@@ -50,13 +50,12 @@
           class="rounded-md border border-status-warning-200 dark:border-status-warning-500/30 bg-status-warning-50 dark:bg-status-warning-500/10 px-4 py-3 text-sm text-status-warning-700 dark:text-status-warning-300"
           data-testid="aauth-inert"
         >
-          Switched on, but inactive: AAuth needs a valid issuer before anything is published, signed
-          or accepted. Set the issuer below.
+          {{ uiText('Switched on, but inactive: AAuth needs a valid issuer before anything is published, signed\n          or accepted. Set the issuer below.') }}
         </div>
 
         <div class="flex items-start justify-between gap-4">
           <div>
-            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Sign and accept agent-to-agent calls</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Sign and accept agent-to-agent calls') }}</p>
             <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
               <template v-if="state.live">
                 This instance publishes its public key, signs its agents' calls, and accepts calls from
@@ -69,7 +68,7 @@
           <BaseToggle
             :model-value="!!state.enabled"
             :disabled="saving"
-            aria-label="Sign and accept agent-to-agent calls"
+            :aria-label="uiText('Sign and accept agent-to-agent calls')"
             data-testid="aauth-toggle"
             @update:model-value="toggle"
           />
@@ -100,7 +99,7 @@
                 data-testid="aauth-issuer-save"
                 @click="saveIssuer"
               >
-                Save
+                {{ uiText('Save') }}
               </BaseButton>
             </div>
           </div>
@@ -163,6 +162,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch, onMounted } from 'vue'
 import { useA2aFederationStore } from '../../stores/a2aFederation'
 import { buildAAuthUpdate, issuerProblem, readinessItems } from '../../utils/aauthSettings'

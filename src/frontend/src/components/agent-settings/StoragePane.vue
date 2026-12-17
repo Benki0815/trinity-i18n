@@ -20,8 +20,8 @@
         testid="storage-repository"
       >
         <template #value>
-          <span v-if="repo.state === 'loading'" class="block h-3 w-40 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true"><span class="sr-only">Loading repository…</span></span>
-          <span v-else-if="repo.state === 'failed'" class="text-[12.5px] text-gray-600 dark:text-gray-400">Couldn't load the repository.</span>
+          <span v-if="repo.state === 'loading'" class="block h-3 w-40 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true"><span class="sr-only">{{ uiText('Loading repository…') }}</span></span>
+          <span v-else-if="repo.state === 'failed'" class="text-[12.5px] text-gray-600 dark:text-gray-400">{{ uiText('Couldn\'t load the repository.') }}</span>
           <template v-else-if="repo.data?.git_enabled">
             <code class="text-[12.5px] font-mono px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-750 text-gray-800 dark:text-gray-200 break-all">{{ repo.data.github_repo }}</code>
             <span v-if="repo.data.working_branch" class="text-[12.5px] text-gray-600 dark:text-gray-400">· {{ repo.data.working_branch }}</span>
@@ -29,7 +29,7 @@
           <span v-else class="text-[12.5px] text-gray-600 dark:text-gray-400">Not connected to a repository.</span>
         </template>
         <template #action>
-          <BaseButton v-if="repo.state === 'failed'" variant="ghost" size="sm" @click="loadRepo">Try again</BaseButton>
+          <BaseButton v-if="repo.state === 'failed'" variant="ghost" size="sm" @click="loadRepo">{{ uiText('Try again') }}</BaseButton>
         </template>
       </SettingRow>
 
@@ -45,7 +45,7 @@
         </div>
         <GitHubAuthRow :agent-name="agentName" :notify="notify" @status="patStatus = $event" />
         <div class="px-4 py-3">
-          <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Sync</p>
+          <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Sync') }}</p>
           <p class="mt-0.5 mb-3 text-[12.5px] text-gray-600 dark:text-gray-400">Keep the agent's work in its repository automatically.</p>
           <GitSyncSettingsPanel :agent-name="agentName" :notify="notify" embedded />
         </div>
@@ -65,6 +65,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useAgentsStore } from '../../stores/agents'
 import SettingsSection from './SettingsSection.vue'

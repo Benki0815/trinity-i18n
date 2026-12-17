@@ -1,16 +1,16 @@
 <template>
-  <SettingsSection title="How it speaks outside">
+  <SettingsSection :title="uiText('How it speaks outside')">
     <SettingRow
       label="Public chat model"
       hint="For public links, channels and paid chat. Your own chats and scheduled runs keep the main model."
       testid="channels-model"
     >
       <template #value>
-        <span v-if="modelFailed" class="text-xs text-status-danger-700 dark:text-status-danger-400">Couldn't load</span>
+        <span v-if="modelFailed" class="text-xs text-status-danger-700 dark:text-status-danger-400">{{ uiText('Couldn\'t load') }}</span>
         <span v-else-if="modelLoaded" class="text-xs text-gray-600 dark:text-gray-300" data-testid="channels-model-value">{{ modelLabel }}</span>
       </template>
       <template #action>
-        <BaseButton v-if="modelFailed" size="sm" variant="ghost" @click="loadModel">Retry</BaseButton>
+        <BaseButton v-if="modelFailed" size="sm" variant="ghost" @click="loadModel">{{ uiText('Retry') }}</BaseButton>
         <BaseButton v-else size="sm" variant="secondary" :disabled="!modelLoaded" data-testid="channels-model-change" @click="openModel">Change</BaseButton>
       </template>
     </SettingRow>
@@ -20,8 +20,8 @@
         <option v-for="m in modelOptions" :key="m" :value="m">{{ m }}</option>
       </BaseSelect>
       <div class="mt-4 flex justify-end gap-2">
-        <BaseButton variant="secondary" size="sm" @click="modelOpen = false">Cancel</BaseButton>
-        <BaseButton size="sm" :loading="modelSaving" loading-label="Saving…" :disabled="modelDraft === model" data-testid="channels-model-save" @click="saveModel">Save</BaseButton>
+        <BaseButton variant="secondary" size="sm" @click="modelOpen = false">{{ uiText('Cancel') }}</BaseButton>
+        <BaseButton size="sm" :loading="modelSaving" loading-label="Saving…" :disabled="modelDraft === model" data-testid="channels-model-save" @click="saveModel">{{ uiText('Save') }}</BaseButton>
       </div>
     </ChannelConfigDialog>
 
@@ -31,12 +31,12 @@
       testid="channels-instructions"
     >
       <template #value>
-        <span v-if="promptFailed" class="text-xs text-status-danger-700 dark:text-status-danger-400">Couldn't load</span>
+        <span v-if="promptFailed" class="text-xs text-status-danger-700 dark:text-status-danger-400">{{ uiText('Couldn\'t load') }}</span>
         <span v-else-if="promptLoaded" class="text-xs text-gray-600 dark:text-gray-300" data-testid="channels-instructions-value">{{ promptLabel }}</span>
       </template>
       <template #action>
-        <BaseButton v-if="promptFailed" size="sm" variant="ghost" @click="loadPrompt">Retry</BaseButton>
-        <BaseButton v-else size="sm" variant="secondary" :disabled="!promptLoaded" data-testid="channels-instructions-edit" @click="openPrompt">Edit</BaseButton>
+        <BaseButton v-if="promptFailed" size="sm" variant="ghost" @click="loadPrompt">{{ uiText('Retry') }}</BaseButton>
+        <BaseButton v-else size="sm" variant="secondary" :disabled="!promptLoaded" data-testid="channels-instructions-edit" @click="openPrompt">{{ uiText('Edit') }}</BaseButton>
       </template>
     </SettingRow>
     <ChannelConfigDialog v-if="promptOpen" title="Additional instructions" @close="promptOpen = false">
@@ -53,8 +53,8 @@
       <div class="mt-3 flex items-center justify-between gap-2">
         <span class="text-xs tabular-nums text-gray-500 dark:text-gray-400">{{ promptDraft.length }} / {{ PUBLIC_PROMPT_MAX }}</span>
         <div class="flex items-center gap-2">
-          <BaseButton variant="secondary" size="sm" :disabled="promptSaving" @click="promptOpen = false">Cancel</BaseButton>
-          <BaseButton size="sm" :loading="promptSaving" loading-label="Saving…" :disabled="promptDraft === prompt" data-testid="channels-instructions-save" @click="savePrompt">Save</BaseButton>
+          <BaseButton variant="secondary" size="sm" :disabled="promptSaving" @click="promptOpen = false">{{ uiText('Cancel') }}</BaseButton>
+          <BaseButton size="sm" :loading="promptSaving" loading-label="Saving…" :disabled="promptDraft === prompt" data-testid="channels-instructions-save" @click="savePrompt">{{ uiText('Save') }}</BaseButton>
         </div>
       </div>
     </ChannelConfigDialog>
@@ -66,6 +66,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import api from '../../../api'
 import { useAgentsStore } from '../../../stores/agents'

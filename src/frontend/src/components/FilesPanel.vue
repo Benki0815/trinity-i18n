@@ -5,7 +5,7 @@
       <svg class="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
-      <p class="mt-4 text-gray-500 dark:text-gray-400">Agent must be running to browse files</p>
+      <p class="mt-4 text-gray-500 dark:text-gray-400">{{ uiText('Agent must be running to browse files') }}</p>
     </div>
 
     <!-- Two Panel Layout -->
@@ -18,7 +18,7 @@
             @click="loadFiles"
             :disabled="loading"
             class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50"
-            title="Refresh"
+            :title="uiText('Refresh')"
           >
             <svg class="h-4 w-4" :class="{ 'animate-spin': loading }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -45,7 +45,7 @@
               @change="loadFiles"
               class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-action-primary-600 focus:ring-action-primary-500 h-3.5 w-3.5"
             />
-            <span>Hidden</span>
+            <span>{{ uiText('Hidden') }}</span>
           </label>
         </div>
 
@@ -55,7 +55,7 @@
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="Search files..."
+              :placeholder="uiText('Search files...')"
               class="w-full pl-7 pr-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700 dark:text-white focus:ring-action-primary-500 focus:border-action-primary-500"
             />
             <svg class="absolute left-2 top-2 h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -106,8 +106,8 @@
             <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">No File Selected</h3>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Select a file from the tree to preview</p>
+            <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ uiText('No File Selected') }}</h3>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ uiText('Select a file from the tree to preview') }}</p>
           </div>
         </div>
 
@@ -155,14 +155,14 @@
                     <svg v-else class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    Save
+                    {{ uiText('Save') }}
                   </button>
                   <button
                     @click="cancelEdit"
                     :disabled="saving"
                     class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-action-primary-500 disabled:opacity-50"
                   >
-                    Cancel
+                    {{ uiText('Cancel') }}
                   </button>
                 </template>
                 <!-- View Mode Actions -->
@@ -176,7 +176,7 @@
                     <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
-                    Edit
+                    {{ uiText('Edit') }}
                   </button>
                   <button
                     @click="downloadFile"
@@ -186,7 +186,7 @@
                     <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                     </svg>
-                    Download
+                    {{ uiText('Download') }}
                   </button>
                   <button
                     @click="showDeleteConfirm = true"
@@ -197,7 +197,7 @@
                     <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
-                    Delete
+                    {{ uiText('Delete') }}
                   </button>
                 </template>
               </div>
@@ -249,13 +249,13 @@
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
-              Delete
+              {{ uiText('Delete') }}
             </button>
             <button
               @click="showDeleteConfirm = false"
               class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 shadow-sm px-4 py-2 bg-white dark:bg-gray-700 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-action-primary-500 sm:mt-0 sm:w-auto sm:text-sm"
             >
-              Cancel
+              {{ uiText('Cancel') }}
             </button>
           </div>
         </div>
@@ -279,7 +279,7 @@
             @keyup.enter="createFolder"
             class="mt-3 w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700 dark:text-white focus:ring-action-primary-500 focus:border-action-primary-500"
           />
-          <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Use <code>/</code> to create nested folders.</p>
+          <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('Use') }} <code>/</code> to create nested folders.</p>
           <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
             <button
               @click="createFolder"
@@ -296,7 +296,7 @@
               @click="showNewFolderModal = false"
               class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 shadow-sm px-4 py-2 bg-white dark:bg-gray-700 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-action-primary-500 sm:mt-0 sm:w-auto sm:text-sm"
             >
-              Cancel
+              {{ uiText('Cancel') }}
             </button>
           </div>
         </div>
@@ -317,7 +317,7 @@
         v-if="notification.type === 'error'"
         type="button"
         class="ml-3 font-medium opacity-70 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-status-danger-500/40 rounded"
-        aria-label="Dismiss notification"
+        :aria-label="uiText('Dismiss notification')"
         @click="dismissNotification"
       >✕</button>
     </div>
@@ -325,6 +325,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { useNotification } from '../composables/useNotification'

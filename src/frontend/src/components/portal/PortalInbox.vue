@@ -31,15 +31,15 @@
       <button
         type="button"
         class="sm:hidden -ml-2 h-11 w-11 shrink-0 flex items-center justify-center rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-750 focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40"
-        aria-label="Menu"
+        :aria-label="uiText('Menu')"
         data-testid="inbox-menu"
         @click="$emit('open-menu')"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
       <div class="min-w-0 flex-1">
-        <h1 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Inbox</h1>
-        <p class="text-[12.5px] text-gray-600 dark:text-gray-300 max-sm:hidden" data-testid="inbox-subtitle">What needs you, and what came back, across your agents.</p>
+        <h1 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Inbox') }}</h1>
+        <p class="text-[12.5px] text-gray-600 dark:text-gray-300 max-sm:hidden" data-testid="inbox-subtitle">{{ uiText('What needs you, and what came back, across your agents.') }}</p>
       </div>
       <!-- §3g A9: Unread and All only — Action's rows are asks, which a read
            does not touch — named with the number of chats it reads, and
@@ -172,12 +172,12 @@
               variant="ghost"
               class="shrink-0"
               :model-value="sort"
-              aria-label="Sort asks"
+              :aria-label="uiText('Sort asks')"
               data-testid="inbox-sort"
               @update:model-value="onSort"
             >
-              <option value="newest">Newest</option>
-              <option value="urgency">Urgency</option>
+              <option value="newest">{{ uiText('Newest') }}</option>
+              <option value="urgency">{{ uiText('Urgency') }}</option>
             </BaseSelect>
           </template>
         </PortalInboxList>
@@ -234,6 +234,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BaseButton from '@/components/base/BaseButton.vue'

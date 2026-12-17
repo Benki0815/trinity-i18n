@@ -29,7 +29,7 @@
       <!-- trinity#3527: a chat surface sent earlier turns with the request — lead
            with the message typed that turn; the full input (what Approve runs) follows. -->
       <div v-if="gate.request" :class="ROW">
-        <dt :class="TERM">Request</dt>
+        <dt :class="TERM">{{ uiText('Request') }}</dt>
         <dd :class="[VALUE, 'whitespace-pre-wrap']" data-testid="gate-card-request">{{ gate.request }}</dd>
       </div>
       <div :class="ROW">
@@ -63,16 +63,16 @@
             @click.stop="folded = !folded"
           >{{ folded ? 'Show the whole input' : 'Show less' }}</BaseButton>
           <p v-if="gate.request" class="mt-1 text-xs text-gray-500 dark:text-gray-400" data-testid="gate-card-history-note">
-            Sent with earlier messages of the conversation as context. Approve runs this whole text.
+            {{ uiText('Sent with earlier messages of the conversation as context. Approve runs this whole text.') }}
           </p>
         </dd>
       </div>
       <div v-if="gate.also_sent" :class="ROW">
-        <dt :class="TERM">Also sent</dt>
+        <dt :class="TERM">{{ uiText('Also sent') }}</dt>
         <dd :class="[VALUE, 'whitespace-pre-wrap']" data-testid="gate-card-also-sent">{{ gate.also_sent }}</dd>
       </div>
       <div :class="ROW">
-        <dt :class="TERM">Requested by</dt>
+        <dt :class="TERM">{{ uiText('Requested by') }}</dt>
         <dd :class="VALUE" data-testid="gate-card-requester">
           {{ requester.label || 'A caller' }}
           <template v-if="canOpenRuns && requester.execution_id && requester.agent">
@@ -82,7 +82,7 @@
               :class="LINK"
               data-testid="gate-card-requester-run"
               @click.stop
-            >from this run</router-link>
+            >{{ uiText('from this run') }}</router-link>
           </template>
         </dd>
       </div>
@@ -99,7 +99,7 @@
         </dd>
       </div>
       <div v-if="waiting" :class="ROW">
-        <dt :class="TERM">Waiting on</dt>
+        <dt :class="TERM">{{ uiText('Waiting on') }}</dt>
         <dd :class="VALUE" data-testid="gate-card-waiting-on">{{ waiting }}</dd>
       </div>
     </dl>
@@ -131,6 +131,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

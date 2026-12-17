@@ -34,7 +34,7 @@
 
       <LoadFailed
         v-else-if="loadFailed"
-        title="Couldn't load the dashboard"
+        :title="uiText('Couldn\'t load the dashboard')"
         message="The agent did not return its dashboard. This is not the same as an agent without one."
         :detail="loadError"
         :retrying="loading"
@@ -48,9 +48,9 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
         </svg>
       </div>
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white">Agent Not Running</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Agent Not Running') }}</h3>
       <p class="mt-2 text-sm text-gray-500 dark:text-gray-400" data-testid="not-running-copy">
-        Start the agent to view its dashboard.<template v-if="hasDeclaredMetrics">
+        {{ uiText('Start the agent to view its dashboard.') }}<template v-if="hasDeclaredMetrics">
           Its recorded metrics above are read from the platform store and do not
           need the agent running.</template>
       </p>
@@ -440,6 +440,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { renderMarkdown } from '../utils/markdown'
 import { useAgentsStore } from '../stores/agents'

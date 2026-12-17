@@ -25,7 +25,7 @@
         v-model="query"
         class="min-w-0 flex-1"
         :placeholder="userEmail ? 'Search what this agent remembers about them…' : 'Search what this agent remembers…'"
-        aria-label="Search memory"
+        :aria-label="uiText('Search memory')"
         :disabled="inFlight"
         data-testid="retrieval-memory-search-input"
         @keydown.enter.prevent="run"
@@ -37,7 +37,7 @@
         loading-label="Searching…"
         data-testid="retrieval-memory-search-submit"
       >
-        Search
+        {{ uiText('Search') }}
       </BaseButton>
     </form>
 
@@ -60,7 +60,7 @@
         class="text-[12.5px] text-gray-600 dark:text-gray-400"
         data-testid="retrieval-memory-search-idle"
       >
-        Type a question or a name, a deadline, a decision — the facts most relevant to it come back with when and where they came from.
+        {{ uiText('Type a question or a name, a deadline, a decision — the facts most relevant to it come back with when and where they came from.') }}
       </p>
 
       <SkeletonLoader
@@ -76,7 +76,7 @@
         class="text-[12.5px] text-gray-600 dark:text-gray-400"
         data-testid="retrieval-memory-search-empty"
       >
-        Nothing matched. Try other words, or a name or date you expect to be remembered.
+        {{ uiText('Nothing matched. Try other words, or a name or date you expect to be remembered.') }}
       </p>
 
       <!-- A first search that failed: the InlineError above says what went
@@ -90,7 +90,7 @@
         </p>
         <ul
           class="max-h-72 overflow-y-auto divide-y divide-gray-200 dark:divide-gray-750 rounded-md border border-gray-200 dark:border-gray-750"
-          aria-label="Matching facts"
+          :aria-label="uiText('Matching facts')"
         >
           <li
             v-for="hit in hits"
@@ -114,6 +114,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import api from '../../api'
 import BaseButton from '../base/BaseButton.vue'

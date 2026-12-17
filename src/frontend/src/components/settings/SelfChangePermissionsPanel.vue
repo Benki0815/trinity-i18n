@@ -11,15 +11,14 @@
     data-testid="self-change-permissions"
   >
     <template v-if="!embedded">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Permissions to change itself</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Permissions to change itself') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        What this agent may change about itself and other agents on its own. Every one is off until an
-        instance admin turns it on; people and the system agent never need them.
+        {{ uiText('What this agent may change about itself and other agents on its own. Every one is off until an\n        instance admin turns it on; people and the system agent never need them.') }}
       </p>
     </template>
 
     <div v-if="view.state === 'loading'" aria-busy="true" data-testid="self-change-loading">
-      <span class="sr-only">Loading permissions…</span>
+      <span class="sr-only">{{ uiText('Loading permissions…') }}</span>
       <SkeletonLoader :count="4" height="3.5rem" gap="1rem" />
     </div>
 
@@ -79,7 +78,7 @@
             <template v-if="cap.granted">
               Granted by <span class="[overflow-wrap:anywhere]">{{ cap.granted_by || 'an admin' }}</span> · {{ relative(cap.granted_at) }}
             </template>
-            <template v-else>Off</template>
+            <template v-else>{{ uiText('Off') }}</template>
           </span>
         </div>
         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 sm:pl-[46px]">
@@ -137,6 +136,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useAuthStore } from '../../stores/auth'
 import { useCapabilityGrantsStore } from '../../stores/capabilityGrants'

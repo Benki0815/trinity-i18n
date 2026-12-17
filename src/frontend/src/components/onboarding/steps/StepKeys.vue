@@ -10,7 +10,7 @@
   <div data-testid="first-run-step-keys">
     <FirstRunStepHeader
       kicker="Integrations"
-      title="Other keys"
+      :title="uiText('Other keys')"
       lead="Each of these switches on one more capability. None of them blocks your first run — fill in what you have now and skip the rest."
       badge="Optional"
       schematic="keys"
@@ -25,6 +25,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import BaseCard from '../../base/BaseCard.vue'
 import PlatformKeyField from '../../settings/PlatformKeyField.vue'
 import FirstRunStepHeader from '../FirstRunStepHeader.vue'

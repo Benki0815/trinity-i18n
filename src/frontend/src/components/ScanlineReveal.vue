@@ -46,11 +46,12 @@
       <span class="scan-beam"></span>
     </div>
 
-    <span v-if="announce && phase === PHASE_LOADING" class="sr-only">Loading…</span>
+    <span v-if="announce && phase === PHASE_LOADING" class="sr-only">{{ uiText('Loading…') }}</span>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, onUnmounted, onActivated } from 'vue'
 import {
   PHASE_LOADING,

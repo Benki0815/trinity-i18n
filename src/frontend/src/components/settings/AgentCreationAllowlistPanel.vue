@@ -17,7 +17,7 @@
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div class="flex items-center gap-2">
         <h2 class="text-lg font-medium text-gray-900 dark:text-white">
-          Template sources for agent-created agents
+          {{ uiText('Template sources for agent-created agents') }}
         </h2>
         <BaseBadge
           v-if="view.state === 'ready'"
@@ -36,14 +36,14 @@
 
     <div class="p-6 space-y-5">
       <div v-if="view.state === 'loading'" aria-busy="true">
-        <span class="sr-only">Loading the template sources…</span>
+        <span class="sr-only">{{ uiText('Loading the template sources…') }}</span>
         <SkeletonLoader :count="3" height="2rem" gap="0.75rem" />
       </div>
 
       <LoadFailed
         v-else-if="view.state === 'failed'"
         dense
-        title="Couldn't load the template sources"
+        :title="uiText('Couldn\'t load the template sources')"
         :message="loadError"
         :retrying="loading"
         @retry="load"
@@ -64,8 +64,7 @@
           class="rounded-md border border-status-warning-200 dark:border-status-warning-500/30 bg-status-warning-50 dark:bg-status-warning-500/10 px-4 py-3 text-sm text-status-warning-700 dark:text-status-warning-300"
           data-testid="allowlist-damaged"
         >
-          The saved list couldn't be read in full. Agents are limited to the valid entries shown
-          below — none, if nothing could be read. Save the list again to repair it.
+          {{ uiText('The saved list couldn\'t be read in full. Agents are limited to the valid entries shown\n          below — none, if nothing could be read. Save the list again to repair it.') }}
         </div>
 
         <div>
@@ -85,14 +84,14 @@
             class="mt-2 text-sm text-gray-600 dark:text-gray-300"
             data-testid="allowlist-empty"
           >
-            Any source: agents may build from any template they can reach.
+            {{ uiText('Any source: agents may build from any template they can reach.') }}
           </p>
           <p
             v-if="config.not_bundled.length && !dirty"
             class="mt-2 text-sm text-status-warning-700 dark:text-status-warning-400 break-words"
             data-testid="allowlist-not-bundled"
           >
-            Not a bundled template, so agents are refused it:
+            {{ uiText('Not a bundled template, so agents are refused it:') }}
             <span class="font-mono">{{ config.not_bundled.join(', ') }}</span>
           </p>
           <!-- A `hidden: true` bundled template is creatable by id but absent
@@ -103,8 +102,7 @@
             class="mt-2 text-sm text-gray-600 dark:text-gray-300 break-words"
             data-testid="allowlist-hidden"
           >
-            Hidden from the template list: agents can still create from it, but won't see it
-            when they list templates:
+            {{ uiText('Hidden from the template list: agents can still create from it, but won\'t see it\n            when they list templates:') }}
             <span class="font-mono">{{ config.hidden.join(', ') }}</span>
           </p>
           <div class="mt-3 flex items-center gap-2">
@@ -116,7 +114,7 @@
               data-testid="allowlist-save"
               @click="save"
             >
-              Save
+              {{ uiText('Save') }}
             </BaseButton>
             <BaseButton
               variant="secondary"
@@ -124,7 +122,7 @@
               data-testid="allowlist-discard"
               @click="discard"
             >
-              Discard
+              {{ uiText('Discard') }}
             </BaseButton>
           </div>
 
@@ -149,21 +147,21 @@
         <!-- Impact: what turning the list on (or changing it) refuses today. -->
         <div class="rounded-md border border-gray-200 dark:border-gray-700 px-4 py-3">
           <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-            Templates agent-created agents use now
+            {{ uiText('Templates agent-created agents use now') }}
           </p>
           <p
             v-if="config.in_use === null"
             class="mt-1 text-sm text-gray-600 dark:text-gray-300"
             data-testid="allowlist-in-use-unknown"
           >
-            Couldn't read which templates live agent-created agents use. The list above still applies.
+            {{ uiText('Couldn\'t read which templates live agent-created agents use. The list above still applies.') }}
           </p>
           <p
             v-else-if="!config.in_use.length"
             class="mt-1 text-sm text-gray-600 dark:text-gray-300"
             data-testid="allowlist-in-use-none"
           >
-            No live agent was created by another agent.
+            {{ uiText('No live agent was created by another agent.') }}
           </p>
           <template v-else>
             <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400 tabular-nums">
@@ -201,6 +199,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import api from '../../api'
 import InlineError from '../InlineError.vue'

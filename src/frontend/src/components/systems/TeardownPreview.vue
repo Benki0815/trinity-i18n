@@ -6,7 +6,7 @@
       class="rounded-lg border-2 border-status-danger-400 dark:border-status-danger-600 bg-status-danger-50 dark:bg-status-danger-900/20 p-4"
     >
       <h4 class="text-sm font-semibold text-status-danger-900 dark:text-status-danger-100 flex items-center gap-2">
-        <span aria-hidden="true">⛔</span> Membership could not be verified
+        <span aria-hidden="true">⛔</span> {{ uiText('Membership could not be verified') }}
       </h4>
       <!-- What is true in BOTH arms. `membership_verified` is one boolean over
            two independent faults (`tags_readable AND roster_complete`), and it
@@ -16,9 +16,7 @@
            the LIST incomplete instead. The cause is quoted from the server
            below rather than guessed at. -->
       <p class="mt-1 text-sm text-status-danger-800 dark:text-status-danger-200">
-        The removal set below could not be confirmed against the platform
-        database, so it may not be this system's real membership — a different
-        system whose name starts the same way can look identical.
+        {{ uiText('The removal set below could not be confirmed against the platform\n        database, so it may not be this system\'s real membership — a different\n        system whose name starts the same way can look identical.') }}
       </p>
 
       <!-- The cause, in the server's own words. Same choice the recovery
@@ -38,8 +36,7 @@
            what it means, what to do (principle 25) — and the one offer that
            does work is the per-agent path the server's own refusal names. -->
       <p class="mt-2 text-sm text-status-danger-800 dark:text-status-danger-200">
-        Removal is refused while that is true — <strong>nothing has been
-        removed</strong>. This does not clear on its own: the platform database
+        {{ uiText('Removal is refused while that is true —') }} <strong>{{ uiText('nothing has been\n        removed') }}</strong>. This does not clear on its own: the platform database
         needs attention first. Until then, remove agents one at a time from the
         agent list.
       </p>
@@ -51,7 +48,7 @@
       class="rounded-lg border border-gray-200 dark:border-gray-750 bg-gray-50 dark:bg-gray-900/40 p-4"
     >
       <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-        Protected — matched the name, will not be removed
+        {{ uiText('Protected — matched the name, will not be removed') }}
       </h4>
       <ul class="mt-2 space-y-1">
         <li
@@ -63,7 +60,7 @@
         </li>
       </ul>
       <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-        Platform agents are never included in a system teardown.
+        {{ uiText('Platform agents are never included in a system teardown.') }}
       </p>
     </section>
 
@@ -71,7 +68,7 @@
     <section>
       <div class="flex items-baseline justify-between gap-3 mb-2">
         <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-          Agents to remove
+          {{ uiText('Agents to remove') }}
         </h4>
         <!-- Stated total beside a bounded list (principle 28). -->
         <span class="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
@@ -88,13 +85,13 @@
         data-testid="teardown-unconfirmed-note"
       >
         {{ unconfirmed.length }} of these matched “{{ preview.system_name }}” by
-        <strong>name only</strong>, so
+        <strong>{{ uiText('name only') }}</strong>, so
         {{ unconfirmed.length === 1 ? 'it starts' : 'they start' }} unticked.
         Tick one only if you know it belongs to this system.
       </p>
 
       <p v-if="!members.length" class="text-sm text-gray-600 dark:text-gray-400">
-        This system has no removable members.
+        {{ uiText('This system has no removable members.') }}
       </p>
 
       <!-- Bounded viewport: a fleet is unbounded data (principle 28). -->
@@ -118,10 +115,10 @@
                 </span>
                 <!-- Shape as well as colour (principle 24): each badge is one fact. -->
                 <BaseBadge v-if="!isConfirmedMember(m)" variant="warning">
-                  matched by name only
+                  {{ uiText('matched by name only') }}
                 </BaseBadge>
                 <BaseBadge v-if="m.is_ephemeral" variant="danger">
-                  no recovery
+                  {{ uiText('no recovery') }}
                 </BaseBadge>
                 <BaseBadge v-if="m.status" :variant="m.status === 'running' ? 'success' : 'neutral'">
                   {{ m.status }}
@@ -139,7 +136,7 @@
                 v-else-if="m.is_ephemeral"
                 class="mt-1 block text-xs text-status-danger-700 dark:text-status-danger-300"
               >
-                Ephemeral agent — discarded permanently, with no recovery window.
+                {{ uiText('Ephemeral agent — discarded permanently, with no recovery window.') }}
               </span>
               <span
                 v-if="m.template"
@@ -156,7 +153,7 @@
     <!-- What else goes ------------------------------------------------------ -->
     <section v-if="preview.system_views?.length || preview.tag">
       <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-        Also removed
+        {{ uiText('Also removed') }}
       </h4>
       <ul class="space-y-1.5 text-sm">
         <li
@@ -164,7 +161,7 @@
           :key="v.id"
           class="flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300"
         >
-          <span>System view <strong>{{ v.name }}</strong></span>
+          <span>{{ uiText('System view') }} <strong>{{ v.name }}</strong></span>
           <BaseBadge v-if="v.outcome === 'skipped'" variant="warning">
             kept — {{ v.reason || 'not removable' }}
           </BaseBadge>
@@ -185,7 +182,7 @@
 
     <!-- Notes the server raised -------------------------------------------- -->
     <section v-if="otherWarnings.length">
-      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">Notes</h4>
+      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">{{ uiText('Notes') }}</h4>
       <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-300 list-disc list-inside">
         <!-- Plain text, never v-html (H-005). -->
         <li v-for="w in otherWarnings" :key="w">{{ w }}</li>
@@ -202,7 +199,7 @@
            the DEEPEST heading on the page the LARGEST — bigger than its four
            siblings and bigger than the h3 that contains them all. -->
       <h4 class="text-sm font-semibold text-status-warning-900 dark:text-status-warning-100 flex items-center gap-2">
-        <span aria-hidden="true">⚠️</span> This removes running agents
+        <span aria-hidden="true">⚠️</span> {{ uiText('This removes running agents') }}
       </h4>
       <ul class="mt-2 space-y-1 text-sm text-status-warning-800 dark:text-status-warning-200 list-disc list-inside">
         <li>
@@ -211,11 +208,11 @@
         </li>
         <li v-if="recoverableCount">
           {{ recoverableCount }} can be restored by an admin within the recovery
-          window — <strong>as records only</strong>. The containers are not rebuilt.
+          window — <strong>{{ uiText('as records only') }}</strong>. The containers are not rebuilt.
         </li>
         <li v-if="ephemeralCount">
           {{ ephemeralCount }} {{ ephemeralCount === 1 ? 'is' : 'are' }} ephemeral and
-          <strong>cannot be recovered at all</strong>.
+          <strong>{{ uiText('cannot be recovered at all') }}</strong>.
         </li>
       </ul>
       <p v-if="preview.recovery" class="mt-2 text-xs text-status-warning-800 dark:text-status-warning-200">
@@ -237,7 +234,7 @@
           @change="$emit('update:acknowledged', $event.target.checked)"
         />
         <span class="text-sm font-medium text-status-warning-900 dark:text-status-warning-100">
-          I understand and want to remove these agents
+          {{ uiText('I understand and want to remove these agents') }}
         </span>
       </label>
     </section>
@@ -245,6 +242,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Dry-run preview for a system teardown (trinity-enterprise#454, AC #1).
  *

@@ -26,7 +26,7 @@
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load asks"
+      :title="uiText('Couldn\'t load asks')"
       message="The asks waiting on you could not be read."
       @retry="portal.fetchAsks()"
     />
@@ -61,7 +61,7 @@
       <div v-if="grouped" class="mt-3 mb-1.5 flex items-center gap-2 min-w-0" :data-testid="`portal-rail-asks-group-${agent}`">
         <PortalAvatar :name="agent" :size="18" />
         <span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 truncate">{{ labelFor(agent) }}</span>
-        <span v-if="!rows.length" class="ml-auto text-xs text-gray-500 dark:text-gray-400">nothing waiting</span>
+        <span v-if="!rows.length" class="ml-auto text-xs text-gray-500 dark:text-gray-400">{{ uiText('nothing waiting') }}</span>
       </div>
 
       <ul v-if="rows.length" class="space-y-1" :aria-label="grouped ? `Asks from ${labelFor(agent)}` : 'Asks waiting on you'">
@@ -90,6 +90,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useClientPortalStore } from '@/stores/clientPortal'

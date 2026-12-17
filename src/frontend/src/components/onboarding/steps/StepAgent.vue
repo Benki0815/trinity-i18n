@@ -19,7 +19,7 @@
   <div data-testid="first-run-step-agent">
     <FirstRunStepHeader
       kicker="Agents"
-      title="Your first agent"
+      :title="uiText('Your first agent')"
       :lead="ctx.firstRun
         ? 'Trinity runs agents. Here are three ways in — none of them commit you to anything.'
         : 'You already have an agent of your own. Make another any time — or skip this.'"
@@ -29,9 +29,9 @@
 
     <div class="mt-5 space-y-5">
       <section v-if="ctx.demoAgent">
-        <h3 class="text-sm font-[550] text-gray-900 dark:text-gray-100">Show me</h3>
+        <h3 class="text-sm font-[550] text-gray-900 dark:text-gray-100">{{ uiText('Show me') }}</h3>
         <p class="mt-0.5 text-[12.5px] text-gray-500 dark:text-gray-400">
-          Watch an agent this install already runs, before you build anything.
+          {{ uiText('Watch an agent this install already runs, before you build anything.') }}
         </p>
         <BaseButton
           class="mt-2"
@@ -45,9 +45,9 @@
       </section>
 
       <section>
-        <h3 class="text-sm font-[550] text-gray-900 dark:text-gray-100">Make me one</h3>
+        <h3 class="text-sm font-[550] text-gray-900 dark:text-gray-100">{{ uiText('Make me one') }}</h3>
         <p class="mt-0.5 text-[12.5px] text-gray-500 dark:text-gray-400">
-          Pick what it should do — the create form opens with the right template ready.
+          {{ uiText('Pick what it should do — the create form opens with the right template ready.') }}
         </p>
         <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <BaseButton
@@ -81,7 +81,7 @@
                hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100
                focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40"
       >
-        Already run a fleet? Bring it over →
+        {{ uiText('Already run a fleet? Bring it over →') }}
       </a>
     </div>
 
@@ -99,6 +99,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref } from 'vue'
 import { useNetworkStore } from '../../../stores/network'
 import { useProductTelemetryStore } from '../../../stores/productTelemetry'

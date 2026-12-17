@@ -19,13 +19,13 @@
   -->
   <div class="space-y-6">
     <!-- Identity -->
-    <SettingsSection title="Identity">
+    <SettingsSection :title="uiText('Identity')">
       <SettingRow label="Display name" hint="Shown everywhere a person sees the agent." testid="general-display-name">
         <template #value>
           <span v-if="editing !== 'label'" class="text-sm text-gray-900 dark:text-gray-100">{{ displayName }}</span>
         </template>
         <template #action>
-          <BaseButton v-if="canEdit && editing !== 'label'" variant="secondary" size="sm" @click="startEdit('label')">Edit</BaseButton>
+          <BaseButton v-if="canEdit && editing !== 'label'" variant="secondary" size="sm" @click="startEdit('label')">{{ uiText('Edit') }}</BaseButton>
         </template>
         <template v-if="editing === 'label'" #editor>
           <form class="flex flex-col gap-2 sm:flex-row sm:items-start" @submit.prevent="saveLabel">
@@ -38,8 +38,8 @@
               data-autofocus
             />
             <div class="flex gap-2">
-              <BaseButton type="submit" size="sm">Save</BaseButton>
-              <BaseButton variant="ghost" size="sm" @click="cancelEdit">Cancel</BaseButton>
+              <BaseButton type="submit" size="sm">{{ uiText('Save') }}</BaseButton>
+              <BaseButton variant="ghost" size="sm" @click="cancelEdit">{{ uiText('Cancel') }}</BaseButton>
             </div>
           </form>
         </template>
@@ -70,7 +70,7 @@
             </p>
             <div class="flex gap-2">
               <BaseButton type="submit" variant="danger" size="sm">Rename id</BaseButton>
-              <BaseButton variant="ghost" size="sm" @click="cancelEdit">Cancel</BaseButton>
+              <BaseButton variant="ghost" size="sm" @click="cancelEdit">{{ uiText('Cancel') }}</BaseButton>
             </div>
           </form>
         </template>
@@ -126,15 +126,15 @@
         </template>
         <template #action>
           <BaseButton v-if="canEdit && agent.status === 'running' && model.state === 'loaded' && editing !== 'model'" variant="secondary" size="sm" @click="startEdit('model')">Change</BaseButton>
-          <BaseButton v-if="agent.status === 'running' && model.state === 'failed'" variant="ghost" size="sm" @click="loadModel">Try again</BaseButton>
+          <BaseButton v-if="agent.status === 'running' && model.state === 'failed'" variant="ghost" size="sm" @click="loadModel">{{ uiText('Try again') }}</BaseButton>
         </template>
         <template v-if="editing === 'model'" #editor>
           <form class="space-y-2" @submit.prevent="saveModel">
             <ModelSelector v-model="draft.model" />
             <InlineError :message="model.saveError" @dismiss="model.saveError = ''" />
             <div class="flex gap-2">
-              <BaseButton type="submit" size="sm" :loading="model.saving" loading-label="Saving…">Save</BaseButton>
-              <BaseButton variant="ghost" size="sm" @click="cancelEdit">Cancel</BaseButton>
+              <BaseButton type="submit" size="sm" :loading="model.saving" loading-label="Saving…">{{ uiText('Save') }}</BaseButton>
+              <BaseButton variant="ghost" size="sm" @click="cancelEdit">{{ uiText('Cancel') }}</BaseButton>
             </div>
           </form>
         </template>
@@ -175,8 +175,8 @@
           <span v-else-if="editing !== 'timeout'" class="text-sm tabular-nums text-gray-900 dark:text-gray-100" data-testid="general-timeout-value">{{ timeout.minutes }} min</span>
         </template>
         <template #action>
-          <BaseButton v-if="canEdit && timeout.state === 'loaded' && editing !== 'timeout'" variant="secondary" size="sm" @click="startEdit('timeout')">Edit</BaseButton>
-          <BaseButton v-if="timeout.state === 'failed'" variant="ghost" size="sm" @click="loadTimeout">Try again</BaseButton>
+          <BaseButton v-if="canEdit && timeout.state === 'loaded' && editing !== 'timeout'" variant="secondary" size="sm" @click="startEdit('timeout')">{{ uiText('Edit') }}</BaseButton>
+          <BaseButton v-if="timeout.state === 'failed'" variant="ghost" size="sm" @click="loadTimeout">{{ uiText('Try again') }}</BaseButton>
         </template>
         <template v-if="editing === 'timeout'" #editor>
           <form class="space-y-2" novalidate @submit.prevent="saveTimeout">
@@ -191,8 +191,8 @@
                 data-testid="general-timeout-input"
               />
               <div class="flex gap-2">
-                <BaseButton type="submit" size="sm" :loading="timeout.saving" loading-label="Saving…" data-testid="general-timeout-save">Save</BaseButton>
-                <BaseButton variant="ghost" size="sm" @click="cancelEdit">Cancel</BaseButton>
+                <BaseButton type="submit" size="sm" :loading="timeout.saving" loading-label="Saving…" data-testid="general-timeout-save">{{ uiText('Save') }}</BaseButton>
+                <BaseButton variant="ghost" size="sm" @click="cancelEdit">{{ uiText('Cancel') }}</BaseButton>
               </div>
             </div>
             <div v-if="timeout.saveError" class="space-y-2">
@@ -216,8 +216,8 @@
           <span v-else-if="editing !== 'capacity'" class="text-sm tabular-nums text-gray-900 dark:text-gray-100">{{ capacity.effective }} {{ capacity.effective === 1 ? 'job' : 'jobs' }}</span>
         </template>
         <template #action>
-          <BaseButton v-if="canEdit && capacity.state === 'loaded' && editing !== 'capacity'" variant="secondary" size="sm" @click="startEdit('capacity')">Edit</BaseButton>
-          <BaseButton v-if="capacity.state === 'failed'" variant="ghost" size="sm" @click="loadCapacity">Try again</BaseButton>
+          <BaseButton v-if="canEdit && capacity.state === 'loaded' && editing !== 'capacity'" variant="secondary" size="sm" @click="startEdit('capacity')">{{ uiText('Edit') }}</BaseButton>
+          <BaseButton v-if="capacity.state === 'failed'" variant="ghost" size="sm" @click="loadCapacity">{{ uiText('Try again') }}</BaseButton>
         </template>
         <template v-if="editing === 'capacity'" #editor>
           <form class="space-y-2" novalidate @submit.prevent="saveCapacity">
@@ -231,8 +231,8 @@
                 :help="`Between 1 and ${capacity.ceiling}, the fleet ceiling.`"
               />
               <div class="flex gap-2">
-                <BaseButton type="submit" size="sm" :loading="capacity.saving" loading-label="Saving…">Save</BaseButton>
-                <BaseButton variant="ghost" size="sm" @click="cancelEdit">Cancel</BaseButton>
+                <BaseButton type="submit" size="sm" :loading="capacity.saving" loading-label="Saving…">{{ uiText('Save') }}</BaseButton>
+                <BaseButton variant="ghost" size="sm" @click="cancelEdit">{{ uiText('Cancel') }}</BaseButton>
               </div>
             </div>
             <InlineError :message="capacity.saveError" @dismiss="capacity.saveError = ''" />
@@ -251,7 +251,7 @@
           </span>
         </template>
         <template #action>
-          <BaseButton v-if="canEdit && !resourceLimits.error && editing !== 'resources'" variant="secondary" size="sm" @click="startEdit('resources')">Edit</BaseButton>
+          <BaseButton v-if="canEdit && !resourceLimits.error && editing !== 'resources'" variant="secondary" size="sm" @click="startEdit('resources')">{{ uiText('Edit') }}</BaseButton>
         </template>
         <template v-if="editing === 'resources'" #editor>
           <form class="space-y-2" @submit.prevent="saveResources">
@@ -267,8 +267,8 @@
             </div>
             <p class="text-[12.5px] text-gray-600 dark:text-gray-400">Saved now, applied on the next restart. The bar at the top of Settings restarts the agent when you are ready.</p>
             <div class="flex gap-2">
-              <BaseButton type="submit" size="sm" :loading="resourcesSaving" loading-label="Saving…">Save</BaseButton>
-              <BaseButton variant="ghost" size="sm" @click="cancelEdit">Cancel</BaseButton>
+              <BaseButton type="submit" size="sm" :loading="resourcesSaving" loading-label="Saving…">{{ uiText('Save') }}</BaseButton>
+              <BaseButton variant="ghost" size="sm" @click="cancelEdit">{{ uiText('Cancel') }}</BaseButton>
             </div>
           </form>
         </template>
@@ -284,7 +284,7 @@
           <span v-else class="text-[12.5px] text-gray-600 dark:text-gray-400">Created without a template.</span>
         </template>
         <template #action>
-          <BaseButton variant="secondary" size="sm" data-testid="general-technical-details" @click="showDetails = true">Technical details</BaseButton>
+          <BaseButton variant="secondary" size="sm" data-testid="general-technical-details" @click="showDetails = true">{{ uiText('Technical details') }}</BaseButton>
         </template>
       </SettingRow>
     </SettingsSection>
@@ -319,10 +319,10 @@
     </SettingsSection>
 
     <!-- Technical details: the Info tab's template metadata, behind the row's button. -->
-    <BaseModal v-model="showDetails" aria-label="Technical details" panel-class="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[10px] bg-white dark:bg-gray-800 shadow-lg">
+    <BaseModal v-model="showDetails" :aria-label="uiText('Technical details')" panel-class="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[10px] bg-white dark:bg-gray-800 shadow-lg">
       <div class="flex items-center justify-between px-6 pt-5">
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Technical details</h2>
-        <BaseButton variant="ghost" size="sm" @click="showDetails = false">Close</BaseButton>
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Technical details') }}</h2>
+        <BaseButton variant="ghost" size="sm" @click="showDetails = false">{{ uiText('Close') }}</BaseButton>
       </div>
       <div class="p-6 pt-4">
         <InfoPanel :agent-name="agent.name" :agent-status="agent.status" @item-click="onInfoItemClick" />
@@ -341,6 +341,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, watch, onMounted, nextTick } from 'vue'
 import { useAgentsStore } from '../../stores/agents'
 import { agentDisplayName } from '../../utils/agentName'

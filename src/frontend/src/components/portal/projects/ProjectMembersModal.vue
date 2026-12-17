@@ -27,7 +27,7 @@
       </p>
 
       <section>
-        <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">People</h3>
+        <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('People') }}</h3>
         <ul class="mt-1 divide-y divide-gray-100 dark:divide-gray-750">
           <li v-for="m in project.members" :key="m.email" class="flex items-center gap-2 py-2 text-sm">
             <span class="min-w-0 flex-1 truncate text-gray-900 dark:text-gray-100">
@@ -42,7 +42,7 @@
               variant="ghost"
               :data-testid="`remove-member-${m.email}`"
               @click="confirmRemove('member', m.email)"
-            >Remove</BaseButton>
+            >{{ uiText('Remove') }}</BaseButton>
           </li>
         </ul>
         <form v-if="canManage" class="mt-2 flex items-start gap-2" @submit.prevent="addMember">
@@ -55,22 +55,22 @@
             mode="pick"
             :fetch="(q) => store.fetchProjectPeople(project.id, q, 'member')"
             :no-match="noCompanyMatch"
-            placeholder="Type a name or email"
-            aria-label="Add a person"
+            :placeholder="uiText('Type a name or email')"
+            :aria-label="uiText('Add a person')"
           />
-          <BaseButton type="submit" variant="secondary" :loading="busy === 'member'" :disabled="!newMember.trim()">Add</BaseButton>
+          <BaseButton type="submit" variant="secondary" :loading="busy === 'member'" :disabled="!newMember.trim()">{{ uiText('Add') }}</BaseButton>
         </form>
-        <p v-if="canManage" class="mt-1 text-xs text-gray-500 dark:text-gray-400">People at your company. Invite outside clients below, as guests.</p>
+        <p v-if="canManage" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('People at your company. Invite outside clients below, as guests.') }}</p>
       </section>
 
       <section data-testid="project-guests">
         <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Guests (outside clients)</h3>
-        <p v-if="!(project.guests || []).length" class="mt-1 text-sm text-gray-500 dark:text-gray-400">No guests.</p>
+        <p v-if="!(project.guests || []).length" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ uiText('No guests.') }}</p>
         <ul class="mt-1 divide-y divide-gray-100 dark:divide-gray-750">
           <li v-for="g in project.guests || []" :key="g" class="flex items-center gap-2 py-2 text-sm">
             <span class="min-w-0 flex-1 truncate text-gray-900 dark:text-gray-100">{{ g }}</span>
-            <BaseBadge variant="info">Guest</BaseBadge>
-            <BaseButton v-if="canManage" size="sm" variant="ghost" :data-testid="`remove-guest-${g}`" @click="confirmRemove('member', g)">Remove</BaseButton>
+            <BaseBadge variant="info">{{ uiText('Guest') }}</BaseBadge>
+            <BaseButton v-if="canManage" size="sm" variant="ghost" :data-testid="`remove-guest-${g}`" @click="confirmRemove('member', g)">{{ uiText('Remove') }}</BaseButton>
           </li>
         </ul>
         <form v-if="canManage" class="mt-2 flex items-start gap-2" @submit.prevent="addGuest">
@@ -83,9 +83,9 @@
             :fetch="(q) => store.fetchProjectPeople(project.id, q, 'guest')"
             :no-match="inviteThisAddress"
             placeholder="name@client.com"
-            aria-label="Invite a guest by email"
+            :aria-label="uiText('Invite a guest by email')"
           />
-          <BaseButton type="submit" variant="secondary" :loading="busy === 'guest'" :disabled="!newGuest.trim()">Invite</BaseButton>
+          <BaseButton type="submit" variant="secondary" :loading="busy === 'guest'" :disabled="!newGuest.trim()">{{ uiText('Invite') }}</BaseButton>
         </form>
         <p v-if="canManage" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
           A guest sees the name, goal and status, their own chats, and only files and reports you share with guests — never the log, tasks, decisions or members. They work with agents that are shared with them.
@@ -93,8 +93,8 @@
       </section>
 
       <section>
-        <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Agents</h3>
-        <p v-if="!project.agents.length" class="mt-1 text-sm text-gray-500 dark:text-gray-400">No agents yet. Add one so people can work on the project with it.</p>
+        <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Agents') }}</h3>
+        <p v-if="!project.agents.length" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ uiText('No agents yet. Add one so people can work on the project with it.') }}</p>
         <ul class="mt-1 divide-y divide-gray-100 dark:divide-gray-750">
           <li v-for="a in project.agents" :key="a.agent_name" class="flex items-center gap-2 py-2 text-sm">
             <span class="min-w-0 flex-1 truncate text-gray-900 dark:text-gray-100">
@@ -111,33 +111,33 @@
           </li>
         </ul>
         <form v-if="canManage && addableAgents.length" class="mt-2 flex items-start gap-2" @submit.prevent="addAgent">
-          <BaseSelect id="project-add-agent" v-model="newAgent" class="flex-1" aria-label="Add an agent">
+          <BaseSelect id="project-add-agent" v-model="newAgent" class="flex-1" :aria-label="uiText('Add an agent')">
             <!-- Selected explicitly, not via the select's value: the refreshed
                  project drops the added agent's option while the model still
                  names it, which leaves NO option selected, and a select with
                  none selected reads value "" — so Vue sees the reset to "" as
                  a no-op and the box stays blank. -->
-            <option value="" disabled :selected="!newAgent">Add an agent you can use…</option>
+            <option value="" disabled :selected="!newAgent">{{ uiText('Add an agent you can use…') }}</option>
             <option v-for="name in addableAgents" :key="name" :value="name">{{ name }}</option>
           </BaseSelect>
-          <BaseButton type="submit" variant="secondary" :loading="busy === 'agent'" :disabled="!newAgent">Add</BaseButton>
+          <BaseButton type="submit" variant="secondary" :loading="busy === 'agent'" :disabled="!newAgent">{{ uiText('Add') }}</BaseButton>
         </form>
         <p v-if="canManage" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-          Your own agents are added straight away. For anyone else's, its owner gets a request in their Workspace.
+          {{ uiText('Your own agents are added straight away. For anyone else\'s, its owner gets a request in their Workspace.') }}
         </p>
       </section>
 
       <section v-if="canManage">
         <BaseSelect id="project-visibility-edit" :model-value="project.visibility" label="Who can see it" @update:model-value="setVisibility">
-          <option value="members">Members only</option>
-          <option value="company">Company</option>
+          <option value="members">{{ uiText('Members only') }}</option>
+          <option value="company">{{ uiText('Company') }}</option>
         </BaseSelect>
       </section>
 
       <InlineError v-if="error" :message="error" @dismiss="error = ''" />
 
       <div class="flex justify-end">
-        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">Done</BaseButton>
+        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ uiText('Done') }}</BaseButton>
       </div>
     </div>
 
@@ -154,6 +154,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import BasePeopleInput from '@/components/base/BasePeopleInput.vue'

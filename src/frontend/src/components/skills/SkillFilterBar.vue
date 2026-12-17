@@ -12,8 +12,8 @@
     <BaseInput
       :model-value="query"
       class="w-full sm:w-auto sm:min-w-0 sm:max-w-md sm:flex-1"
-      placeholder="Filter skills"
-      aria-label="Filter skills"
+      :placeholder="uiText('Filter skills')"
+      :aria-label="uiText('Filter skills')"
       :data-testid="`${testidPrefix}-filter`"
       @update:model-value="$emit('update:query', $event)"
       @keydown.esc="onEscape"
@@ -22,22 +22,22 @@
       v-if="sourceOptions.length > 1"
       :model-value="source"
       class="min-w-0 flex-1 sm:w-40 sm:flex-none"
-      aria-label="Filter by source"
+      :aria-label="uiText('Filter by source')"
       :data-testid="`${testidPrefix}-source`"
       @update:model-value="$emit('update:source', $event)"
     >
-      <option value="">All sources</option>
+      <option value="">{{ uiText('All sources') }}</option>
       <option v-for="o in sourceOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
     </BaseSelect>
     <BaseSelect
       v-if="categoryOptions.length"
       :model-value="category"
       class="min-w-0 flex-1 sm:w-40 sm:flex-none"
-      aria-label="Filter by category"
+      :aria-label="uiText('Filter by category')"
       :data-testid="`${testidPrefix}-category`"
       @update:model-value="$emit('update:category', $event)"
     >
-      <option value="">All categories</option>
+      <option value="">{{ uiText('All categories') }}</option>
       <option v-for="o in categoryOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
     </BaseSelect>
     <p
@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import BaseInput from '../base/BaseInput.vue'
 import BaseSelect from '../base/BaseSelect.vue'
 

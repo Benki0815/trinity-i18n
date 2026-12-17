@@ -15,8 +15,8 @@
 <template>
   <BaseModal :model-value="modelValue" labelledby="project-import-title" @update:model-value="$emit('update:modelValue', $event)">
     <div class="space-y-4" data-testid="project-import">
-      <h2 id="project-import-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Import a project</h2>
-      <div role="radiogroup" aria-label="Import from" class="flex gap-1" data-testid="project-import-source" @keydown="onSourceKey">
+      <h2 id="project-import-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Import a project') }}</h2>
+      <div role="radiogroup" :aria-label="uiText('Import from')" class="flex gap-1" data-testid="project-import-source" @keydown="onSourceKey">
         <button
           v-for="(s, index) in SOURCES"
           :key="s.id"
@@ -36,16 +36,15 @@
 
       <template v-if="source === 'agent'">
         <p class="text-sm text-gray-600 dark:text-gray-300">
-          Brings in a project the agent keeps in its files: the charter, its tasks, the log and the decisions.
-          It's a one-time copy — afterwards the project lives here, and the folder isn't kept in sync.
+          {{ uiText('Brings in a project the agent keeps in its files: the charter, its tasks, the log and the decisions.\n          It\'s a one-time copy — afterwards the project lives here, and the folder isn\'t kept in sync.') }}
         </p>
         <BaseSelect id="project-import-agent" v-model="agent" label="Agent">
-          <option value="" disabled>Choose an agent…</option>
+          <option value="" disabled>{{ uiText('Choose an agent…') }}</option>
           <option v-for="a in agents" :key="a" :value="a">{{ a }}</option>
         </BaseSelect>
 
         <SkeletonLoader v-if="agent && loading" :count="3" height="2.5rem" gap="0.5rem" />
-        <LoadFailed v-else-if="agent && loadError" title="Couldn't read the agent's projects" :message="loadError" dense @retry="load" />
+        <LoadFailed v-else-if="agent && loadError" :title="uiText('Couldn\'t read the agent\'s projects')" :message="loadError" dense @retry="load" />
         <template v-else-if="agent && loaded">
           <p v-if="!candidates.length" class="text-sm text-gray-600 dark:text-gray-300">
             {{ agent }} has no project folders (a folder with a project.md). It may be stopped — start it and try again.
@@ -56,8 +55,8 @@
                 <p class="truncate text-gray-900 dark:text-gray-100">{{ c.name }}</p>
                 <p class="truncate font-mono text-xs text-gray-500 dark:text-gray-400">{{ c.path }}</p>
               </div>
-              <BaseBadge v-if="c.already_imported">Imported</BaseBadge>
-              <BaseButton v-else size="sm" variant="secondary" :loading="importing === c.path" loading-label="Importing…" @click="doImport(c)">Import</BaseButton>
+              <BaseBadge v-if="c.already_imported">{{ uiText('Imported') }}</BaseBadge>
+              <BaseButton v-else size="sm" variant="secondary" :loading="importing === c.path" loading-label="Importing…" @click="doImport(c)">{{ uiText('Import') }}</BaseButton>
             </li>
           </ul>
         </template>
@@ -95,20 +94,21 @@
           autocomplete="off"
         />
         <div class="flex justify-end">
-          <BaseButton type="submit" variant="primary" :loading="importingEpic" loading-label="Importing…">Import</BaseButton>
+          <BaseButton type="submit" variant="primary" :loading="importingEpic" loading-label="Importing…">{{ uiText('Import') }}</BaseButton>
         </div>
       </form>
 
       <InlineError v-if="error" :message="error" @dismiss="error = ''" />
       <div class="flex justify-end gap-2">
         <BaseButton v-if="result" variant="primary" data-testid="project-import-open" @click="openResult">Open the project</BaseButton>
-        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">Close</BaseButton>
+        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ uiText('Close') }}</BaseButton>
       </div>
     </div>
   </BaseModal>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

@@ -3,8 +3,8 @@
     <!-- Header with Create Button -->
     <div class="flex justify-between items-center">
       <div>
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white">Scheduled Tasks</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">Automate agent tasks with cron schedules</p>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Scheduled Tasks') }}</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Automate agent tasks with cron schedules') }}</p>
       </div>
       <button
         @click="showCreateForm = true"
@@ -13,7 +13,7 @@
         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
         </svg>
-        New Schedule
+        {{ uiText('New Schedule') }}
       </button>
     </div>
 
@@ -34,13 +34,13 @@
             Autonomy is off — {{ enabledScheduleCount === 1 ? 'this schedule will not fire' : `these ${enabledScheduleCount} schedules will not fire` }}
           </p>
           <p class="mt-1 text-sm text-amber-700 dark:text-amber-300">
-            Autonomy mode is the master switch for scheduled work on this agent. While it is off, each run is skipped silently and no execution is recorded.
+            {{ uiText('Autonomy mode is the master switch for scheduled work on this agent. While it is off, each run is skipped silently and no execution is recorded.') }}
           </p>
           <button
             @click="$emit('enable-autonomy')"
             class="mt-3 inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500"
           >
-            Enable autonomy
+            {{ uiText('Enable autonomy') }}
           </button>
         </div>
       </div>
@@ -62,7 +62,7 @@
             class="mb-4 rounded-md border border-status-warning-200 bg-status-warning-50 p-3 text-[12.5px] text-status-warning-700 dark:border-status-warning-500/30 dark:bg-status-warning-500/10 dark:text-status-warning-300"
             data-testid="schedule-create-share-notice"
           >
-            This agent is shared with you, so a schedule you create runs with your access: no shell commands and no tools the owner added. The agent's owner can take it over to give its runs the owner's access.
+            {{ uiText('This agent is shared with you, so a schedule you create runs with your access: no shell commands and no tools the owner added. The agent\'s owner can take it over to give its runs the owner\'s access.') }}
           </p>
 
           <form @submit.prevent="saveSchedule" class="space-y-4">
@@ -72,13 +72,13 @@
                 v-model="formData.name"
                 type="text"
                 required
-                placeholder="Daily report"
+                :placeholder="uiText('Daily report')"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
               />
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cron Expression</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Cron Expression') }}</label>
               <input
                 v-model="formData.cron_expression"
                 type="text"
@@ -127,7 +127,7 @@
               <input
                 v-model="formData.description"
                 type="text"
-                placeholder="Optional description"
+                :placeholder="uiText('Optional description')"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
               />
             </div>
@@ -162,7 +162,7 @@
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Timeout</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Timeout') }}</label>
                 <select
                   v-model="formData.timeout_seconds"
                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
@@ -269,7 +269,7 @@
                 @click="closeForm"
                 class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
               >
-                Cancel
+                {{ uiText('Cancel') }}
               </button>
               <!-- #925: disabled ONLY for non-empty-AND-invalid cron — an empty
                    cron keeps the native `required` bubble path for the form. -->
@@ -315,7 +315,7 @@
          "no data yet" and is unchanged. -->
     <div v-if="loading && schedules.length === 0" class="p-4" aria-busy="true">
       <SkeletonLoader variant="rows" :count="4" height="3.5rem" gap="0.5rem" />
-      <span class="sr-only">Loading schedules…</span>
+      <span class="sr-only">{{ uiText('Loading schedules…') }}</span>
     </div>
 
     <!-- Failed list fetch (#1926) — "No schedules configured" on a failed fetch
@@ -326,7 +326,7 @@
          list instead (below). -->
     <LoadFailed
       v-else-if="loadError && schedules.length === 0"
-      title="Couldn't load schedules"
+      :title="uiText('Couldn\'t load schedules')"
       message="The schedule list didn't load, so what you see may be incomplete. Try again."
       :detail="loadError"
       :retrying="loading"
@@ -621,7 +621,7 @@
               @click="editSchedule(schedule)"
               :disabled="deleteLoading === schedule.id || toggleLoading.has(schedule.id)"
               class="p-1.5 text-gray-400 hover:text-action-primary-600 rounded transition-colors"
-              title="Edit"
+              :title="uiText('Edit')"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -631,7 +631,7 @@
               @click="deleteSchedule(schedule)"
               :disabled="deleteLoading === schedule.id"
               class="p-1.5 text-gray-400 hover:text-status-danger-600 rounded transition-colors"
-              title="Delete"
+              :title="uiText('Delete')"
             >
               <svg v-if="deleteLoading === schedule.id" class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -684,7 +684,7 @@
           <div v-if="wh(schedule).loading" class="py-3 space-y-2" aria-busy="true">
             <div class="h-3 w-2/3 rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
             <div class="h-3 w-1/2 rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
-            <span class="sr-only">Loading…</span>
+            <span class="sr-only">{{ uiText('Loading…') }}</span>
           </div>
 
           <template v-else>
@@ -755,7 +755,7 @@
                     <button @click="copyText(wh(schedule).secretOnce, schedule.id + ':secret')" class="text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 dark:text-gray-200">
                       {{ copiedKey === schedule.id + ':secret' ? 'Copied!' : 'Copy' }}
                     </button>
-                    <button @click="wh(schedule).secretOnce = null" class="text-xs px-2 py-1 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-300">Done</button>
+                    <button @click="wh(schedule).secretOnce = null" class="text-xs px-2 py-1 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-300">{{ uiText('Done') }}</button>
                   </div>
                 </div>
               </div>
@@ -763,7 +763,7 @@
               <!-- Destructive actions -->
               <div class="flex items-center gap-2 pt-1">
                 <button @click="rotateWebhook(schedule)" :disabled="wh(schedule).busy" class="text-xs px-2 py-1 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-300">Rotate URL</button>
-                <button @click="revokeWebhook(schedule)" :disabled="wh(schedule).busy" class="text-xs px-2 py-1 rounded border border-status-danger-300 dark:border-status-danger-700 text-status-danger-700 dark:text-status-danger-400 hover:bg-status-danger-50 dark:hover:bg-status-danger-900/20">Revoke</button>
+                <button @click="revokeWebhook(schedule)" :disabled="wh(schedule).busy" class="text-xs px-2 py-1 rounded border border-status-danger-300 dark:border-status-danger-700 text-status-danger-700 dark:text-status-danger-400 hover:bg-status-danger-50 dark:hover:bg-status-danger-900/20">{{ uiText('Revoke') }}</button>
                 <span class="text-[11px] text-gray-500 dark:text-gray-400">Rotating or revoking invalidates the old URL immediately.</span>
               </div>
             </div>
@@ -803,7 +803,7 @@
             @retry="loadExecutions(schedule.id)"
           />
           <div v-else-if="execView(schedule.id).state === 'empty'" class="text-center py-4 text-xs text-gray-500 dark:text-gray-400">
-            No executions yet
+            {{ uiText('No executions yet') }}
           </div>
           <div v-else class="space-y-2 max-h-60 overflow-y-auto" data-testid="executions-list">
             <div
@@ -876,7 +876,7 @@
           <!-- Header -->
           <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-start">
             <div>
-              <h3 class="text-lg font-medium text-gray-900 dark:text-white">Execution Details</h3>
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Execution Details') }}</h3>
               <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ formatDateTime(selectedExecution.started_at) }}</p>
             </div>
             <div class="flex items-center space-x-3">
@@ -901,11 +901,11 @@
           <!-- Stats Row -->
           <div class="p-4 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 grid grid-cols-5 gap-4">
             <div>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Duration</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Duration') }}</p>
               <p class="text-sm font-medium dark:text-white">{{ formatDuration(selectedExecution.duration_ms) || '-' }}</p>
             </div>
             <div>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Cost</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Cost') }}</p>
               <p class="text-sm font-medium font-mono dark:text-white">{{ formatCost(selectedExecution.cost) }}</p>
             </div>
             <div>
@@ -922,13 +922,13 @@
               </div>
             </div>
             <div>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Model</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Model') }}</p>
               <p class="text-sm font-medium font-mono dark:text-white">
                 {{ selectedExecution.model_used || `platform default${platformDefaultModel ? ` (${platformDefaultModel})` : ''}` }}
               </p>
             </div>
             <div>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Triggered By</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Triggered By') }}</p>
               <p class="text-sm font-medium capitalize dark:text-white">{{ selectedExecution.triggered_by }}</p>
             </div>
           </div>
@@ -948,7 +948,7 @@
 
             <!-- Error (if any) -->
             <div v-if="selectedExecution.error">
-              <h4 class="text-sm font-medium text-status-danger-700 dark:text-status-danger-400 mb-2">Error</h4>
+              <h4 class="text-sm font-medium text-status-danger-700 dark:text-status-danger-400 mb-2">{{ uiText('Error') }}</h4>
               <div class="bg-status-danger-50 dark:bg-status-danger-900/30 border border-status-danger-200 dark:border-status-danger-800 rounded p-3 text-sm text-status-danger-700 dark:text-status-danger-300 whitespace-pre-wrap">{{ selectedExecution.error }}</div>
             </div>
 
@@ -979,7 +979,7 @@
 
             <!-- Response -->
             <div v-if="selectedExecution.response">
-              <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Response</h4>
+              <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ uiText('Response') }}</h4>
               <div class="bg-gray-100 dark:bg-gray-700 rounded p-3 text-sm whitespace-pre-wrap max-h-60 overflow-y-auto dark:text-gray-300">{{ selectedExecution.response }}</div>
             </div>
           </div>
@@ -990,7 +990,7 @@
               @click="selectedExecution = null"
               class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
             >
-              Close
+              {{ uiText('Close') }}
             </button>
           </div>
         </div>
@@ -1023,6 +1023,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import SkeletonLoader from './SkeletonLoader.vue'
 import { ref, reactive, computed, onMounted, onUnmounted, watch } from 'vue'
 import { formatCost } from '../composables/useFormatters'

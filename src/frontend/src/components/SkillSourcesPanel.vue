@@ -3,9 +3,9 @@
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h2 class="text-lg font-medium text-gray-900 dark:text-white">Skills Library</h2>
+          <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Skills Library') }}</h2>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Repositories the platform syncs reusable agent skills from. Skills live at
+            {{ uiText('Repositories the platform syncs reusable agent skills from. Skills live at') }}
             <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">skills/&lt;name&gt;/SKILL.md</code>
             (declared via <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">catalog.yaml</code>)
             or the legacy
@@ -42,7 +42,7 @@
       </div>
 
       <p v-if="!store.sources.length && !store.loading" class="text-sm text-gray-500 dark:text-gray-400">
-        No sources configured — the library is empty. Add a repository below.
+        {{ uiText('No sources configured — the library is empty. Add a repository below.') }}
       </p>
 
       <!-- Source list, in RESOLUTION order. The first row wins a name clash. -->
@@ -55,8 +55,8 @@
                 <span
                   v-if="i === 0"
                   class="px-1.5 py-0.5 rounded text-xs bg-action-primary-100 dark:bg-action-primary-900/40 text-action-primary-700 dark:text-action-primary-300"
-                  title="Wins when two sources ship the same skill name"
-                >wins conflicts</span>
+                  :title="uiText('Wins when two sources ship the same skill name')"
+                >{{ uiText('wins conflicts') }}</span>
                 <span
                   v-if="s.is_default"
                   class="px-1.5 py-0.5 rounded text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
@@ -72,7 +72,7 @@
                     ? 'Pinned to a tag — a tag that moves is refused'
                     : 'Tracks a branch — picks up every new commit on sync'"
                 >{{ s.ref_type === 'tag' ? 'pinned' : 'branch' }} · {{ s.ref }}</span>
-                <span v-if="!s.enabled" class="px-1.5 py-0.5 rounded text-xs bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300">disabled</span>
+                <span v-if="!s.enabled" class="px-1.5 py-0.5 rounded text-xs bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300">{{ uiText('disabled') }}</span>
               </div>
               <!-- ent#334: the backend now strips userinfo at the emitter, so
                    this is defence-in-depth, not the control. Kept because the
@@ -106,7 +106,7 @@
                 @click="store.sync(s.id)"
                 :disabled="store.busyId === s.id || !s.enabled"
                 class="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50"
-              >Sync</button>
+              >{{ uiText('Sync') }}</button>
               <button
                 @click="store.update(s.id, { enabled: !s.enabled })"
                 :disabled="store.busyId === s.id"
@@ -116,7 +116,7 @@
                 @click="confirmRemove(s)"
                 :disabled="store.busyId === s.id"
                 class="px-2 py-1 text-xs border border-status-danger-300 dark:border-status-danger-700 rounded text-status-danger-700 dark:text-status-danger-400 hover:bg-status-danger-50 dark:hover:bg-status-danger-900/30 disabled:opacity-50"
-              >Remove</button>
+              >{{ uiText('Remove') }}</button>
             </div>
           </div>
         </li>
@@ -128,20 +128,20 @@
           v-if="!adding"
           @click="adding = true"
           class="text-sm text-action-primary-600 dark:text-action-primary-400 hover:underline"
-        >+ Add a skills repository</button>
+        >{{ uiText('+ Add a skills repository') }}</button>
 
         <div v-else class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Name</label>
-              <input v-model="form.name" placeholder="Acme internal skills" :class="inputClass" />
+              <input v-model="form.name" :placeholder="uiText('Acme internal skills')" :class="inputClass" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Repository URL</label>
+              <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('Repository URL') }}</label>
               <input v-model="form.url" placeholder="github.com/owner/repo" :class="inputClass" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Track</label>
+              <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('Track') }}</label>
               <select v-model="form.ref_type" :class="inputClass">
                 <option value="branch">Branch (follows new commits)</option>
                 <option value="tag">Tag (pinned — a moved tag is refused)</option>
@@ -155,16 +155,15 @@
             </div>
           </div>
           <p class="text-xs text-gray-500 dark:text-gray-400">
-            Pin to a tag when you don't fully control who can merge to the repository — skills can
-            carry executable scripts, and a branch is picked up automatically on every sync.
+            {{ uiText('Pin to a tag when you don\'t fully control who can merge to the repository — skills can\n            carry executable scripts, and a branch is picked up automatically on every sync.') }}
           </p>
           <div class="flex justify-end gap-2">
-            <button @click="cancelAdd" class="px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:underline">Cancel</button>
+            <button @click="cancelAdd" class="px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:underline">{{ uiText('Cancel') }}</button>
             <button
               @click="submit"
               :disabled="!canSubmit"
               class="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
-            >Add source</button>
+            >{{ uiText('Add source') }}</button>
           </div>
         </div>
       </div>
@@ -173,6 +172,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import { useSkillSourcesStore } from '../stores/skillSources'
 import { stripUserinfo } from './skills/contract'

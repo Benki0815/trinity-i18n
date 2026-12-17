@@ -6,12 +6,12 @@
     data-testid="assistant-peek"
   >
     <button type="button" class="flex-1 text-left text-[13.5px] leading-snug pl-3.5 py-2.5 focus:outline-none focus-visible:underline" data-testid="assistant-peek-open" @click="open()">
-      Hi, I'm your Trinity assistant. Want a hand getting an agent working for you?
+      {{ uiText('Hi, I\'m your Trinity assistant. Want a hand getting an agent working for you?') }}
     </button>
     <button
       type="button"
       class="w-7 h-7 mt-1 mr-1 flex-none rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center"
-      aria-label="Not now"
+      :aria-label="uiText('Not now')"
       data-testid="assistant-peek-close"
       @click="store.dismissPeek()"
     >
@@ -181,7 +181,7 @@
         data-testid="assistant-setup-toggle"
         @click="toggleSetup"
       >
-        <span class="font-semibold flex-none">Getting started</span>
+        <span class="font-semibold flex-none">{{ uiText('Getting started') }}</span>
         <!-- One mark per step, so the length of the road is seen at a glance. -->
         <span class="flex items-center gap-1 flex-none" aria-hidden="true">
           <span
@@ -260,7 +260,7 @@
       <div v-if="!store.status" class="flex-1 min-h-0 p-4 space-y-3">
         <InlineError v-if="store.statusError" :message="store.statusError" retryable @retry="store.loadStatus()" />
         <div v-else aria-busy="true" class="space-y-3">
-          <span class="sr-only">Loading</span>
+          <span class="sr-only">{{ uiText('Loading') }}</span>
           <div class="h-4 w-2/3 rounded bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none"></div>
           <div class="h-10 rounded-md bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none"></div>
         </div>
@@ -424,7 +424,7 @@
                   size="sm"
                   :disabled="c.state === 'running' || store.sending"
                   @click="answer(m.id, c.id, false)"
-                >Not now</BaseButton>
+                >{{ uiText('Not now') }}</BaseButton>
               </div>
               <!-- A run the instance could not find for a minute: said, with a way to look again (ent#1460) -->
               <div v-else-if="c.state === 'lost'" class="space-y-1.5" data-testid="assistant-run-lost">
@@ -432,7 +432,7 @@
                   <svg class="w-4 h-4 flex-none mt-px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path :d="OUTCOME.lost.icon" /></svg>
                   <span>{{ `${OUTCOME.lost.words} ${c.reason}` }}</span>
                 </p>
-                <BaseButton variant="secondary" size="sm" @click="store.recheckRun(m.id, c.id, route)">Check again</BaseButton>
+                <BaseButton variant="secondary" size="sm" @click="store.recheckRun(m.id, c.id, route)">{{ uiText('Check again') }}</BaseButton>
               </div>
               <p
                 v-else
@@ -503,7 +503,7 @@
         >
           <div class="flex items-center justify-between gap-2">
             <p class="font-medium text-gray-900 dark:text-gray-100">Subscribe to Trinity Pro</p>
-            <BaseButton variant="ghost" size="sm" :disabled="store.account.busy" @click="store.closeAccount()">Cancel</BaseButton>
+            <BaseButton variant="ghost" size="sm" :disabled="store.account.busy" @click="store.closeAccount()">{{ uiText('Cancel') }}</BaseButton>
           </div>
 
           <!-- Subscribing by code (trinity-enterprise#1331): the terms, then the code sent to the registered admin -->
@@ -522,7 +522,7 @@
               size="sm"
               data-testid="assistant-sub-terms-retry"
               @click="store.reloadSubscriptionTerms()"
-            >Try again</BaseButton>
+            >{{ uiText('Try again') }}</BaseButton>
             <template v-if="store.account.subTerms && !store.account.stuck">
               <p class="font-medium text-gray-900 dark:text-gray-100">
                 {{ store.account.subTerms.title || 'Subscription terms' }}
@@ -579,7 +579,7 @@
               data-testid="assistant-sub-code"
             />
             <div v-if="!store.account.blocked" class="flex flex-wrap gap-2">
-              <BaseButton type="submit" size="sm" :loading="store.account.busy" loading-label="Checking…" data-testid="assistant-sub-confirm">Confirm</BaseButton>
+              <BaseButton type="submit" size="sm" :loading="store.account.busy" loading-label="Checking…" data-testid="assistant-sub-confirm">{{ uiText('Confirm') }}</BaseButton>
               <BaseButton variant="ghost" size="sm" :disabled="store.account.busy" data-testid="assistant-sub-resend" @click="store.sendSubscriptionCode({ resend: true })">Send a new code</BaseButton>
             </div>
           </form>
@@ -650,11 +650,11 @@
                 class="prose prose-sm dark:prose-invert max-w-none prose-headings:my-2 prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0 text-[12.5px]"
                 v-html="renderMarkdown(store.fullTermsText)"
               ></div>
-              <p v-else class="text-[12.5px] text-gray-500 dark:text-gray-400 animate-pulse motion-reduce:animate-none">Loading the terms…</p>
+              <p v-else class="text-[12.5px] text-gray-500 dark:text-gray-400 animate-pulse motion-reduce:animate-none">{{ uiText('Loading the terms…') }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <BaseButton type="submit" size="sm" :loading="store.account.busy" loading-label="Checking…">Continue</BaseButton>
-              <BaseButton variant="ghost" size="sm" :disabled="store.account.busy" @click="store.backToEmail()">Use a different email</BaseButton>
+              <BaseButton type="submit" size="sm" :loading="store.account.busy" loading-label="Checking…">{{ uiText('Continue') }}</BaseButton>
+              <BaseButton variant="ghost" size="sm" :disabled="store.account.busy" @click="store.backToEmail()">{{ uiText('Use a different email') }}</BaseButton>
             </div>
           </form>
 
@@ -726,7 +726,7 @@
               class="prose prose-sm dark:prose-invert max-w-none prose-headings:my-2 prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0 text-[12.5px]"
               v-html="renderMarkdown(store.termsText)"
             ></div>
-            <p v-else class="text-[12.5px] text-gray-500 dark:text-gray-400 animate-pulse motion-reduce:animate-none">Loading the terms…</p>
+            <p v-else class="text-[12.5px] text-gray-500 dark:text-gray-400 animate-pulse motion-reduce:animate-none">{{ uiText('Loading the terms…') }}</p>
           </div>
           <p v-if="store.waiting" class="text-[12.5px] text-gray-600 dark:text-gray-300 truncate" data-testid="assistant-waiting">You wrote: {{ store.waiting }}</p>
           <InlineError v-if="store.agreeError" :message="store.agreeError" />
@@ -764,6 +764,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BaseButton from '../base/BaseButton.vue'

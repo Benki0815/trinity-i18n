@@ -11,12 +11,11 @@
         Retire {{ metric?.label || metric?.name }}?
       </h2>
       <p class="text-sm text-gray-700 dark:text-gray-300">
-        This removes <code class="font-mono">{{ metric?.name }}</code> from template.yaml.
-        Recorded points are kept, but the agent can't record new ones under this name.
+        {{ uiText('This removes') }} <code class="font-mono">{{ metric?.name }}</code> {{ uiText('from template.yaml.\n        Recorded points are kept, but the agent can\'t record new ones under this name.') }}
       </p>
 
       <div v-if="phase === 'loading'" class="space-y-2" aria-busy="true" data-testid="retire-metric-loading">
-        <span class="sr-only">Checking what still uses this metric…</span>
+        <span class="sr-only">{{ uiText('Checking what still uses this metric…') }}</span>
         <div v-for="n in 2" :key="n" class="h-9 animate-pulse rounded-md bg-gray-100 motion-reduce:animate-none dark:bg-gray-750"></div>
       </div>
 
@@ -46,7 +45,7 @@
             data-testid="retire-metric-unchecked"
           >
             <span class="font-medium">{{ kindLabel(source) }}</span>
-            <span class="text-xs text-status-warning-800 dark:text-status-warning-300"> · couldn't be checked, so it may still use this metric</span>
+            <span class="text-xs text-status-warning-800 dark:text-status-warning-300"> {{ uiText('· couldn\'t be checked, so it may still use this metric') }}</span>
           </li>
         </ul>
         <label class="flex items-center gap-2 border-t border-status-warning-200 px-3 py-3 text-sm text-gray-900 dark:border-status-warning-500/20 dark:text-gray-100">
@@ -56,11 +55,11 @@
       </div>
 
       <p v-else-if="phase === 'ready'" class="text-sm text-gray-700 dark:text-gray-300" data-testid="retire-metric-unused">
-        Nothing else uses this metric.
+        {{ uiText('Nothing else uses this metric.') }}
       </p>
 
       <p class="text-xs text-gray-600 dark:text-gray-300">
-        You can declare it again later under the same name. The kept points come back with it.
+        {{ uiText('You can declare it again later under the same name. The kept points come back with it.') }}
       </p>
 
       <InlineError
@@ -72,7 +71,7 @@
       />
 
       <div class="flex justify-end gap-2">
-        <BaseButton variant="secondary" data-testid="retire-metric-keep" @click="close">Keep metric</BaseButton>
+        <BaseButton variant="secondary" data-testid="retire-metric-keep" @click="close">{{ uiText('Keep metric') }}</BaseButton>
         <BaseButton
           variant="danger"
           :disabled="!canRetire"
@@ -81,13 +80,14 @@
           data-testid="retire-metric-confirm"
           data-destructive
           @click="retire"
-        >Retire metric</BaseButton>
+        >{{ uiText('Retire metric') }}</BaseButton>
       </div>
     </div>
   </BaseModal>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Retire one declared metric (trinity-enterprise#1006).
  *

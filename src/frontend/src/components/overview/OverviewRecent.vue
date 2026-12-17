@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Overview › Recent work (trinity-enterprise#1317).
  *
@@ -36,17 +37,17 @@ const glyph = (status) => GLYPH[status] || 'rounded-full bg-gray-400 dark:bg-gra
 <template>
   <BaseCard class="flex flex-col" data-testid="overview-recent">
     <div class="flex items-center justify-between gap-3">
-      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Recent work</h3>
+      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Recent work') }}</h3>
       <button
         v-if="state === 'ready'"
         type="button"
         class="rounded text-[12.5px] font-medium text-action-primary-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:text-action-primary-400"
         @click="emit('navigate', 'tasks')"
-      >All tasks</button>
+      >{{ uiText('All tasks') }}</button>
     </div>
 
     <div v-if="state === 'loading'" class="mt-3" aria-busy="true">
-      <span class="sr-only">Loading recent work…</span>
+      <span class="sr-only">{{ uiText('Loading recent work…') }}</span>
       <SkeletonLoader :count="5" height="2.25rem" gap="0.5rem" />
     </div>
 
@@ -54,22 +55,22 @@ const glyph = (status) => GLYPH[status] || 'rounded-full bg-gray-400 dark:bg-gra
       v-else-if="state === 'failed'"
       class="mt-3"
       dense
-      title="Couldn't load recent work"
+      :title="uiText('Couldn\'t load recent work')"
       message="The run list did not load. This is not the same as an agent with no runs."
       @retry="emit('retry')"
     />
 
     <div v-else-if="state === 'empty'" class="flex flex-1 flex-col justify-center gap-1 py-6" data-testid="overview-recent-empty">
-      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">No work yet</p>
+      <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('No work yet') }}</p>
       <p class="text-[12.5px] text-gray-500 dark:text-gray-400">
-        The last five things this agent did will be listed here, each with what started it and how long it took.
+        {{ uiText('The last five things this agent did will be listed here, each with what started it and how long it took.') }}
       </p>
       <p class="mt-2">
         <button
           type="button"
           class="rounded text-sm font-medium text-action-primary-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:text-action-primary-400"
           @click="emit('navigate', 'tasks')"
-        >Give it a first task</button>
+        >{{ uiText('Give it a first task') }}</button>
       </p>
     </div>
 

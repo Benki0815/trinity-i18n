@@ -144,7 +144,7 @@
                   <span class="ml-1.5">permanent, used in URLs and API keys</span>
                 </p>
                 <span v-else class="min-w-0 truncate">Created from the name</span>
-                <button v-if="sanitizedName" type="button" class="ml-auto shrink-0 font-medium text-action-primary-700 dark:text-action-primary-300 hover:underline" @click="startEditId">Edit</button>
+                <button v-if="sanitizedName" type="button" class="ml-auto shrink-0 font-medium text-action-primary-700 dark:text-action-primary-300 hover:underline" @click="startEditId">{{ uiText('Edit') }}</button>
               </template>
             </div>
           </div>
@@ -205,7 +205,7 @@
                 </label>
                 <label class="inline-flex items-center text-sm text-gray-700 dark:text-gray-300">
                   <input v-model="forkPrivate" type="radio" :value="false" class="text-action-primary-600 focus:ring-action-primary-500" />
-                  <span class="ml-1.5">Public</span>
+                  <span class="ml-1.5">{{ uiText('Public') }}</span>
                 </label>
               </div>
               <p v-if="!forkPrivate" class="mt-2 p-2 rounded-md text-xs font-medium bg-status-danger-100 text-status-danger-700 dark:bg-status-danger-500/16 dark:text-status-danger-300">
@@ -224,7 +224,7 @@
           class="flex-1 min-w-0 text-sm text-status-danger-700 dark:text-status-danger-400 line-clamp-2"
         >{{ error }}</p>
         <span v-else class="flex-1" />
-        <BaseButton variant="secondary" type="button" @click="$emit('close')">Cancel</BaseButton>
+        <BaseButton variant="secondary" type="button" @click="$emit('close')">{{ uiText('Cancel') }}</BaseButton>
         <BaseButton
           type="submit"
           :disabled="!sanitizedName"
@@ -247,6 +247,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { useI18n } from '../i18n'
 const { t } = useI18n()
 import { ref, reactive, onMounted, computed, watch, nextTick, h } from 'vue'

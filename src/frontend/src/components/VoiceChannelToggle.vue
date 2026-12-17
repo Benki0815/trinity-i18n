@@ -25,10 +25,10 @@
         <div class="text-xs text-gray-500 dark:text-gray-400">
           Allow this agent to answer with a spoken voice note here (it chooses per message).
           <span v-if="!available" class="block mt-1 text-status-warning-700 dark:text-status-warning-400">
-            Voice is unavailable — the platform has no ElevenLabs key configured.
+            {{ uiText('Voice is unavailable — the platform has no ElevenLabs key configured.') }}
           </span>
           <span v-else-if="!agentEnabled" class="block mt-1 text-status-warning-700 dark:text-status-warning-400">
-            Enable voice replies for this agent in Settings first.
+            {{ uiText('Enable voice replies for this agent in Settings first.') }}
           </span>
         </div>
         <p v-if="message" class="mt-1 text-xs" :class="messageError ? 'text-status-danger-600' : 'text-status-success-600'">{{ message }}</p>
@@ -38,6 +38,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '../api'
 

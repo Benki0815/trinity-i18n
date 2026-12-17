@@ -13,11 +13,11 @@
       <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Runs</h2>
       <div class="flex flex-wrap items-end gap-2">
         <BaseSelect id="runs-agent" v-model="agent" label="Agent" size="sm" class="w-40" data-testid="project-runs-agent">
-          <option value="">All agents</option>
+          <option value="">{{ uiText('All agents') }}</option>
           <option v-for="a in agentOptions" :key="a" :value="a">{{ a }}</option>
         </BaseSelect>
         <BaseSelect id="runs-status" v-model="status" label="Status" size="sm" class="w-36" data-testid="project-runs-status">
-          <option value="">Any status</option>
+          <option value="">{{ uiText('Any status') }}</option>
           <option v-for="s in STATUSES" :key="s" :value="s">{{ statusText(s) }}</option>
         </BaseSelect>
         <BaseSelect id="runs-window" v-model="windowDays" label="Window" size="sm" class="w-32" data-testid="project-runs-window">
@@ -27,7 +27,7 @@
     </div>
 
     <SkeletonLoader v-if="view.state === 'loading'" :count="4" height="3rem" gap="0.5rem" />
-    <LoadFailed v-else-if="view.state === 'failed'" title="Couldn't load the runs" :message="state.error" dense data-testid="project-runs-failed" @retry="load" />
+    <LoadFailed v-else-if="view.state === 'failed'" :title="uiText('Couldn\'t load the runs')" :message="state.error" dense data-testid="project-runs-failed" @retry="load" />
     <template v-else>
       <InlineError v-if="view.stale" :message="state.error" @dismiss="load" />
 
@@ -46,7 +46,7 @@
       </div>
 
       <p v-if="view.state === 'empty'" class="rounded-lg border border-dashed border-gray-300 dark:border-gray-700 p-6 text-center text-sm text-gray-600 dark:text-gray-300" data-testid="project-runs-empty">
-        No runs on this project yet. Runs started from its chats, its tasks or its steward show here.
+        {{ uiText('No runs on this project yet. Runs started from its chats, its tasks or its steward show here.') }}
       </p>
       <ol v-else class="max-h-[32rem] space-y-2 overflow-y-auto pr-1" aria-label="Runs" data-testid="project-runs-list">
         <li
@@ -62,8 +62,8 @@
             <template v-if="!r.fenced">
               <span class="font-mono">{{ r.model_used || 'unknown' }}</span>
               <span class="tabular-nums" data-testid="project-run-cost">{{ money(r.cost) }}</span>
-              <span class="tabular-nums" title="Queue age" data-testid="project-run-queue">queued {{ ms(r.queue_age_ms) }}</span>
-              <span class="tabular-nums" title="Duration">ran {{ ms(r.duration_ms) }}</span>
+              <span class="tabular-nums" :title="uiText('Queue age')" data-testid="project-run-queue">queued {{ ms(r.queue_age_ms) }}</span>
+              <span class="tabular-nums" :title="uiText('Duration')">ran {{ ms(r.duration_ms) }}</span>
               <span v-if="r.started_at || r.queued_at" :title="formatLocalDateTime(r.started_at || r.queued_at)">{{ formatRelativeTime(r.started_at || r.queued_at) }}</span>
             </template>
             <span v-else class="italic">A run you can't open</span>
@@ -83,6 +83,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

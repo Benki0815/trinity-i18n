@@ -47,14 +47,14 @@
     <SkeletonLoader v-if="view.state === 'loading'" :count="6" height="3rem" gap="0.75rem" />
 
     <div v-else-if="page.notFound" class="py-16 text-center" data-testid="project-not-found">
-      <p class="text-base font-semibold text-gray-900 dark:text-gray-100">This project isn't available to you</p>
-      <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">It may have been removed, or you aren't a member. Ask the person who shared the link.</p>
-      <BaseButton class="mt-4" variant="secondary" @click="$emit('back')">Back to Projects</BaseButton>
+      <p class="text-base font-semibold text-gray-900 dark:text-gray-100">{{ uiText('This project isn\'t available to you') }}</p>
+      <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">{{ uiText('It may have been removed, or you aren\'t a member. Ask the person who shared the link.') }}</p>
+      <BaseButton class="mt-4" variant="secondary" @click="$emit('back')">{{ uiText('Back to Projects') }}</BaseButton>
     </div>
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load this project"
+      :title="uiText('Couldn\'t load this project')"
       :message="page.error"
       :retrying="page.loading"
       @retry="load"
@@ -64,7 +64,7 @@
       <InlineError v-if="view.stale" :message="page.error" @dismiss="load" />
 
       <nav class="text-xs text-gray-500 dark:text-gray-400">
-        <button type="button" class="hover:underline" @click="$emit('back')">Projects</button>
+        <button type="button" class="hover:underline" @click="$emit('back')">{{ uiText('Projects') }}</button>
         <span aria-hidden="true"> / </span><span>{{ p.name }}</span>
       </nav>
 
@@ -78,7 +78,7 @@
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 break-words">{{ p.name }}</h1>
             <BaseBadge :variant="STATE_BADGE[state] || 'neutral'" dot data-testid="project-state">{{ stateLabel(state) }}</BaseBadge>
             <BaseBadge v-if="!guest">{{ visibilityLabel(p.visibility) }}</BaseBadge>
-            <BaseBadge v-else variant="info">Guest</BaseBadge>
+            <BaseBadge v-else variant="info">{{ uiText('Guest') }}</BaseBadge>
             <BaseBadge v-if="!guest && !canSetMode" data-testid="project-mode">Mode: {{ modeLabel(mode) }}</BaseBadge>
           </div>
           <p v-if="!guest && (stateByWho || modeLine)" class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
@@ -138,7 +138,7 @@
             <option v-if="!PROJECT_MODES.includes(mode)" :value="mode" disabled>Mode: Unknown</option>
             <option v-for="m in PROJECT_MODES" :key="m" :value="m">Mode: {{ modeLabel(m) }}</option>
           </BaseSelect>
-          <BaseButton v-if="p.can?.edit && !p.archived_at" variant="ghost" data-testid="project-edit" @click="editOpen = true">Edit</BaseButton>
+          <BaseButton v-if="p.can?.edit && !p.archived_at" variant="ghost" data-testid="project-edit" @click="editOpen = true">{{ uiText('Edit') }}</BaseButton>
           <BaseButton v-if="!guest && p.can?.edit && !p.archived_at && !milestones.length && p.steward?.kind !== 'agent'" variant="ghost" data-testid="project-milestones-start" @click="editMilestone(null)">Add milestones</BaseButton>
           <BaseButton v-if="!guest" variant="secondary" data-testid="project-members-open" @click="membersOpen = true">Members &amp; access</BaseButton>
           <BaseButton
@@ -197,7 +197,7 @@
         <!-- ===================== main stack ===================== -->
         <div class="min-w-0 space-y-4 lg:col-span-2" data-testid="project-overview-main">
           <BaseCard data-testid="project-continue">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Continue</h2>
+            <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Continue') }}</h2>
             <template v-if="choice.primary">
               <div class="mt-2 flex flex-wrap items-center gap-3">
                 <BaseButton
@@ -237,9 +237,9 @@
           <BaseCard v-if="!guest && !howItMovesDismissed" data-testid="project-how-it-moves">
             <div class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
               <p class="min-w-0 flex-1">
-                Chats linked to this project build it up: every turn tells the agent which project it is in, agents record decisions, deliverables and blockers in the <strong class="font-medium text-gray-900 dark:text-gray-100">Log</strong>, and the steward checks on it.
+                Chats linked to this project build it up: every turn tells the agent which project it is in, agents record decisions, deliverables and blockers in the <strong class="font-medium text-gray-900 dark:text-gray-100">{{ uiText('Log') }}</strong>, and the steward checks on it.
               </p>
-              <BaseButton size="sm" variant="ghost" data-testid="project-how-it-moves-dismiss" @click="dismissHowItMoves">Got it</BaseButton>
+              <BaseButton size="sm" variant="ghost" data-testid="project-how-it-moves-dismiss" @click="dismissHowItMoves">{{ uiText('Got it') }}</BaseButton>
             </div>
           </BaseCard>
 
@@ -318,7 +318,7 @@
           </BaseCard>
 
           <BaseCard data-testid="project-agents">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Agents</h2>
+            <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Agents') }}</h2>
             <p v-if="!p.agents.length" class="mt-1 text-sm text-gray-600 dark:text-gray-300" data-testid="project-agents-empty">No agents yet.</p>
             <ul class="mt-2 space-y-1.5 text-sm">
               <li v-for="a in p.agents" :key="a.agent_name" class="flex items-center gap-2">
@@ -385,6 +385,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

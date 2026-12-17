@@ -1,8 +1,8 @@
 <template>
   <div>
-    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Telegram Bot</h3>
+    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Telegram Bot') }}</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-      Connect a Telegram bot so users can chat with this agent via Telegram DMs and group chats.
+      {{ uiText('Connect a Telegram bot so users can chat with this agent via Telegram DMs and group chats.') }}
     </p>
 
     <!-- Loading -->
@@ -16,7 +16,7 @@
 
     <!-- Access Denied -->
     <div v-else-if="accessDenied" class="text-sm text-gray-500 dark:text-gray-400">
-      Only the agent owner can manage Telegram bot settings.
+      {{ uiText('Only the agent owner can manage Telegram bot settings.') }}
     </div>
 
     <!-- Connected State -->
@@ -70,10 +70,10 @@
       <!-- Webhook Warning: after Verify, Verify's answer (Telegram's own
            record); before, the stored webhook under the current Public URL. -->
       <div v-if="webhookDown" data-testid="telegram-webhook-warning" class="p-3 rounded-lg text-sm bg-status-warning-50 dark:bg-status-warning-900/30 text-status-warning-700 dark:text-status-warning-300">
-        <p class="font-medium">Bot connected, but Telegram can't deliver messages to it yet.</p>
+        <p class="font-medium">{{ uiText('Bot connected, but Telegram can\'t deliver messages to it yet.') }}</p>
         <p v-if="!binding.public_url_set" class="mt-1">
-          Telegram delivers messages to Trinity over the internet, so Trinity needs a public HTTPS address.
-          <template v-if="isAdmin">Set it under <router-link to="/settings?tab=general" class="underline font-medium hover:text-status-warning-800 dark:hover:text-status-warning-200">Settings → General → Public URL</router-link>.</template>
+          {{ uiText('Telegram delivers messages to Trinity over the internet, so Trinity needs a public HTTPS address.') }}
+          <template v-if="isAdmin">{{ uiText('Set it under') }} <router-link to="/settings?tab=general" class="underline font-medium hover:text-status-warning-800 dark:hover:text-status-warning-200">{{ uiText('Settings → General → Public URL') }}</router-link>.</template>
           <template v-else>Ask an admin to set the Public URL under Settings → General.</template>
           Once saved, this bot registers automatically; nothing to redo here.
         </p>
@@ -135,7 +135,7 @@
                 @click="removeGroup(group)"
                 class="text-xs text-status-danger-500 hover:text-status-danger-700 dark:hover:text-status-danger-400"
               >
-                Remove
+                {{ uiText('Remove') }}
               </button>
             </div>
 
@@ -290,6 +290,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '../api'
 import VoiceChannelToggle from './VoiceChannelToggle.vue'

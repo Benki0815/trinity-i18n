@@ -4,10 +4,9 @@
   <div v-if="entitled" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
-        <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Portal clients</h4>
+        <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Portal clients') }}</h4>
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-          People you've shared this agent with, who sign in to the client portal by email.
-          Sharing an agent to an email <em>is</em> their portal account.
+          {{ uiText('People you\'ve shared this agent with, who sign in to the client portal by email.\n          Sharing an agent to an email') }} <em>is</em> {{ uiText('their portal account.') }}
         </p>
       </div>
       <button
@@ -27,8 +26,8 @@
       v-if="!loading && clients.length === 0"
       class="mt-4 text-center py-6 text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-dashed border-gray-300 dark:border-gray-700"
     >
-      <p class="text-sm">No portal clients yet</p>
-      <p class="text-xs mt-1">Share this agent with someone's email and they'll appear here.</p>
+      <p class="text-sm">{{ uiText('No portal clients yet') }}</p>
+      <p class="text-xs mt-1">{{ uiText('Share this agent with someone\'s email and they\'ll appear here.') }}</p>
     </div>
 
     <ul
@@ -43,7 +42,7 @@
               <span
                 v-if="c.blocked"
                 class="shrink-0 inline-flex items-center text-xs font-medium rounded px-2 py-0.5 text-status-danger-700 dark:text-status-danger-300 bg-status-danger-50 dark:bg-status-danger-900/30"
-              >Blocked</span>
+              >{{ uiText('Blocked') }}</span>
             </p>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               <template v-if="c.blocked">
@@ -108,6 +107,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '../api'
 import { useEnterpriseStore } from '../stores/enterprise'

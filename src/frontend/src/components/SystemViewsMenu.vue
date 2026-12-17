@@ -39,14 +39,14 @@
       class="absolute left-0 top-full mt-1 z-50 w-60 py-1 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg"
       data-testid="system-views-list"
     >
-      <p class="px-3 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Systems</p>
+      <p class="px-3 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ uiText('Systems') }}</p>
       <button
         type="button"
         :class="rowClass(!activeViewId)"
         @click="choose(null)"
       >
         <span class="w-4 flex-none text-center" aria-hidden="true">○</span>
-        <span class="flex-1 truncate text-left">All agents</span>
+        <span class="flex-1 truncate text-left">{{ uiText('All agents') }}</span>
       </button>
 
       <div
@@ -55,7 +55,7 @@
         aria-busy="true"
       >
         <div v-for="n in 2" :key="n" class="h-4 rounded bg-gray-100 dark:bg-gray-700 animate-pulse motion-reduce:animate-none"></div>
-        <span class="sr-only">Loading…</span>
+        <span class="sr-only">{{ uiText('Loading…') }}</span>
       </div>
 
       <div v-else class="max-h-72 overflow-y-auto">
@@ -82,7 +82,7 @@
             type="button"
             class="flex-none mr-1 p-1 rounded text-gray-400 hover:text-action-primary-600 dark:hover:text-action-primary-400 opacity-0 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500"
             :aria-label="`Edit ${view.name}`"
-            title="Edit"
+            :title="uiText('Edit')"
             @click="edit(view)"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -102,7 +102,7 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
           </svg>
-          New system view
+          {{ uiText('New system view') }}
         </button>
       </div>
     </div>
@@ -110,6 +110,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSystemViewsStore } from '@/stores/systemViews'

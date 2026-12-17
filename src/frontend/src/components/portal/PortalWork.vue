@@ -38,7 +38,7 @@
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load what's running"
+      :title="uiText('Couldn\'t load what\'s running')"
       :message="store.error || 'The work for this chat could not be read.'"
       :retrying="store.loading"
       @retry="store.refresh()"
@@ -65,7 +65,7 @@
         <!-- Now -->
         <section data-testid="portal-work-now">
           <div class="flex items-baseline justify-between gap-3 mb-2" data-testid="portal-work-now-head">
-            <h3 :class="OVERLINE_ROW">Now</h3>
+            <h3 :class="OVERLINE_ROW">{{ uiText('Now') }}</h3>
             <PortalAsksWaitingLine :agent-names="participants" />
           </div>
           <template v-if="participants.length > 1">
@@ -145,6 +145,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { usePortalWorkStore } from '@/stores/portalWork'
 import { useClientPortalStore } from '@/stores/clientPortal'

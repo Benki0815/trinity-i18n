@@ -18,12 +18,12 @@
   <div data-testid="inbox-mention">
     <div v-if="view.state === 'loading'" class="space-y-3" aria-busy="true" data-testid="inbox-mention-loading">
       <div v-for="i in 3" :key="i" class="animate-pulse motion-reduce:animate-none h-12 rounded-lg bg-gray-100 dark:bg-gray-800/60"></div>
-      <span class="sr-only">Loading this mention…</span>
+      <span class="sr-only">{{ uiText('Loading this mention…') }}</span>
     </div>
     <LoadFailed
       v-else-if="view.state === 'failed'"
       dense
-      title="Couldn't load this mention"
+      :title="uiText('Couldn\'t load this mention')"
       message="It is still in your Inbox — try again in a moment."
       :retrying="busy"
       data-testid="inbox-mention-failed"
@@ -39,7 +39,7 @@
       <!-- The reader may see the conversation: the tagged message and its
            neighbours, the tagged one marked by an edge AND a label. -->
       <template v-if="detail.can_see">
-        <ol class="mt-4 space-y-3" aria-label="The message you were tagged in, with what surrounds it" data-testid="inbox-mention-context">
+        <ol class="mt-4 space-y-3" :aria-label="uiText('The message you were tagged in, with what surrounds it')" data-testid="inbox-mention-context">
           <li
             v-for="m in detail.context"
             :key="m.id"
@@ -58,7 +58,7 @@
           </li>
         </ol>
         <div v-if="openTarget" class="mt-4">
-          <BaseButton variant="primary" size="sm" data-testid="inbox-mention-open" @click="$emit('open-chat', openTarget)">Open the room</BaseButton>
+          <BaseButton variant="primary" size="sm" data-testid="inbox-mention-open" @click="$emit('open-chat', openTarget)">{{ uiText('Open the room') }}</BaseButton>
         </div>
       </template>
 
@@ -77,6 +77,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, ref, watch } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseCard from '@/components/base/BaseCard.vue'

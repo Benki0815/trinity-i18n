@@ -21,7 +21,7 @@
           {{ nextLabel }}
         </p>
         <p class="text-[12.5px] text-gray-500 dark:text-gray-400">
-          Settings → General → Re-run setup brings this sequence back any time.
+          {{ uiText('Settings → General → Re-run setup brings this sequence back any time.') }}
         </p>
       </div>
     </div>
@@ -29,6 +29,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import FirstRunStepHeader from '../FirstRunStepHeader.vue'
 import FirstRunConstellation from '../FirstRunConstellation.vue'

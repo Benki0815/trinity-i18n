@@ -14,7 +14,7 @@
 
       <div class="flex-1 min-h-0 overflow-y-auto p-2">
         <p v-if="!agents.length" class="px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
-          No agents are shared with you yet.
+          {{ uiText('No agents are shared with you yet.') }}
         </p>
         <button
           v-for="a in agents"
@@ -63,7 +63,7 @@
           type="button"
           class="px-3 py-1.5 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
           @click="$emit('cancel')"
-        >Cancel</button>
+        >{{ uiText('Cancel') }}</button>
         <button
           type="button"
           class="px-3 py-1.5 rounded-lg text-sm font-medium bg-action-primary-600 hover:bg-action-primary-700 text-white disabled:opacity-40 transition"
@@ -76,6 +76,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Agent picker for starting a chat (ent#361).
  *

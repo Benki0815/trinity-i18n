@@ -8,7 +8,7 @@
       <div class="h-4 w-1/3 rounded bg-gray-200 dark:bg-gray-800 animate-pulse motion-reduce:animate-none"></div>
       <div class="h-3 w-2/3 rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
       <div class="h-3 w-1/2 rounded bg-gray-100 dark:bg-gray-800/60 animate-pulse motion-reduce:animate-none"></div>
-      <span class="sr-only">Loading git status…</span>
+      <span class="sr-only">{{ uiText('Loading git status…') }}</span>
     </div>
 
     <!-- Git Not Enabled -->
@@ -16,8 +16,8 @@
       <svg class="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
       </svg>
-      <p class="mt-2 text-gray-500 dark:text-gray-400">Git sync not enabled for this agent</p>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Push this agent to a GitHub repository to enable sync</p>
+      <p class="mt-2 text-gray-500 dark:text-gray-400">{{ uiText('Git sync not enabled for this agent') }}</p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ uiText('Push this agent to a GitHub repository to enable sync') }}</p>
 
       <!-- Initialize Button -->
       <button
@@ -27,7 +27,7 @@
         <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
         </svg>
-        Initialize GitHub Sync
+        {{ uiText('Initialize GitHub Sync') }}
       </button>
     </div>
 
@@ -48,7 +48,7 @@
               </div>
               <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left flex-1">
                 <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white" id="modal-title">
-                  Initialize GitHub Sync
+                  {{ uiText('Initialize GitHub Sync') }}
                 </h3>
                 <div class="mt-4 space-y-4">
                   <!-- Error Message -->
@@ -59,7 +59,7 @@
                   <!-- Repository Owner -->
                   <div>
                     <label for="repo-owner" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Repository Owner
+                      {{ uiText('Repository Owner') }}
                     </label>
                     <input
                       type="text"
@@ -69,13 +69,13 @@
                       :disabled="initializing"
                       class="mt-1 block w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-action-primary-500 focus:border-action-primary-500 sm:text-sm dark:bg-gray-700 dark:text-white"
                     />
-                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Your GitHub username or organization name</p>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('Your GitHub username or organization name') }}</p>
                   </div>
 
                   <!-- Repository Name -->
                   <div>
                     <label for="repo-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Repository Name
+                      {{ uiText('Repository Name') }}
                     </label>
                     <input
                       type="text"
@@ -85,7 +85,7 @@
                       :disabled="initializing"
                       class="mt-1 block w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-action-primary-500 focus:border-action-primary-500 sm:text-sm dark:bg-gray-700 dark:text-white"
                     />
-                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Name for the new repository</p>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('Name for the new repository') }}</p>
                   </div>
 
                   <!-- Options -->
@@ -98,7 +98,7 @@
                       class="h-4 w-4 text-action-primary-600 focus:ring-action-primary-500 border-gray-300 rounded"
                     />
                     <label for="create-repo" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
-                      Create repository if it doesn't exist
+                      {{ uiText('Create repository if it doesn\'t exist') }}
                     </label>
                   </div>
 
@@ -111,7 +111,7 @@
                       class="h-4 w-4 text-action-primary-600 focus:ring-action-primary-500 border-gray-300 rounded"
                     />
                     <label for="private-repo" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
-                      Make repository private
+                      {{ uiText('Make repository private') }}
                     </label>
                   </div>
 
@@ -123,19 +123,19 @@
                       </svg>
                       <div class="ml-3 flex-1">
                         <p class="text-xs text-blue-700 dark:text-blue-300">
-                          This will:
+                          {{ uiText('This will:') }}
                         </p>
                         <ul class="mt-1 text-xs text-blue-700 dark:text-blue-300 list-disc list-inside space-y-1">
-                          <li>Initialize git in the agent workspace</li>
-                          <li>Commit the current state</li>
-                          <li>Push to GitHub</li>
-                          <li>Enable bidirectional sync</li>
+                          <li>{{ uiText('Initialize git in the agent workspace') }}</li>
+                          <li>{{ uiText('Commit the current state') }}</li>
+                          <li>{{ uiText('Push to GitHub') }}</li>
+                          <li>{{ uiText('Enable bidirectional sync') }}</li>
                         </ul>
                         <p class="mt-2 text-xs text-blue-700 dark:text-blue-300">
-                          <strong>Note:</strong> GitHub PAT must be configured in Settings with <code class="bg-blue-100 dark:bg-blue-800 px-1 rounded">repo</code> scope.
+                          <strong>{{ uiText('Note:') }}</strong> GitHub PAT must be configured in Settings with <code class="bg-blue-100 dark:bg-blue-800 px-1 rounded">repo</code> scope.
                         </p>
                         <p class="mt-1 text-xs text-blue-700 dark:text-blue-300">
-                          <strong>Timing:</strong> This may take 10-60 seconds depending on the size of your agent's files.
+                          <strong>Timing:</strong> {{ uiText('This may take 10-60 seconds depending on the size of your agent\'s files.') }}
                         </p>
                       </div>
                     </div>
@@ -163,7 +163,7 @@
               :disabled="initializing"
               class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 shadow-sm px-4 py-2 bg-white dark:bg-gray-800 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-action-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Cancel
+              {{ uiText('Cancel') }}
             </button>
           </div>
         </div>
@@ -175,9 +175,9 @@
       <svg class="mx-auto h-12 w-12 text-status-warning-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
-      <p class="mt-2">Agent must be running to view git status</p>
+      <p class="mt-2">{{ uiText('Agent must be running to view git status') }}</p>
       <div v-if="gitStatus?.config" class="mt-4 text-left max-w-md mx-auto bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
-        <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Saved Configuration:</p>
+        <p class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ uiText('Saved Configuration:') }}</p>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Repo: {{ gitStatus.config.github_repo }}</p>
         <p class="text-sm text-gray-500 dark:text-gray-400">Branch: {{ gitStatus.config.working_branch }}</p>
         <p v-if="gitStatus.config.last_sync_at" class="text-sm text-gray-500 dark:text-gray-400">
@@ -248,10 +248,10 @@
               :disabled="gitPulling || gitPushing"
               :loading="gitLoading"
               loading-label="Refreshing…"
-              title="Refresh git status"
+              :title="uiText('Refresh git status')"
               data-testid="git-refresh"
               @click="$emit('git-refresh')"
-            >Refresh</BaseButton>
+            >{{ uiText('Refresh') }}</BaseButton>
             <span
               :class="[
                 'px-2 py-1 text-xs font-medium rounded-full',
@@ -288,7 +288,7 @@
 
       <!-- Last Commit -->
       <div v-if="gitStatus.last_commit">
-        <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-2">Last Commit</h3>
+        <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Last Commit') }}</h3>
         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
           <div class="flex items-start space-x-3">
             <div class="flex-shrink-0">
@@ -313,7 +313,7 @@
 
       <!-- Recent Commits -->
       <div v-if="gitLog && gitLog.commits && gitLog.commits.length > 1">
-        <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-2">Recent Commits</h3>
+        <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Recent Commits') }}</h3>
         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           <ul class="divide-y divide-gray-200 dark:divide-gray-700 max-h-64 overflow-y-auto">
             <li v-for="commit in gitLog.commits.slice(1)" :key="commit.sha" class="px-4 py-3">
@@ -335,7 +335,7 @@
       <div v-if="gitStatus.db_config" class="text-xs text-gray-500 dark:text-gray-400 border-t dark:border-gray-700 pt-4">
         <p>Last sync: {{ gitStatus.db_config.last_sync_at ? formatDate(gitStatus.db_config.last_sync_at) : 'Never' }}</p>
         <p v-if="gitStatus.db_config.last_commit_sha">
-          Last synced commit: <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">{{ gitStatus.db_config.last_commit_sha.substring(0, 7) }}</code>
+          {{ uiText('Last synced commit:') }} <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">{{ gitStatus.db_config.last_commit_sha.substring(0, 7) }}</code>
         </p>
       </div>
 
@@ -344,11 +344,11 @@
            Settings › Storage; this tab keeps status, changes, commits, pull
            and push. -->
       <p v-if="canConfigure" class="text-[12.5px] text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-750 pt-4" data-testid="git-config-moved">
-        Repository binding, the GitHub token and auto-sync are in
+        {{ uiText('Repository binding, the GitHub token and auto-sync are in') }}
         <router-link
           :to="{ query: { ...$route.query, tab: 'settings', section: 'storage' } }"
           class="font-medium text-action-primary-600 hover:text-action-primary-700 dark:text-action-primary-400 dark:hover:text-action-primary-300"
-        >Settings › Storage</router-link>.
+        >{{ uiText('Settings › Storage') }}</router-link>.
       </p>
     </div>
 
@@ -356,6 +356,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import GitBindingBadge from './GitBindingBadge.vue'
 import BaseButton from './base/BaseButton.vue'
 import { ref, computed, onMounted, watch } from 'vue'

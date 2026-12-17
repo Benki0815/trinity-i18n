@@ -60,7 +60,7 @@
               type="button"
               class="rounded-md p-1.5 text-gray-600 hover:bg-gray-100 disabled:opacity-45 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:text-gray-400 dark:hover:bg-gray-750 dark:focus-visible:ring-action-primary-400/40"
               :disabled="prevIndex === null"
-              aria-label="Previous file"
+              :aria-label="uiText('Previous file')"
               data-testid="portal-file-preview-prev"
               @click="$emit('navigate', prevIndex)"
             >
@@ -70,17 +70,17 @@
               type="button"
               class="rounded-md p-1.5 text-gray-600 hover:bg-gray-100 disabled:opacity-45 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:text-gray-400 dark:hover:bg-gray-750 dark:focus-visible:ring-action-primary-400/40"
               :disabled="nextIndex === null"
-              aria-label="Next file"
+              :aria-label="uiText('Next file')"
               data-testid="portal-file-preview-next"
               @click="$emit('navigate', nextIndex)"
             >
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
             </button>
             <BaseButton size="sm" variant="secondary" data-testid="portal-file-preview-download" @click="$emit('download')">
-              Download
+              {{ uiText('Download') }}
             </BaseButton>
             <BaseButton size="sm" variant="ghost" data-testid="portal-file-preview-close" @click="$emit('close')">
-              Close
+              {{ uiText('Close') }}
             </BaseButton>
           </div>
         </div>
@@ -124,7 +124,7 @@
                 {{ humanSize(size) }}<span v-if="typeLabel"> · {{ typeLabel }}</span>
               </p>
               <p class="mt-2 text-[12.5px] text-gray-600 dark:text-gray-400">{{ cardReason }}</p>
-              <BaseButton size="sm" variant="primary" class="mt-3" @click="$emit('download')">Download</BaseButton>
+              <BaseButton size="sm" variant="primary" class="mt-3" @click="$emit('download')">{{ uiText('Download') }}</BaseButton>
             </div>
           </div>
         </div>
@@ -143,6 +143,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import PortalMarkdown from './PortalMarkdown.vue'

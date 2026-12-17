@@ -2,10 +2,10 @@
   <div class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
       <div>
-        <h2 class="text-lg font-medium text-gray-900 dark:text-white">Activation funnel</h2>
+        <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Activation funnel') }}</h2>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          First-run activation and first-value events, recorded
-          <span class="font-medium">locally on this instance</span>. The funnel never
+          {{ uiText('First-run activation and first-value events, recorded') }}
+          <span class="font-medium">{{ uiText('locally on this instance') }}</span>. The funnel never
           leaves the box; the fleet-benchmarks card asks the hosted benchmark service
           with your anonymous share id only while usage sharing is on.
         </p>
@@ -14,12 +14,12 @@
         v-model.number="windowDays"
         @change="load"
         class="text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
-        aria-label="Time window"
+        :aria-label="uiText('Time window')"
       >
-        <option :value="7">Last 7 days</option>
-        <option :value="30">Last 30 days</option>
-        <option :value="90">Last 90 days</option>
-        <option :value="0">All time</option>
+        <option :value="7">{{ uiText('Last 7 days') }}</option>
+        <option :value="30">{{ uiText('Last 30 days') }}</option>
+        <option :value="90">{{ uiText('Last 90 days') }}</option>
+        <option :value="0">{{ uiText('All time') }}</option>
       </select>
     </div>
 
@@ -37,7 +37,7 @@
     />
 
     <div class="p-6">
-      <div v-if="loading" class="text-sm text-gray-500 dark:text-gray-400">Loading…</div>
+      <div v-if="loading" class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</div>
 
       <div v-else-if="error" class="text-sm text-status-danger-600 dark:text-status-danger-400">
         {{ error }}
@@ -49,14 +49,12 @@
           v-if="isEmpty"
           class="rounded-md border border-dashed border-gray-300 dark:border-gray-600 p-6 text-center text-sm text-gray-500 dark:text-gray-400"
         >
-          No activation events recorded yet. Complete the first-run wizard or
-          create an agent, then check back — events are captured locally from the
-          start.
+          {{ uiText('No activation events recorded yet. Complete the first-run wizard or\n          create an agent, then check back — events are captured locally from the\n          start.') }}
         </div>
 
         <template v-else>
           <!-- Setup funnel -->
-          <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Setup funnel</h3>
+          <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ uiText('Setup funnel') }}</h3>
           <ul class="space-y-2">
             <li v-for="(step, i) in funnel" :key="step.key" class="flex items-center gap-3">
               <div class="w-40 shrink-0 text-sm text-gray-700 dark:text-gray-300">{{ step.label }}</div>
@@ -77,7 +75,7 @@
 
           <!-- First-value events -->
           <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mt-6 mb-3">
-            First-value events
+            {{ uiText('First-value events') }}
           </h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div
@@ -107,6 +105,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import api from '../../api'
 import FleetBenchmarkCard from './FleetBenchmarkCard.vue'

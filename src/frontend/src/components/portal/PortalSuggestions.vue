@@ -14,27 +14,27 @@
     <h2
       class="text-[11px] font-semibold uppercase tracking-wide mb-2"
       :class="compact ? 'text-gray-500 dark:text-gray-400' : 'text-gray-400'"
-    >Suggested for you</h2>
+    >{{ uiText('Suggested for you') }}</h2>
 
     <div v-if="view.state === 'loading'" class="space-y-2" aria-busy="true">
       <div v-for="row in 2" :key="row" class="animate-pulse h-14 rounded-xl bg-gray-100 dark:bg-gray-800/60"></div>
-      <span class="sr-only">Loading suggestions…</span>
+      <span class="sr-only">{{ uiText('Loading suggestions…') }}</span>
     </div>
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
       dense
-      title="Couldn't load suggestions"
+      :title="uiText('Couldn\'t load suggestions')"
       :message="error"
       @retry="reload"
     />
 
     <template v-else>
       <p v-if="!compact && data.basis === 'capabilities_only' && hasCapabilityItems" class="mb-2 text-xs text-gray-500 dark:text-gray-400" data-testid="portal-suggestions-basis">
-        You haven't talked to this agent yet — these are things it can do.
+        {{ uiText('You haven\'t talked to this agent yet — these are things it can do.') }}
       </p>
       <p v-if="view.state === 'empty'" class="text-sm text-gray-500 dark:text-gray-400" data-testid="portal-suggestions-empty">
-        Nothing to suggest right now.
+        {{ uiText('Nothing to suggest right now.') }}
       </p>
       <!-- Compact (the empty chat): one row per item inside one bordered list,
            so three suggestions cost about one hint card of height and the
@@ -70,7 +70,7 @@
               data-testid="portal-suggestion-dismiss"
               :aria-label="`Dismiss: ${s.title}`"
               @click="dismiss(s)"
-            >Dismiss</BaseButton>
+            >{{ uiText('Dismiss') }}</BaseButton>
           </div>
           <InlineError
             v-if="store.suggestionError && store.suggestionError.key === s.key"
@@ -84,13 +84,14 @@
         Showing {{ items.length }} of {{ data.total }}.
       </p>
       <p v-if="!compact && data.capabilities === 'unavailable'" class="mt-2 text-xs text-gray-500 dark:text-gray-400" data-testid="portal-suggestions-capabilities">
-        Couldn't check what this agent can do right now.
+        {{ uiText('Couldn\'t check what this agent can do right now.') }}
       </p>
     </template>
   </section>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Workspace suggestions (trinity-enterprise#465; requirement §5.39).
  * Platform sessions only — the parent gates the mount on

@@ -16,7 +16,7 @@
           {{ agentName }}<template v-if="editor"> · {{ editor.declared_count }} of {{ editor.cap }} declared</template>
         </p>
       </div>
-      <BaseButton variant="ghost" size="sm" aria-label="Close" @click="close">
+      <BaseButton variant="ghost" size="sm" :aria-label="uiText('Close')" @click="close">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6 6 18" />
         </svg>
@@ -45,7 +45,7 @@
           <span v-if="blocked.message"> · {{ blocked.message }}</span>
         </details>
         <BaseButton variant="secondary" size="sm" :loading="reading" loading-label="Checking…" @click="readEditor">
-          Try again
+          {{ uiText('Try again') }}
         </BaseButton>
       </div>
 
@@ -124,9 +124,9 @@
             <BaseSelect v-model="row.color" :aria-label="`Colour ${i + 1}`">
               <option v-for="c in STATUS_COLORS" :key="c" :value="c">{{ c }}</option>
             </BaseSelect>
-            <BaseInput v-model="row.label" :aria-label="`Label ${i + 1}`" placeholder="Healthy" />
+            <BaseInput v-model="row.label" :aria-label="`Label ${i + 1}`" :placeholder="uiText('Healthy')" />
             <BaseButton variant="ghost" size="sm" :aria-label="`Remove value ${i + 1}`" :disabled="form.values.length <= 1" @click="form.values.splice(i, 1)">
-              Remove
+              {{ uiText('Remove') }}
             </BaseButton>
           </div>
           <BaseButton variant="ghost" size="sm" data-testid="metric-add-value" @click="form.values.push({ value: '', color: 'gray', label: '' })">
@@ -264,7 +264,7 @@
         Saved to template.yaml in the agent. The agent's git sync carries it to the repo.
       </span>
       <div class="ml-auto flex items-center gap-2">
-        <BaseButton variant="secondary" @click="close">Cancel</BaseButton>
+        <BaseButton variant="secondary" @click="close">{{ uiText('Cancel') }}</BaseButton>
         <BaseButton
           v-if="phase === 'ready'"
           :loading="saving"
@@ -279,6 +279,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Declare or edit one metric (trinity-enterprise#1006).
  *

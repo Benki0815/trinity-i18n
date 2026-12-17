@@ -15,10 +15,11 @@
     class="inline-flex shrink-0 items-center text-[10px] font-semibold uppercase tracking-wide leading-none text-gray-500 dark:text-gray-400"
     :title="title"
     data-testid="draft-mark"
-  >Draft</span>
+  >{{ uiText('Draft') }}</span>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   title: { type: String, default: 'Draft — unsent text' },
 })

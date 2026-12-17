@@ -64,18 +64,19 @@
         type="submit"
         class="rounded-lg bg-action-primary-600 hover:bg-action-primary-700 px-2.5 py-1 text-[11px] text-white disabled:opacity-40"
         :disabled="sending || !comment.trim()"
-      >Send</button>
+      >{{ uiText('Send') }}</button>
       <button
         type="button"
         class="rounded-lg px-2.5 py-1 text-[11px] text-gray-500 dark:text-gray-400 hover:underline"
         @click="commentOpen = false"
-      >Close</button>
+      >{{ uiText('Close') }}</button>
     </div>
   </form>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, nextTick, watch } from 'vue'
 import { useClientPortalStore } from '@/stores/clientPortal'
 import {

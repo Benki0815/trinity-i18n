@@ -24,7 +24,7 @@
         (disabled || loading) ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
       ]"
     >
-      <span class="sr-only">Toggle autonomy mode</span>
+      <span class="sr-only">{{ uiText('Toggle autonomy mode') }}</span>
       <span
         class="inline-block transform rounded-full bg-white shadow transition-transform"
         :class="[
@@ -53,6 +53,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * AutonomyToggle - Unified toggle control for agent autonomy mode
  *

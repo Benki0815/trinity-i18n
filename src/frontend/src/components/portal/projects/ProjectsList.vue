@@ -10,11 +10,11 @@
 <template>
   <div class="mx-auto w-full max-w-5xl px-4 sm:px-8 py-6 space-y-4" data-testid="projects-list">
     <header class="flex items-center gap-3">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Projects</h1>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ uiText('Projects') }}</h1>
       <span class="flex-1"></span>
       <template v-if="portal.isPlatformSession">
-        <BaseButton variant="secondary" data-testid="projects-import" @click="importOpen = true">Import</BaseButton>
-        <BaseButton data-testid="projects-new" @click="createOpen = true">New project</BaseButton>
+        <BaseButton variant="secondary" data-testid="projects-import" @click="importOpen = true">{{ uiText('Import') }}</BaseButton>
+        <BaseButton data-testid="projects-new" @click="createOpen = true">{{ uiText('New project') }}</BaseButton>
       </template>
     </header>
 
@@ -60,7 +60,7 @@
           A project gathers the chats and rooms about one piece of work, like a launch or a hire, so any agent on it can pick up where things stand.
         </p>
         <template v-if="portal.isPlatformSession">
-          <BaseButton variant="secondary" class="mt-4" data-testid="projects-empty-create" @click="createOpen = true">New project</BaseButton>
+          <BaseButton variant="secondary" class="mt-4" data-testid="projects-empty-create" @click="createOpen = true">{{ uiText('New project') }}</BaseButton>
           <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">Or open a chat and use the Project button, or import one an agent keeps in its files.</p>
         </template>
         <p v-else class="mt-3 text-xs text-gray-500 dark:text-gray-400">Projects you're invited to appear here.</p>
@@ -81,7 +81,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-semibold text-gray-900 dark:text-gray-100">{{ p.name }}</span>
               <BaseBadge :variant="STATUS_BADGE[p.status] || 'neutral'" dot>{{ statusLabel(p.status) }}</BaseBadge>
-              <BaseBadge v-if="p.guest" variant="info">Guest</BaseBadge>
+              <BaseBadge v-if="p.guest" variant="info">{{ uiText('Guest') }}</BaseBadge>
               <BaseBadge v-else>{{ visibilityLabel(p.visibility) }}</BaseBadge>
               <BaseBadge v-if="p.archived_at" variant="locked">Archived</BaseBadge>
               <BaseBadge v-if="p.health" :variant="HEALTH_BADGE[p.health] || 'neutral'" dot>{{ healthLabel(p.health) }}</BaseBadge>
@@ -108,6 +108,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

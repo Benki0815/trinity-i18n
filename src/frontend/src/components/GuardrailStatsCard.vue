@@ -17,7 +17,7 @@
   <BaseCard flush data-testid="guardrail-stats-card">
     <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-750 flex items-baseline justify-between gap-3">
       <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Guardrails ({{ hours }} h)</h2>
-      <p class="text-[12.5px] text-gray-600 dark:text-gray-400">What the agents' guardrail hooks refused or hid, as reported</p>
+      <p class="text-[12.5px] text-gray-600 dark:text-gray-400">{{ uiText('What the agents\' guardrail hooks refused or hid, as reported') }}</p>
     </div>
 
     <div
@@ -29,13 +29,13 @@
       <div class="h-8 w-20 rounded bg-gray-100 dark:bg-gray-750"></div>
       <div class="h-3 w-2/3 rounded bg-gray-100 dark:bg-gray-750"></div>
       <div class="h-3 w-1/2 rounded bg-gray-100 dark:bg-gray-750"></div>
-      <span class="sr-only">Loading guardrail counts…</span>
+      <span class="sr-only">{{ uiText('Loading guardrail counts…') }}</span>
     </div>
 
     <div v-else-if="view.state === 'failed'" data-testid="guardrail-stats-failed">
       <LoadFailed
         dense
-        title="Couldn't load the guardrail counts"
+        :title="uiText('Couldn\'t load the guardrail counts')"
         message="We can't tell what the guardrails did across the fleet. Check your connection and try again."
         :detail="store.fleetError || ''"
         :retrying="store.fleetLoading"
@@ -47,7 +47,7 @@
       v-else-if="agents.length === 0"
       class="px-4 py-6 text-center text-[12.5px] text-gray-600 dark:text-gray-400"
       data-testid="guardrail-stats-no-agents"
-    >No agents yet. Guardrail events appear here once an agent runs.</p>
+    >{{ uiText('No agents yet. Guardrail events appear here once an agent runs.') }}</p>
 
     <div v-else class="p-4 space-y-3">
       <div v-if="view.stale && !staleDismissed" data-testid="guardrail-stats-stale">
@@ -67,7 +67,7 @@
           </div>
           <div class="text-[12.5px] text-gray-600 dark:text-gray-400">events</div>
         </div>
-        <ul v-if="kinds.length" class="flex flex-wrap gap-2" aria-label="Events by kind">
+        <ul v-if="kinds.length" class="flex flex-wrap gap-2" :aria-label="uiText('Events by kind')">
           <li v-for="k in kinds" :key="k.kind" data-testid="guardrail-stats-kind">
             <BaseBadge :variant="kindVariant(k.kind)" size="sm">{{ k.label }} <span class="tabular-nums">{{ k.count }}</span></BaseBadge>
           </li>
@@ -82,7 +82,7 @@
         v-if="!anyReporting"
         class="text-[12.5px] text-gray-700 dark:text-gray-300"
         data-testid="guardrail-stats-none-reporting"
-      >No agent is reporting guardrail events, so no count can be given. The agents below say why.</p>
+      >{{ uiText('No agent is reporting guardrail events, so no count can be given. The agents below say why.') }}</p>
       <p
         v-else-if="stats.events === 0"
         class="text-[12.5px] text-gray-700 dark:text-gray-300"
@@ -93,7 +93,7 @@
         v-if="rows.length"
         class="max-h-72 overflow-y-auto -mx-4 border-t border-gray-200 dark:border-gray-750 divide-y divide-gray-200 dark:divide-gray-750 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:focus-visible:ring-action-primary-400/40"
         tabindex="0"
-        aria-label="Agents with guardrail events or not reporting"
+        :aria-label="uiText('Agents with guardrail events or not reporting')"
       >
         <li
           v-for="row in rows"
@@ -120,6 +120,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useGuardrailEventsStore, FLEET_WINDOW_HOURS } from '../stores/guardrailEvents'

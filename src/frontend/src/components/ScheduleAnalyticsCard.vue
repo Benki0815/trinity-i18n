@@ -2,7 +2,7 @@
   <div class="schedule-analytics-card mt-3 border-t border-gray-100 dark:border-gray-700 pt-3">
     <div class="flex items-center justify-between mb-3">
       <h4 class="text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wide">
-        Analytics
+        {{ uiText('Analytics') }}
       </h4>
       <div class="flex items-center gap-1">
         <button
@@ -31,7 +31,7 @@
     <div
       v-else-if="!data || data.total_executions === 0"
       class="text-center py-6 text-xs text-gray-500 dark:text-gray-400"
-    >No executions in selected window</div>
+    >{{ uiText('No executions in selected window') }}</div>
 
     <div v-else class="space-y-3">
       <!-- Stat tiles -->
@@ -43,7 +43,7 @@
           </div>
         </div>
         <div class="px-3 py-2 rounded bg-gray-50 dark:bg-gray-800/50">
-          <div class="text-xs text-gray-500 dark:text-gray-400" title="Runs that finished without erroring — completion, not answer quality (ent#206)">Completion</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400" title="Runs that finished without erroring — completion, not answer quality (ent#206)">{{ uiText('Completion') }}</div>
           <div :class="['text-sm font-semibold', successRateColor]">
             {{ successRatePercent }}
           </div>
@@ -55,13 +55,13 @@
           </div>
         </div>
         <div class="px-3 py-2 rounded bg-gray-50 dark:bg-gray-800/50">
-          <div class="text-xs text-gray-500 dark:text-gray-400">Cost</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Cost') }}</div>
           <div class="text-sm font-semibold text-gray-900 dark:text-white">
             {{ formatCostCompact(data.cost.total) }}
           </div>
         </div>
         <div class="px-3 py-2 rounded bg-gray-50 dark:bg-gray-800/50">
-          <div class="text-xs text-gray-500 dark:text-gray-400">Tool calls</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Tool calls') }}</div>
           <div class="text-sm font-semibold text-gray-900 dark:text-white">
             {{ data.tool_calls.total_calls }}
           </div>
@@ -71,7 +71,7 @@
       <!-- Tool top-5 -->
       <div v-if="data.tool_calls.top.length > 0">
         <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">
-          Top tools by total wall time
+          {{ uiText('Top tools by total wall time') }}
         </div>
         <div class="space-y-1">
           <div
@@ -170,6 +170,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch, onMounted } from 'vue'
 import { formatCost, formatCostCompact } from '../composables/useFormatters'
 import api from '../api'

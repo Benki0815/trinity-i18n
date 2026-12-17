@@ -5,7 +5,7 @@
 -->
 <template>
   <BaseCard data-testid="project-rollup">
-    <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Where it stands</h2>
+    <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Where it stands') }}</h2>
     <p class="mt-2 text-sm text-gray-800 dark:text-gray-200">{{ rollupLine(rollup.by_status) }}</p>
     <ul v-if="attention.length" class="mt-3 space-y-1.5">
       <li v-for="line in attention" :key="line.key">
@@ -19,14 +19,15 @@
         <p v-else class="text-sm text-gray-700 dark:text-gray-300" :data-testid="`project-attention-${line.key}`">{{ line.text }}</p>
       </li>
     </ul>
-    <p v-else class="mt-3 text-sm text-gray-600 dark:text-gray-300">Nothing needs attention.</p>
+    <p v-else class="mt-3 text-sm text-gray-600 dark:text-gray-300">{{ uiText('Nothing needs attention.') }}</p>
     <p v-if="rollup.last_activity_at" class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-      Last activity <span :title="absolute(rollup.last_activity_at)">{{ relative(rollup.last_activity_at) }}</span>
+      {{ uiText('Last activity') }} <span :title="absolute(rollup.last_activity_at)">{{ relative(rollup.last_activity_at) }}</span>
     </p>
   </BaseCard>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import BaseCard from '@/components/base/BaseCard.vue'
 import { formatRelativeTime, formatLocalDateTime } from '@/utils/timestamps'

@@ -7,9 +7,9 @@
   -->
   <section :class="embedded ? '' : 'rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden p-6'">
     <template v-if="!embedded">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Git sync</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Git sync') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        Keep this agent's work in its GitHub repository automatically.
+        {{ uiText('Keep this agent\'s work in its GitHub repository automatically.') }}
       </p>
     </template>
 
@@ -114,6 +114,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import { viewState } from '../utils/loadingState'

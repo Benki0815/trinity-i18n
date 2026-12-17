@@ -21,8 +21,8 @@
       </h3>
       <span class="flex-1"></span>
       <template v-if="canWrite">
-        <BaseButton size="sm" variant="secondary" data-testid="context-write" @click="openWrite()">Write a brief</BaseButton>
-        <BaseButton size="sm" variant="ghost" data-testid="context-upload" @click="fileInput?.click()">Upload</BaseButton>
+        <BaseButton size="sm" variant="secondary" data-testid="context-write" @click="openWrite()">{{ uiText('Write a brief') }}</BaseButton>
+        <BaseButton size="sm" variant="ghost" data-testid="context-upload" @click="fileInput?.click()">{{ uiText('Upload') }}</BaseButton>
         <input ref="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" class="hidden" data-testid="context-upload-input" @change="upload" />
       </template>
     </div>
@@ -38,14 +38,14 @@
           <p class="truncate text-gray-900 dark:text-gray-100 hover:underline">{{ c.filename }}</p>
           <p class="text-xs text-gray-500 dark:text-gray-400">{{ humanSize(c.size_bytes) }} · {{ c.created_by }}</p>
         </button>
-        <BaseBadge v-if="c.for_agents" variant="info">For agents</BaseBadge>
+        <BaseBadge v-if="c.for_agents" variant="info">{{ uiText('For agents') }}</BaseBadge>
         <template v-if="canEdit(c)">
           <label class="inline-flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
             <input type="checkbox" :checked="c.for_agents" :disabled="busy === c.id" :data-testid="`context-mark-${c.id}`" @change="mark(c, $event)" />
             Agents on this project get this
           </label>
-          <BaseButton size="sm" variant="ghost" @click="openWrite(c)">Edit</BaseButton>
-          <BaseButton size="sm" variant="ghost" :data-testid="`context-delete-${c.id}`" @click="removing = c">Remove</BaseButton>
+          <BaseButton size="sm" variant="ghost" @click="openWrite(c)">{{ uiText('Edit') }}</BaseButton>
+          <BaseButton size="sm" variant="ghost" :data-testid="`context-delete-${c.id}`" @click="removing = c">{{ uiText('Remove') }}</BaseButton>
         </template>
       </li>
     </ul>
@@ -68,8 +68,8 @@
         </label>
         <InlineError v-if="formError" :message="formError" @dismiss="formError = ''" />
         <div class="flex justify-end gap-2">
-          <BaseButton type="button" variant="ghost" @click="writeOpen = false">Cancel</BaseButton>
-          <BaseButton type="submit" :loading="saving" data-testid="context-save">Save</BaseButton>
+          <BaseButton type="button" variant="ghost" @click="writeOpen = false">{{ uiText('Cancel') }}</BaseButton>
+          <BaseButton type="submit" :loading="saving" data-testid="context-save">{{ uiText('Save') }}</BaseButton>
         </div>
       </form>
     </BaseModal>
@@ -85,7 +85,7 @@
         </p>
         <SkeletonLoader v-if="!shown?.cut" :count="4" height="1.5rem" gap="0.5rem" />
         <pre v-else class="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded bg-gray-50 p-3 text-xs text-gray-800 dark:bg-gray-900 dark:text-gray-200" data-testid="context-preview-text">{{ shown.cut.text }}</pre>
-        <div class="flex justify-end"><BaseButton variant="secondary" @click="previewOpen = false">Close</BaseButton></div>
+        <div class="flex justify-end"><BaseButton variant="secondary" @click="previewOpen = false">{{ uiText('Close') }}</BaseButton></div>
       </div>
     </BaseModal>
     <!-- #4395 review: removing a brief is destructive — confirm and say what it ends. -->
@@ -103,6 +103,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, reactive, ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

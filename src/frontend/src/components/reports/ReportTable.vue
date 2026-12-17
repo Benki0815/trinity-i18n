@@ -37,7 +37,7 @@
           ></td>
         </tr>
         <tr v-if="rows.length === 0">
-          <td :colspan="columns.length || 1" class="py-3 text-gray-400 text-xs">No rows.</td>
+          <td :colspan="columns.length || 1" class="py-3 text-gray-400 text-xs">{{ uiText('No rows.') }}</td>
         </tr>
       </tbody>
     </table>
@@ -57,6 +57,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import { renderInlineMarkdown } from '../../utils/markdown'
 import { cellSource, escapeText } from '../../utils/inlineMarkdown'

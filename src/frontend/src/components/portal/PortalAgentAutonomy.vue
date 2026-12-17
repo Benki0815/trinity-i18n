@@ -1,7 +1,7 @@
 <template>
   <section data-testid="portal-agent-autonomy">
     <div class="flex items-center justify-between gap-2 mb-2">
-      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">What it may do unprompted</h2>
+      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('What it may do unprompted') }}</h2>
       <BaseBadge v-if="page" :variant="page.ceiling_allows_unprompted ? 'success' : 'neutral'" dot
                  data-testid="portal-autonomy-level">{{ page.level }}</BaseBadge>
     </div>
@@ -9,7 +9,7 @@
     <!-- Loading = no data yet for THIS agent (never "fetch in flight"): the
          skeleton reserves the ready footprint so nothing shifts on arrival. -->
     <div v-if="view.state === 'loading'" class="space-y-2" aria-busy="true" data-testid="portal-autonomy-loading">
-      <span class="sr-only">Loading what this agent may do unprompted…</span>
+      <span class="sr-only">{{ uiText('Loading what this agent may do unprompted…') }}</span>
       <div class="h-4 w-1/2 rounded bg-gray-200 dark:bg-gray-800 animate-pulse motion-reduce:animate-none"></div>
       <div class="h-12 rounded bg-gray-200 dark:bg-gray-800 animate-pulse motion-reduce:animate-none"></div>
     </div>
@@ -19,8 +19,7 @@
 
     <p v-else-if="view.state === 'empty'" class="text-[12.5px] text-gray-500 dark:text-gray-400"
        data-testid="portal-autonomy-empty">
-      Nothing yet. Record decisions for a kind of ask and it appears here, with what it would take to run
-      without asking you first.
+      {{ uiText('Nothing yet. Record decisions for a kind of ask and it appears here, with what it would take to run\n      without asking you first.') }}
     </p>
 
     <template v-else>
@@ -130,6 +129,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * ent#641 — the autonomy dial, per kind of ask (Tandem P12).
  *

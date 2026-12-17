@@ -23,7 +23,7 @@
         v-if="notification.type === 'error'"
         type="button"
         class="ml-3 font-medium opacity-70 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-status-danger-500/40 rounded"
-        aria-label="Dismiss notification"
+        :aria-label="uiText('Dismiss notification')"
         @click="dismissNotification"
       >✕</button>
     </div>
@@ -39,7 +39,7 @@
         <input
           v-model="filterName"
           type="text"
-          placeholder="Search agents..."
+          :placeholder="uiText('Search agents...')"
           class="block w-44 rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-action-primary-500 focus:ring-action-primary-500 text-sm py-2 pl-8 pr-3 bg-white dark:bg-gray-700 dark:text-gray-200 border"
         />
       </div>
@@ -70,7 +70,7 @@
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
-        Clear
+        {{ uiText('Clear') }}
       </button>
 
       <!-- Agent count — Y is the FULL fleet count, honest about chassis
@@ -91,12 +91,12 @@
           v-model="agentsStore.sortBy"
           class="block rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-action-primary-500 focus:ring-action-primary-500 text-sm py-2 px-3 bg-white dark:bg-gray-700 dark:text-gray-200 border"
         >
-          <option value="created_desc">Newest First</option>
-          <option value="created_asc">Oldest First</option>
+          <option value="created_desc">{{ uiText('Newest First') }}</option>
+          <option value="created_asc">{{ uiText('Oldest First') }}</option>
           <option value="name_asc">Name (A-Z)</option>
           <option value="name_desc">Name (Z-A)</option>
-          <option value="status">Running First</option>
-          <option value="success_desc">Success Rate</option>
+          <option value="status">{{ uiText('Running First') }}</option>
+          <option value="success_desc">{{ uiText('Success Rate') }}</option>
         </select>
       </div>
     </div>
@@ -115,7 +115,7 @@
           @click="clearSelection"
           class="text-xs text-blue-600 dark:text-blue-400 hover:underline"
         >
-          Clear
+          {{ uiText('Clear') }}
         </button>
       </div>
       <div class="flex items-center space-x-2">
@@ -125,7 +125,7 @@
             @click="showBulkAddTag = !showBulkAddTag"
             class="px-3 py-1.5 bg-status-success-100 dark:bg-status-success-900/50 text-status-success-700 dark:text-status-success-300 rounded text-sm font-medium hover:bg-status-success-200 dark:hover:bg-status-success-900 transition-colors"
           >
-            + Add Tag
+            {{ uiText('+ Add Tag') }}
           </button>
           <div
             v-if="showBulkAddTag"
@@ -136,12 +136,12 @@
                 v-model="bulkTagInput"
                 @keyup.enter="applyBulkTag"
                 type="text"
-                placeholder="Enter tag name..."
+                :placeholder="uiText('Enter tag name...')"
                 class="w-full px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-gray-200 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
             <div v-if="availableTags.length > 0" class="mb-2 max-h-32 overflow-y-auto">
-              <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Or select existing:</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ uiText('Or select existing:') }}</div>
               <div class="flex flex-wrap gap-1">
                 <button
                   v-for="tagInfo in availableTags"
@@ -163,14 +163,14 @@
                 @click="showBulkAddTag = false; bulkTagInput = ''"
                 class="px-3 py-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
               >
-                Cancel
+                {{ uiText('Cancel') }}
               </button>
               <button
                 @click="applyBulkTag"
                 :disabled="!bulkTagInput.trim()"
                 class="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Apply
+                {{ uiText('Apply') }}
               </button>
             </div>
           </div>
@@ -181,14 +181,14 @@
             @click="showBulkRemoveTag = !showBulkRemoveTag"
             class="px-3 py-1.5 bg-status-danger-100 dark:bg-status-danger-900/50 text-status-danger-700 dark:text-status-danger-300 rounded text-sm font-medium hover:bg-status-danger-200 dark:hover:bg-status-danger-900 transition-colors"
           >
-            - Remove Tag
+            {{ uiText('- Remove Tag') }}
           </button>
           <div
             v-if="showBulkRemoveTag"
             class="absolute right-0 top-full mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 z-50 min-w-48"
           >
             <div v-if="commonTagsInSelection.length > 0">
-              <div class="text-xs text-gray-500 dark:text-gray-400 mb-2">Tags in selected agents:</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mb-2">{{ uiText('Tags in selected agents:') }}</div>
               <div class="flex flex-wrap gap-1 mb-2">
                 <button
                   v-for="tag in commonTagsInSelection"
@@ -201,13 +201,13 @@
               </div>
             </div>
             <div v-else class="text-xs text-gray-500 dark:text-gray-400">
-              No tags found on selected agents
+              {{ uiText('No tags found on selected agents') }}
             </div>
             <button
               @click="showBulkRemoveTag = false"
               class="mt-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
             >
-              Close
+              {{ uiText('Close') }}
             </button>
           </div>
         </div>
@@ -260,9 +260,9 @@
         <div class="w-2"></div>
         <div data-col="name">Name</div>
         <div data-col="status">Status</div>
-        <div data-col="controls">Controls</div>
-        <div data-col="success">Success</div>
-        <div data-col="stats">Exec / Sched</div>
+        <div data-col="controls">{{ uiText('Controls') }}</div>
+        <div data-col="success">{{ uiText('Success') }}</div>
+        <div data-col="stats">{{ uiText('Exec / Sched') }}</div>
         <div class="w-4"></div>
         <div class="w-1.5 list-wide:mr-4"></div>
       </div>
@@ -360,7 +360,7 @@
                 class="px-1.5 py-0.5 text-[10px] font-medium bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded flex-shrink-0"
                 :title="'Shared by ' + agent.owner"
               >
-                Shared
+                {{ uiText('Shared') }}
               </span>
             </div>
 
@@ -595,7 +595,7 @@
               class="px-1.5 py-0.5 text-[10px] font-medium bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded flex-shrink-0"
               :title="'Shared by ' + agent.owner"
             >
-              Shared
+              {{ uiText('Shared') }}
             </span>
             <div class="ml-auto flex items-center gap-3">
               <div
@@ -871,6 +871,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { formatCostCompact } from '../composables/useFormatters'
 import { useNotification } from '../composables/useNotification'

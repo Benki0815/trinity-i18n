@@ -15,10 +15,9 @@
     <div class="px-6 py-5">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">Workspace sessions</h3>
+          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ uiText('Workspace sessions') }}</h3>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            How long a client stays signed in to the Workspace. The session renews
-            while they use it, ends after the idle window, and never outlives the cap.
+            {{ uiText('How long a client stays signed in to the Workspace. The session renews\n            while they use it, ends after the idle window, and never outlives the cap.') }}
           </p>
         </div>
         <span
@@ -29,14 +28,14 @@
             : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'"
         >{{ policy.editable ? 'Enterprise' : 'Community' }}</span>
       </div>
-      <div v-if="loading" class="mt-4 text-sm text-gray-500 dark:text-gray-400">Loading…</div>
+      <div v-if="loading" class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</div>
 
       <!-- A failure to LOAD is distinct from a failure to SAVE, and from being
            unentitled. Collapsing them would tell an operator "you can't edit
            this" when the truth is "we couldn't reach the server". -->
       <div v-else-if="loadError" class="mt-4 rounded-md bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 p-4">
         <p class="text-sm text-red-700 dark:text-red-300">{{ loadError }}</p>
-        <button type="button" class="mt-2 text-sm font-medium text-red-700 dark:text-red-300 underline" @click="load">Retry</button>
+        <button type="button" class="mt-2 text-sm font-medium text-red-700 dark:text-red-300 underline" @click="load">{{ uiText('Retry') }}</button>
       </div>
 
       <div v-else-if="policy" class="mt-5 space-y-4">
@@ -81,8 +80,8 @@
             :class="SETTINGS_PRIMARY_BUTTON_CLASS"
             @click="save"
           >{{ saving ? 'Saving…' : 'Save sessions' }}</button>
-          <span v-if="saved" class="text-sm text-green-600 dark:text-green-400">Saved — applied live.</span>
-          <button v-if="dirty" type="button" class="text-sm text-gray-600 dark:text-gray-400 underline" @click="reset">Discard</button>
+          <span v-if="saved" class="text-sm text-green-600 dark:text-green-400">{{ uiText('Saved — applied live.') }}</span>
+          <button v-if="dirty" type="button" class="text-sm text-gray-600 dark:text-gray-400 underline" @click="reset">{{ uiText('Discard') }}</button>
           <span class="text-xs text-gray-400">
             Idle at least {{ policy.min_idle_minutes }} min · cap at most {{ policy.max_absolute_days }} days ·
             revoking a client signs them out immediately regardless.
@@ -121,6 +120,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, onMounted } from 'vue'
 import api from '../../api'
 import { SETTINGS_NUMBER_INPUT_CLASS, SETTINGS_PRIMARY_BUTTON_CLASS } from './fieldStyles'

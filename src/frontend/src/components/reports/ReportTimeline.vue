@@ -6,11 +6,12 @@
       <p class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ ev.label }}</p>
       <p v-if="ev.detail" class="text-xs text-gray-500 dark:text-gray-400">{{ ev.detail }}</p>
     </li>
-    <li v-if="events.length === 0" class="ml-4 text-xs text-gray-400">No events.</li>
+    <li v-if="events.length === 0" class="ml-4 text-xs text-gray-400">{{ uiText('No events.') }}</li>
   </ol>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 
 // Expected payload shape: { events: Array<{ts?, label, detail?}> }

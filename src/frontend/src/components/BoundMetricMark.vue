@@ -18,13 +18,13 @@
         <span
           v-if="selectorText"
           class="min-w-0 break-words font-mono text-gray-500 dark:text-gray-400"
-          title="The series named by dims in dashboard.yaml."
+          :title="uiText('The series named by dims in dashboard.yaml.')"
           data-testid="bound-series"
         >{{ selectorText }}</span>
         <span
           class="text-gray-500 dark:text-gray-400"
           data-testid="bound-not-found"
-        >no recent data</span>
+        >{{ uiText('no recent data') }}</span>
       </div>
       <p
         v-if="hint"
@@ -108,6 +108,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The freshness footer of a `dashboard.yaml` widget bound to a declared metric
  * (ent#479 C7).

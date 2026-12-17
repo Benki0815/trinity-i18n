@@ -1,12 +1,11 @@
 <template>
   <section v-if="store.setsError || store.sets.length" class="mb-6" data-testid="library-skill-sets">
     <h3 class="text-[14px] font-[550] text-gray-900 dark:text-gray-100">
-      Skill sets
+      {{ uiText('Skill sets') }}
       <span class="ml-1 text-[12.5px] font-[400] text-gray-600 dark:text-gray-400 tabular-nums">{{ store.sets.length }}</span>
     </h3>
     <p class="mt-1 text-[12.5px] text-gray-600 dark:text-gray-400">
-      A set assigns a family of library skills in one act and keeps it current — a member added
-      upstream arrives on the next re-inject, one removed upstream is pruned.
+      {{ uiText('A set assigns a family of library skills in one act and keeps it current — a member added\n      upstream arrives on the next re-inject, one removed upstream is pruned.') }}
     </p>
 
     <!-- Couldn't-find-out is not "no sets" (principle 15). -->
@@ -15,7 +14,7 @@
       dense
       class="mt-2"
       data-testid="library-sets-error"
-      title="Skill sets are unavailable"
+      :title="uiText('Skill sets are unavailable')"
       :message="store.setsError"
       @retry="store.loadSets()"
     />
@@ -60,7 +59,7 @@
             class="mt-1 text-[12.5px] text-status-danger-700 dark:text-status-danger-400"
             :data-testid="`library-set-invalid-${set.name}`"
           >
-            Its definition in the source's <span class="font-mono">catalog.yaml</span> is invalid
+            {{ uiText('Its definition in the source\'s') }} <span class="font-mono">catalog.yaml</span> is invalid
             ({{ set.problems.join(', ') }}) — it cannot be assigned until the source is fixed.
           </p>
           <p v-else-if="set.status !== 'ok'" class="mt-1 text-[12.5px] text-status-warning-700 dark:text-status-warning-400">
@@ -68,7 +67,7 @@
             source is fixed.
           </p>
           <p v-if="set.requires?.env?.length" class="mt-1 text-[11px] text-gray-600 dark:text-gray-400">
-            Requires <span class="font-mono">{{ set.requires.env.join(', ') }}</span>
+            {{ uiText('Requires') }} <span class="font-mono">{{ set.requires.env.join(', ') }}</span>
           </p>
 
           <div v-show="isOpen(set.name)" :id="`set-members-${set.name}`" class="mt-2">
@@ -84,19 +83,19 @@
                 <BaseBadge
                   v-else-if="m.shadowed_source"
                   variant="neutral"
-                  title="The copy that runs comes from another source, by library precedence"
-                >from another source</BaseBadge>
+                  :title="uiText('The copy that runs comes from another source, by library precedence')"
+                >{{ uiText('from another source') }}</BaseBadge>
                 <!-- trinity-enterprise#736: the ent#672 badge, the same as the skill's own card. -->
                 <BaseBadge
                   v-if="m.deprecated"
                   variant="warning"
                   :title="DEPRECATED_TITLE"
                   :data-testid="`library-set-member-deprecated-${set.name}-${m.name}`"
-                >deprecated</BaseBadge>
+                >{{ uiText('deprecated') }}</BaseBadge>
               </li>
             </ul>
             <div v-if="set.schedules?.length" class="mt-2 text-[12.5px] text-gray-600 dark:text-gray-400">
-              Suggested schedules — shown, never created:
+              {{ uiText('Suggested schedules — shown, never created:') }}
               <ul class="mt-0.5">
                 <li v-for="sc in set.schedules" :key="sc.name">
                   {{ sc.name }} · <span class="font-mono text-[11px]">{{ sc.cron }}</span>
@@ -115,7 +114,7 @@
               class="min-w-[12rem]"
               :data-testid="`library-set-picker-${set.name}`"
             >
-              <option value="">Choose an agent…</option>
+              <option value="">{{ uiText('Choose an agent…') }}</option>
               <option v-for="a in agentsSorted" :key="a.name" :value="a.name">{{ a.display_label || a.name }}</option>
             </BaseSelect>
             <BaseButton
@@ -125,7 +124,7 @@
               loading-label="Assigning…"
               :data-testid="`library-set-assign-${set.name}`"
               @click="onAssign(set.name)"
-            >Assign set</BaseButton>
+            >{{ uiText('Assign set') }}</BaseButton>
           </div>
 
           <InlineError
@@ -167,6 +166,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Library → Skills: the skill SETS every synced source declares
  * (trinity-enterprise#530). Expandable to members with each member's version;

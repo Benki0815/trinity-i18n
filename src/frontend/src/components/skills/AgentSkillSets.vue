@@ -1,7 +1,7 @@
 <template>
   <section data-testid="agent-skill-sets">
     <h3 class="text-[14px] font-[550] text-gray-900 dark:text-gray-100">
-      Skill sets
+      {{ uiText('Skill sets') }}
       <span class="ml-1 text-[12.5px] font-[400] text-gray-600 dark:text-gray-400 tabular-nums">{{ store.sets.length }}</span>
     </h3>
 
@@ -11,7 +11,7 @@
       dense
       class="mt-2"
       data-testid="sets-error"
-      title="Skill sets are unavailable"
+      :title="uiText('Skill sets are unavailable')"
       :message="store.setsError"
       @retry="store.loadSets()"
     />
@@ -21,7 +21,7 @@
       class="mt-2 text-[12.5px] text-gray-600 dark:text-gray-400"
       data-testid="sets-empty"
     >
-      No sets assigned. A set assigns a whole family of library skills in one act and keeps it current.
+      {{ uiText('No sets assigned. A set assigns a whole family of library skills in one act and keeps it current.') }}
       <template v-if="canManage && store.assignableSets.length"> Pick one below.</template>
     </p>
 
@@ -73,7 +73,7 @@
                   variant="warning"
                   :title="DEPRECATED_TITLE"
                   :data-testid="`set-member-deprecated-${set.name}-${m.name}`"
-                >deprecated</BaseBadge>
+                >{{ uiText('deprecated') }}</BaseBadge>
               </li>
             </ul>
             <!-- Prerequisites are allowed-but-flagged, with the next action. -->
@@ -183,6 +183,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * An agent's skill sets (trinity-enterprise#530) — the honest per-set status
  * (#342) and the assign/unassign writes. Both writes go to the set routes,

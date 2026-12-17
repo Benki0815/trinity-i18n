@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Overview › Now (trinity-enterprise#1317).
  *
@@ -39,7 +40,7 @@ const GLYPH = {
         aria-hidden="true"
       ></span>
       <div class="min-w-0">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Now</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ uiText('Now') }}</p>
         <p v-if="now" class="truncate text-sm font-medium text-gray-900 dark:text-gray-100" data-testid="overview-now-state">
           <button
             v-if="now.executionId"
@@ -68,7 +69,7 @@ const GLYPH = {
             type="button"
             class="rounded text-sm font-medium text-action-primary-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:text-action-primary-400"
             @click="emit('navigate', 'schedules')"
-          >Add a schedule</button>
+          >{{ uiText('Add a schedule') }}</button>
         </template>
         <span v-else class="text-gray-500 dark:text-gray-400">—</span>
       </p>
@@ -84,6 +85,6 @@ const GLYPH = {
       {{ attention }} {{ attention === 1 ? 'item needs' : 'items need' }} attention
     </router-link>
 
-    <BaseButton type="button" variant="primary" data-testid="overview-new-task" @click="emit('new-task')">New task</BaseButton>
+    <BaseButton type="button" variant="primary" data-testid="overview-new-task" @click="emit('new-task')">{{ uiText('New task') }}</BaseButton>
   </BaseCard>
 </template>

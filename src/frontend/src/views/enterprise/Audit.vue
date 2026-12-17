@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Enterprise Audit Log dashboard (#941, v2).
  *
@@ -475,7 +476,7 @@ const detailsJson = computed(() => {
 
         <div class="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
           <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-            Time window
+            {{ uiText('Time window') }}
           </div>
           <div class="text-sm font-medium text-gray-900 dark:text-white mt-1 break-all">
             {{ store.timeWindowLabel }}
@@ -504,7 +505,7 @@ const detailsJson = computed(() => {
           v-if="store.activePreset === 'custom'"
           class="px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-200"
         >
-          Custom
+          {{ uiText('Custom') }}
         </span>
       </div>
 
@@ -523,7 +524,7 @@ const detailsJson = computed(() => {
             {{ heatmapsOpen ? '▾' : '▸' }}
           </button>
           <div class="flex-shrink-0">
-            <h2 class="text-sm font-medium text-gray-700 dark:text-gray-200">Activity</h2>
+            <h2 class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ uiText('Activity') }}</h2>
             <p class="text-[11px] text-gray-500 dark:text-gray-400">
               <template v-if="heatmapTab === 'weekly'">
                 Weekday × hour of day · UTC · honors current filters
@@ -833,13 +834,13 @@ const detailsJson = computed(() => {
             class="px-3 py-1.5 text-sm font-medium rounded bg-blue-600 text-white hover:bg-blue-700"
             @click="applyFilters"
           >
-            Apply
+            {{ uiText('Apply') }}
           </button>
           <button
             class="px-3 py-1.5 text-sm font-medium rounded border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
             @click="resetFilters"
           >
-            Reset
+            {{ uiText('Reset') }}
           </button>
           <div class="flex-1"></div>
           <span class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">
@@ -877,7 +878,7 @@ const detailsJson = computed(() => {
           :class="store.selectedEntry ? 'lg:max-w-3xl' : ''"
         >
           <div v-if="store.loading" class="p-6 text-sm text-gray-500 dark:text-gray-400 text-center">
-            Loading…
+            {{ uiText('Loading…') }}
           </div>
           <div
             v-else-if="!store.entries.length"
@@ -896,7 +897,7 @@ const detailsJson = computed(() => {
                 <th class="px-3 py-2 font-medium">Event</th>
                 <th class="px-3 py-2 font-medium">Actor</th>
                 <th class="px-3 py-2 font-medium">Target</th>
-                <th class="px-3 py-2 font-medium">Source</th>
+                <th class="px-3 py-2 font-medium">{{ uiText('Source') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -1027,7 +1028,7 @@ const detailsJson = computed(() => {
               {{ targetLabel(store.selectedEntry) }}
             </dd>
 
-            <dt class="text-gray-500 dark:text-gray-400">Source</dt>
+            <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Source') }}</dt>
             <dd class="col-span-2 text-gray-900 dark:text-white">
               {{ store.selectedEntry.source }}
               <span
@@ -1039,7 +1040,7 @@ const detailsJson = computed(() => {
             </dd>
 
             <template v-if="store.selectedEntry.request_id">
-              <dt class="text-gray-500 dark:text-gray-400">Request</dt>
+              <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Request') }}</dt>
               <dd class="col-span-2 font-mono text-gray-900 dark:text-white">
                 {{ store.selectedEntry.request_id }}
               </dd>

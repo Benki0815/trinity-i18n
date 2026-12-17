@@ -17,10 +17,9 @@
     <div class="px-6 py-5">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">Autonomy level</h3>
+          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ uiText('Autonomy level') }}</h3>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            How much a companion may do without being asked. This is the ceiling for
-            the whole instance — each seat still earns its own classes underneath it.
+            {{ uiText('How much a companion may do without being asked. This is the ceiling for\n            the whole instance — each seat still earns its own classes underneath it.') }}
           </p>
         </div>
         <BaseBadge v-if="dial" :variant="dial.allows_unprompted ? 'success' : 'neutral'" dot
@@ -30,7 +29,7 @@
       <!-- #1927: gated on "no data yet" (`view.state`), never on the in-flight
            flag — a retry with the dial already on screen must not replace it
            with a spinner. -->
-      <p v-if="view.state === 'loading'" class="mt-4 text-sm text-gray-500 dark:text-gray-400">Loading…</p>
+      <p v-if="view.state === 'loading'" class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</p>
 
       <!-- A failure to LOAD is not a failure to SAVE and not "you may not set
            this". Collapsing them tells an admin the wrong thing to do next. -->
@@ -38,7 +37,7 @@
            class="mt-4 rounded-md border border-status-danger-200 dark:border-status-danger-500/30 bg-status-danger-50 dark:bg-status-danger-500/10 p-4">
         <p class="text-sm text-status-danger-700 dark:text-status-danger-300">{{ loadError }}</p>
         <button type="button" class="mt-2 text-sm font-medium underline text-status-danger-700 dark:text-status-danger-300"
-                @click="load">Retry</button>
+                @click="load">{{ uiText('Retry') }}</button>
       </div>
 
       <div v-else-if="dial" class="mt-5 space-y-3">
@@ -59,8 +58,8 @@
               <span class="font-mono text-[12px] text-gray-900 dark:text-gray-100">{{ lv.level }}</span>
               <!-- The one thing that actually changes behaviour, said on the
                    row rather than inferred from the ordering. -->
-              <BaseBadge v-if="lv.allows_unprompted" variant="success" dot>unprompted possible</BaseBadge>
-              <BaseBadge v-else variant="neutral" dot>always asks first</BaseBadge>
+              <BaseBadge v-if="lv.allows_unprompted" variant="success" dot>{{ uiText('unprompted possible') }}</BaseBadge>
+              <BaseBadge v-else variant="neutral" dot>{{ uiText('always asks first') }}</BaseBadge>
             </span>
             <span class="mt-0.5 block text-sm text-gray-600 dark:text-gray-300">{{ lv.label }}</span>
           </span>
@@ -76,9 +75,9 @@
                   data-testid="autonomy-dial-save" @click="save">
             {{ saving ? 'Saving…' : 'Set level' }}
           </button>
-          <span v-if="saved" class="text-sm text-status-success-600 dark:text-status-success-400">Saved — applied live.</span>
+          <span v-if="saved" class="text-sm text-status-success-600 dark:text-status-success-400">{{ uiText('Saved — applied live.') }}</span>
           <button v-if="dirty" type="button" class="text-sm text-gray-600 dark:text-gray-400 underline"
-                  @click="choice = dial.level">Discard</button>
+                  @click="choice = dial.level">{{ uiText('Discard') }}</button>
         </div>
 
         <!-- Why this control is safe to move in either direction. Without it an
@@ -96,6 +95,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import api from '../../api'
 import BaseBadge from '../base/BaseBadge.vue'

@@ -35,12 +35,13 @@
     </div>
 
     <p class="mt-6 text-[12.5px] text-gray-500 dark:text-gray-400">
-      Governed · Auditable · Your infrastructure
+      {{ uiText('Governed · Auditable · Your infrastructure') }}
     </p>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import FirstRunStepHeader from '../FirstRunStepHeader.vue'
 import FirstRunConstellation from '../FirstRunConstellation.vue'

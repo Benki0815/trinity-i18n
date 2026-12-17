@@ -15,7 +15,7 @@
     raises the stale banner.
   -->
   <SettingsSection
-    title="Recent events"
+    :title="uiText('Recent events')"
     description="What the guardrails refused or hid in the last 24 hours. Events are reported by the agent; Codex and Gemini agents have no guardrail hooks."
   >
     <div data-testid="guardrail-events">
@@ -31,13 +31,13 @@
           <span class="h-3 flex-1 rounded bg-gray-100 dark:bg-gray-750"></span>
           <span class="h-3 w-14 rounded bg-gray-100 dark:bg-gray-750"></span>
         </div>
-        <span class="sr-only">Loading guardrail events…</span>
+        <span class="sr-only">{{ uiText('Loading guardrail events…') }}</span>
       </div>
 
       <div v-else-if="view.state === 'failed'" data-testid="guardrail-events-failed">
         <LoadFailed
           dense
-          title="Couldn't load the guardrail events"
+          :title="uiText('Couldn\'t load the guardrail events')"
           message="We can't tell what the guardrails did on this agent. Check your connection and try again."
           :detail="store.agentError || ''"
           :retrying="store.agentLoading"
@@ -73,7 +73,7 @@
           <ul
             class="max-h-72 overflow-y-auto divide-y divide-gray-200 dark:divide-gray-750 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:focus-visible:ring-action-primary-400/40"
             tabindex="0"
-            aria-label="Recent guardrail events"
+            :aria-label="uiText('Recent guardrail events')"
           >
             <li
               v-for="event in store.events"
@@ -111,6 +111,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useGuardrailEventsStore } from '../../stores/guardrailEvents'
 import { viewState, staleBannerMessage } from '../../utils/loadingState'

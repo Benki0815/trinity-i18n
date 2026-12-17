@@ -25,14 +25,14 @@
         <div v-if="closedMessage" class="mt-4" data-testid="portal-terms-closed">
           <p class="text-sm text-gray-900 dark:text-gray-100">{{ closedMessage }}</p>
           <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
-            Ask the person who invited you to send a new invitation, then sign in again.
+            {{ uiText('Ask the person who invited you to send a new invitation, then sign in again.') }}
           </p>
         </div>
 
         <LoadFailed
           v-else-if="view.state === 'failed'"
           dense
-          title="Couldn't load the terms"
+          :title="uiText('Couldn\'t load the terms')"
           message="The terms could not be read, so they cannot be accepted yet. Try again, or sign out."
           :detail="errorDetail(loadError)"
           :retrying="loading"
@@ -40,7 +40,7 @@
         />
 
         <div v-else-if="view.state === 'loading'" class="mt-4" aria-busy="true" data-testid="portal-terms-loading">
-          <span class="sr-only">Loading the terms…</span>
+          <span class="sr-only">{{ uiText('Loading the terms…') }}</span>
           <div class="h-4 w-32 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-hidden="true"></div>
           <div class="mt-4 h-64 rounded-md bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-hidden="true"></div>
         </div>
@@ -71,7 +71,7 @@
               class="mt-0.5 h-4 w-4 text-action-primary-600 focus:ring-action-primary-500 border-gray-300 dark:border-gray-600 rounded"
               data-testid="portal-terms-agree"
             />
-            <span>I have read these terms and accept them.</span>
+            <span>{{ uiText('I have read these terms and accept them.') }}</span>
           </label>
 
           <div class="mt-4">
@@ -85,7 +85,7 @@
               :loading="accepting"
               loading-label="Accepting…"
               @click="onAccept"
-            >Accept and continue</BaseButton>
+            >{{ uiText('Accept and continue') }}</BaseButton>
           </div>
         </template>
 
@@ -104,6 +104,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import BaseCard from '../base/BaseCard.vue'
 import BaseButton from '../base/BaseButton.vue'

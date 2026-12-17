@@ -16,15 +16,15 @@
   -->
   <BaseModal
     :model-value="modelValue"
-    aria-label="Assign shared skills"
+    :aria-label="uiText('Assign shared skills')"
     panel-class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-y-auto rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800"
     :close-on-backdrop="!dirty"
     @update:model-value="$emit('update:modelValue', $event)"
     @focusin="onFocusIn"
   >
-    <h3 class="text-[18px] font-[650] text-gray-900 dark:text-gray-100">Assign shared skills</h3>
+    <h3 class="text-[18px] font-[650] text-gray-900 dark:text-gray-100">{{ uiText('Assign shared skills') }}</h3>
     <p class="mt-1 text-[12.5px] text-gray-600 dark:text-gray-300">
-      Tick to assign, then save. Assigned skills are copied into the agent now if it is running, or when it next starts.
+      {{ uiText('Tick to assign, then save. Assigned skills are copied into the agent now if it is running, or when it next starts.') }}
     </p>
 
     <SkillFilterBar
@@ -52,7 +52,7 @@
           :title="bulk.select.title"
           data-testid="skill-assign-select-all"
           @click="selectAll"
-        >Select all</BaseButton>
+        >{{ uiText('Select all') }}</BaseButton>
         <!-- The removal verb: never where the dialog opens (data-destructive). -->
         <BaseButton
           ref="deselectAllButton"
@@ -63,7 +63,7 @@
           data-testid="skill-assign-deselect-all"
           data-destructive
           @click="deselectAll"
-        >Deselect all</BaseButton>
+        >{{ uiText('Deselect all') }}</BaseButton>
       </div>
     </div>
 
@@ -109,7 +109,7 @@
                 variant="warning"
                 :title="DEPRECATED_TITLE"
                 :data-testid="`skill-deprecated-picker-${s.name}`"
-              >deprecated</BaseBadge>
+              >{{ uiText('deprecated') }}</BaseBadge>
               <SkillContractChips :skill="s" />
             </div>
             <!-- trinity-enterprise#584: the one empty state. -->
@@ -149,14 +149,14 @@
           data-testid="skill-assign-save"
           @click="onSaveClick"
         >
-          Save assignments
+          {{ uiText('Save assignments') }}
         </BaseButton>
         <BaseButton
           v-if="dirty"
           variant="ghost"
           data-testid="skill-assign-reset"
           @click="resetDraft"
-        >Reset</BaseButton>
+        >{{ uiText('Reset') }}</BaseButton>
       </div>
       <span
         class="min-w-0 flex-1 text-[12.5px] tabular-nums text-gray-600 dark:text-gray-300"
@@ -169,7 +169,7 @@
         class="ml-auto"
         data-testid="skill-assign-close"
         @click="$emit('update:modelValue', false)"
-      >Close</BaseButton>
+      >{{ uiText('Close') }}</BaseButton>
     </div>
     <p
       v-if="notice && notice.text"
@@ -205,6 +205,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import { describeSkill } from '../../utils/skillDescription'
 import BaseBadge from '../base/BaseBadge.vue'

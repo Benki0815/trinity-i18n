@@ -15,7 +15,7 @@
         <a :href="p.providerUrl" target="_blank" rel="noopener noreferrer" :class="LINK_CLASS">
           {{ p.providerLabel }} ↗
         </a>
-        <a :href="p.docsUrl" target="_blank" rel="noopener noreferrer" :class="LINK_CLASS">Docs ↗</a>
+        <a :href="p.docsUrl" target="_blank" rel="noopener noreferrer" :class="LINK_CLASS">{{ uiText('Docs ↗') }}</a>
       </span>
     </div>
     <p class="text-[12.5px] text-gray-600 dark:text-gray-300">{{ p.enables }}</p>
@@ -86,7 +86,7 @@
           :data-testid="`platform-key-${provider}-remove`"
           @click="remove"
         >
-          Remove
+          {{ uiText('Remove') }}
         </BaseButton>
       </div>
     </form>
@@ -103,6 +103,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import { usePlatformKeysStore } from '../../stores/platformKeys'
 import { apiErrorMessage } from '../../utils/apiError'

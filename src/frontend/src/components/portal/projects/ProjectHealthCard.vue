@@ -6,8 +6,8 @@
 <template>
   <BaseCard data-testid="project-health">
     <div class="flex items-center gap-2">
-      <h2 class="flex-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Health</h2>
-      <BaseButton v-if="canSetHealth" size="sm" variant="ghost" data-testid="project-health-update" @click="healthOpen = true">Update</BaseButton>
+      <h2 class="flex-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Health') }}</h2>
+      <BaseButton v-if="canSetHealth" size="sm" variant="ghost" data-testid="project-health-update" @click="healthOpen = true">{{ uiText('Update') }}</BaseButton>
     </div>
     <template v-if="health">
       <BaseBadge class="mt-2" :variant="HEALTH_BADGE[health.state] || 'neutral'" dot>{{ healthLabel(health.state) }}</BaseBadge>
@@ -27,6 +27,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

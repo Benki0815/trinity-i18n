@@ -20,9 +20,9 @@
     <div class="px-6 py-5">
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">Database backups</h3>
+          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ uiText('Database backups') }}</h3>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Trinity copies its own database to a recovery point automatically. Read-only status.
+            {{ uiText('Trinity copies its own database to a recovery point automatically. Read-only status.') }}
           </p>
         </div>
         <BaseBadge v-if="headline" :variant="headline.variant" dot data-testid="backup-status">{{ headline.label }}</BaseBadge>
@@ -31,19 +31,18 @@
       <LoadFailed
         v-if="view.state === 'failed'"
         dense
-        title="Couldn't load backup status"
+        :title="uiText('Couldn\'t load backup status')"
         message="The request for this tab's settings failed, so the state of your backups is unknown."
         :detail="String(error || '')"
         @retry="$emit('retry')"
       />
 
       <p v-else-if="notReported" class="mt-4 text-sm text-gray-600 dark:text-gray-300" data-testid="backup-not-reported">
-        This backend does not report backup status. Update Trinity to see it here.
+        {{ uiText('This backend does not report backup status. Update Trinity to see it here.') }}
       </p>
 
       <p v-else-if="unavailable" class="mt-4 text-sm text-gray-600 dark:text-gray-300" data-testid="backup-unavailable">
-        Backup status is unavailable right now — the server could not read it. This says nothing about
-        whether backups are running; check the backend logs.
+        {{ uiText('Backup status is unavailable right now — the server could not read it. This says nothing about\n        whether backups are running; check the backend logs.') }}
       </p>
 
       <div
@@ -52,7 +51,7 @@
         :aria-busy="awaitingData ? 'true' : null"
         :data-testid="awaitingData ? 'backup-loading' : 'backup-ready'"
       >
-        <span v-if="awaitingData" class="sr-only">Loading backup status…</span>
+        <span v-if="awaitingData" class="sr-only">{{ uiText('Loading backup status…') }}</span>
 
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4" data-testid="backup-facts">
           <div v-for="row in rows" :key="row.key" class="min-w-0" :data-testid="`backup-${row.key}`">
@@ -96,6 +95,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import BaseCard from '../base/BaseCard.vue'
 import BaseBadge from '../base/BaseBadge.vue'

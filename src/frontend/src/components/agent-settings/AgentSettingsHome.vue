@@ -18,12 +18,12 @@
   -->
   <div class="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8" data-testid="agent-settings-home">
     <!-- Rail (lg and up) -->
-    <nav class="hidden lg:block" aria-label="Settings sections">
+    <nav class="hidden lg:block" :aria-label="uiText('Settings sections')">
       <BaseInput
         v-model="query"
         type="search"
-        placeholder="Find a setting"
-        aria-label="Find a setting"
+        :placeholder="uiText('Find a setting')"
+        :aria-label="uiText('Find a setting')"
         class="mb-3"
         data-testid="settings-find"
       />
@@ -54,7 +54,7 @@
         No setting matches “{{ query.trim() }}”. Try a word like timeout, token or folders.
       </p>
       <p class="mt-6 px-3 text-[12.5px] text-gray-600 dark:text-gray-400">
-        Only the sections you can use appear here. A change that needs a restart is listed once, at the top.
+        {{ uiText('Only the sections you can use appear here. A change that needs a restart is listed once, at the top.') }}
       </p>
     </nav>
 
@@ -84,6 +84,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { resolveSettingsSection, filterSections } from '../../utils/agentSettings'

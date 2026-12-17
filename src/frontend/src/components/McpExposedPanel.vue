@@ -1,10 +1,9 @@
 <template>
   <div>
     <template v-if="!embedded">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Expose via MCP</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Expose via MCP') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        Publish this agent as a dedicated MCP tool. When enabled, connected MCP
-        clients get a first-class
+        {{ uiText('Publish this agent as a dedicated MCP tool. When enabled, connected MCP\n        clients get a first-class') }}
         <code class="font-mono text-xs bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded">{{ status.tool_name || 'chat_with_…' }}</code>
         tool — functionally identical to
         <code class="font-mono text-xs bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded">chat_with_agent</code>
@@ -126,7 +125,7 @@
                 <span
                   v-if="!connector.enabled"
                   class="px-1.5 py-0.5 text-xs rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
-                >Disabled</span>
+                >{{ uiText('Disabled') }}</span>
               </div>
               <div class="flex items-center gap-2">
                 <button
@@ -154,7 +153,7 @@
                   @click="revokeKey"
                   :disabled="connectorBusy"
                   class="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-status-danger-600 hover:bg-status-danger-700 disabled:opacity-50"
-                >Revoke</button>
+                >{{ uiText('Revoke') }}</button>
               </div>
             </div>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
@@ -182,7 +181,7 @@
               type="button"
               @click="freshSnippets = []"
               class="text-xs text-gray-500 dark:text-gray-400 hover:underline"
-            >Dismiss</button>
+            >{{ uiText('Dismiss') }}</button>
           </div>
           <div class="space-y-3">
             <div v-for="s in freshSnippets" :key="s.client">
@@ -209,6 +208,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 import api from '../api'

@@ -2,30 +2,28 @@
   <div class="p-6">
     <!-- Header + intro -->
     <div class="mb-4">
-      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-1">Agent Permissions Matrix</h3>
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-1">{{ uiText('Agent Permissions Matrix') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">
-        Fleet-wide view of which agent may call which over the Trinity MCP tools.
-        A check at <span class="font-medium">(caller&nbsp;row, target&nbsp;column)</span>
-        means the row agent may call the column agent — grants are one-directional.
-        Writes go through the same grant/revoke path as each agent's Permissions tab.
+        {{ uiText('Fleet-wide view of which agent may call which over the Trinity MCP tools.\n        A check at') }} <span class="font-medium">(caller&nbsp;row, target&nbsp;column)</span>
+        {{ uiText('means the row agent may call the column agent — grants are one-directional.\n        Writes go through the same grant/revoke path as each agent\'s Permissions tab.') }}
       </p>
     </div>
 
     <!-- Loading -->
     <div v-if="loading" class="text-center py-10">
       <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-action-primary-500 mx-auto"></div>
-      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Loading permissions…</p>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading permissions…') }}</p>
     </div>
 
     <!-- Load error -->
     <div v-else-if="loadError" class="rounded-lg border border-status-danger-200 dark:border-status-danger-800 bg-status-danger-50 dark:bg-status-danger-900/30 p-4 text-sm text-status-danger-700 dark:text-status-danger-300">
       {{ loadError }}
-      <button class="ml-2 underline" @click="reload">Retry</button>
+      <button class="ml-2 underline" @click="reload">{{ uiText('Retry') }}</button>
     </div>
 
     <!-- Empty -->
     <div v-else-if="agents.length === 0" class="text-center py-10 text-sm text-gray-500 dark:text-gray-400">
-      No agents available to display. Create at least two agents to manage cross-agent permissions.
+      {{ uiText('No agents available to display. Create at least two agents to manage cross-agent permissions.') }}
     </div>
 
     <div v-else>
@@ -42,7 +40,7 @@
             v-if="filter"
             @click="filter = ''"
             class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-            aria-label="Clear filter"
+            :aria-label="uiText('Clear filter')"
           >×</button>
         </div>
 
@@ -52,7 +50,7 @@
 
         <span v-if="busy" class="inline-flex items-center gap-1.5 text-xs text-state-autonomous-700 dark:text-state-autonomous-400">
           <span class="animate-spin rounded-full h-3 w-3 border-b-2 border-current"></span>
-          Saving…
+          {{ uiText('Saving…') }}
         </span>
 
         <span v-if="visibleAgents.length !== agents.length" class="text-xs text-gray-400">
@@ -86,7 +84,7 @@
                   :colspan="visibleAgents.length"
                   class="sticky top-0 z-20 bg-gray-50 dark:bg-gray-800 px-2 py-1 text-center font-semibold text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700"
                 >
-                  Target — receives the call →
+                  {{ uiText('Target — receives the call →') }}
                 </th>
               </tr>
               <!-- Column headers -->
@@ -94,8 +92,8 @@
                 <!-- Split corner cell -->
                 <th class="sticky left-0 top-7 z-30 bg-gray-100 dark:bg-gray-800 w-40 min-w-40 h-16 p-0 border-b border-r border-gray-200 dark:border-gray-700">
                   <div class="relative w-full h-full corner-split">
-                    <span class="absolute top-1 right-1 text-xs text-gray-500 dark:text-gray-400">target →</span>
-                    <span class="absolute bottom-1 left-1 text-xs text-gray-500 dark:text-gray-400">caller ↓</span>
+                    <span class="absolute top-1 right-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('target →') }}</span>
+                    <span class="absolute bottom-1 left-1 text-xs text-gray-500 dark:text-gray-400">{{ uiText('caller ↓') }}</span>
                   </div>
                 </th>
                 <th
@@ -166,7 +164,7 @@
           <div class="border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 p-4 sticky top-4">
             <div class="flex items-center justify-between mb-2">
               <h4 class="text-sm font-semibold text-gray-900 dark:text-white">Selected pair</h4>
-              <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" @click="selected = null" aria-label="Close">×</button>
+              <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" @click="selected = null" :aria-label="uiText('Close')">×</button>
             </div>
 
             <!-- Direction sentence -->
@@ -256,6 +254,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import { useAgentsStore } from '@/stores/agents'
 

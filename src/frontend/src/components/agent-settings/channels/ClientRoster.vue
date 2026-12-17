@@ -1,10 +1,10 @@
 <template>
-  <SettingsSection title="Who has talked to it">
+  <SettingsSection :title="uiText('Who has talked to it')">
     <SettingRow label="Client roster" hint="External people who have messaged this agent through a channel. Approve, revoke or block one from the roster." testid="channels-roster">
       <template #value>
         <template v-if="failed">
-          <span class="text-xs text-status-danger-700 dark:text-status-danger-400">Couldn't load the roster</span>
-          <BaseButton size="sm" variant="ghost" @click="load">Retry</BaseButton>
+          <span class="text-xs text-status-danger-700 dark:text-status-danger-400">{{ uiText('Couldn\'t load the roster') }}</span>
+          <BaseButton size="sm" variant="ghost" @click="load">{{ uiText('Retry') }}</BaseButton>
         </template>
         <span v-else-if="loaded" class="text-xs text-gray-600 dark:text-gray-300" data-testid="channels-roster-summary">{{ summary }}</span>
       </template>
@@ -15,7 +15,7 @@
     <ChannelConfigDialog v-if="open" title="Client roster" @close="open = false">
       <!-- trinity-enterprise#21: what each control does, said once above the table. -->
       <p class="mb-3 text-xs text-gray-600 dark:text-gray-300" data-testid="channels-roster-controls-note">
-        <strong>Revoke</strong> removes an approved client's access; <strong>Block</strong> stops a client
+        <strong>{{ uiText('Revoke') }}</strong> removes an approved client's access; <strong>Block</strong> stops a client
         reaching this agent at all, whatever the access policy, with no reply. Their history is kept.
       </p>
       <!-- #1925: a bounded wide table. Horizontal scroll INSIDE the container is the
@@ -30,15 +30,15 @@
               <th
                 class="px-4 py-2 text-right"
                 title="Direct messages received from this client. Counting starts when this feature is deployed."
-              >Messages</th>
+              >{{ uiText('Messages') }}</th>
               <th class="px-4 py-2">Last active</th>
               <!-- Fixed widths for the two columns whose content changes on a
                    row action (badge label, button set, BaseButton's in-flight
                    spinner). Sized for the widest state — Approve in flight +
                    Block — so an auto-layout table never re-balances the other
                    columns mid-action (#4498). -->
-              <th class="px-4 py-2 w-28">Access</th>
-              <th class="px-4 py-2 w-52"><span class="sr-only">Actions</span></th>
+              <th class="px-4 py-2 w-28">{{ uiText('Access') }}</th>
+              <th class="px-4 py-2 w-52"><span class="sr-only">{{ uiText('Actions') }}</span></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -75,7 +75,7 @@
                     variant="secondary"
                     :disabled="busy === clientKey(client)"
                     @click="askControl(client, 'revoke')"
-                  >Revoke</BaseButton>
+                  >{{ uiText('Revoke') }}</BaseButton>
                   <BaseButton
                     v-if="client.access === 'blocked'"
                     size="sm"
@@ -114,6 +114,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import api from '../../../api'
 import { useNotification } from '../../../composables/useNotification'

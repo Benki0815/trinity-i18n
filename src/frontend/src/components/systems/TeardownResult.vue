@@ -30,10 +30,10 @@
             {{ m.name }}
           </span>
           <BaseBadge v-if="m.outcome === 'discarded'" variant="danger">
-            discarded — not recoverable
+            {{ uiText('discarded — not recoverable') }}
           </BaseBadge>
           <BaseBadge v-else variant="success">
-            recoverable
+            {{ uiText('recoverable') }}
           </BaseBadge>
         </li>
       </ul>
@@ -84,7 +84,7 @@
             </span>
           </div>
           <p v-if="m.outcome === 'aborted'" class="mt-1 text-sm text-gray-600 dark:text-gray-300">
-            Not attempted — the teardown stopped at an earlier failure.
+            {{ uiText('Not attempted — the teardown stopped at an earlier failure.') }}
           </p>
           <!-- Reasons are credential-sanitized server-side but not HTML-sanitized:
                plain text only (H-005). -->
@@ -97,7 +97,7 @@
 
     <!-- The view + tag ---------------------------------------------------- -->
     <section v-if="result.system_views?.length">
-      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">System views</h4>
+      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">{{ uiText('System views') }}</h4>
       <ul class="space-y-1.5 text-sm">
         <li
           v-for="v in result.system_views"
@@ -116,7 +116,7 @@
     </section>
 
     <section v-if="warnings.length">
-      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">Notes</h4>
+      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">{{ uiText('Notes') }}</h4>
       <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-300 list-disc list-inside">
         <li v-for="w in warnings" :key="w">{{ w }}</li>
       </ul>
@@ -127,7 +127,7 @@
       v-if="result.recovery"
       class="rounded-lg border border-gray-200 dark:border-gray-750 bg-gray-50 dark:bg-gray-900/40 p-4"
     >
-      <h4 class="text-sm font-semibold text-gray-900 dark:text-white">Recovery</h4>
+      <h4 class="text-sm font-semibold text-gray-900 dark:text-white">{{ uiText('Recovery') }}</h4>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{{ result.recovery }}</p>
     </section>
 
@@ -138,16 +138,17 @@
            result can be on the Library page at the same time. Same reasoning as
            the acknowledgement id. -->
       <BaseButton data-testid="teardown-goto-fleet" @click="$emit('view-fleet')">
-        View the fleet
+        {{ uiText('View the fleet') }}
       </BaseButton>
       <BaseButton variant="secondary" @click="$emit('remove-another')">
-        Remove another system
+        {{ uiText('Remove another system') }}
       </BaseButton>
     </div>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Outcome of a real (non-dry-run) system teardown (trinity-enterprise#454, AC #3).
  *

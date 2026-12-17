@@ -5,9 +5,9 @@
     accounts sign in with a code and have nothing to change here.
   -->
   <BaseCard data-testid="change-password-panel">
-    <h2 class="text-lg font-medium text-gray-900 dark:text-white">Password</h2>
+    <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Password') }}</h2>
     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-      Change the password you sign in with. Every other signed-in session is signed out; this one stays.
+      {{ uiText('Change the password you sign in with. Every other signed-in session is signed out; this one stays.') }}
     </p>
 
     <form class="mt-4 max-w-md space-y-3" @submit.prevent="submit">
@@ -49,9 +49,9 @@
           data-testid="revoke-api-keys"
         />
         <span>
-          Also revoke the MCP API keys I created.
+          {{ uiText('Also revoke the MCP API keys I created.') }}
           <span class="block text-gray-500 dark:text-gray-400">
-            Keys are not signed out by a password change. Your agents' own keys are not affected.
+            {{ uiText('Keys are not signed out by a password change. Your agents\' own keys are not affected.') }}
           </span>
         </span>
       </label>
@@ -66,10 +66,10 @@
           loading-label="Changing…"
           data-testid="change-password-submit"
         >
-          Change password
+          {{ uiText('Change password') }}
         </BaseButton>
         <span v-if="done" class="text-sm text-status-success-700 dark:text-status-success-400" data-testid="change-password-done">
-          Password changed.
+          {{ uiText('Password changed.') }}
         </span>
       </div>
 
@@ -87,14 +87,14 @@
       >
         {{ done.api_keys_active }} API {{ done.api_keys_active === 1 ? 'key' : 'keys' }} you created still
         {{ done.api_keys_active === 1 ? 'works' : 'work' }} — a password change does not sign keys out. Review them in
-        <router-link to="/settings?tab=mcp-keys" class="underline">Settings → MCP Keys</router-link>.
+        <router-link to="/settings?tab=mcp-keys" class="underline">{{ uiText('Settings → MCP Keys') }}</router-link>.
       </p>
       <p
         v-if="done && !done.other_sessions_signed_out"
         class="text-sm text-status-warning-700 dark:text-status-warning-400"
         data-testid="sessions-not-signed-out"
       >
-        Your other sessions are still signed in: the session store was unavailable, so the sign-out was not recorded. Once it is back, change the password again to sign them out.
+        {{ uiText('Your other sessions are still signed in: the session store was unavailable, so the sign-out was not recorded. Once it is back, change the password again to sign them out.') }}
       </p>
       <p
         v-if="done && done.admin_env_stale"
@@ -102,15 +102,14 @@
         data-testid="env-stale"
       >
         <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">ADMIN_PASSWORD</code>
-        in <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">.env</code> still holds the old
-        password. A restart keeps your new one, but update the file so the MCP server's password sign-in and scripts
-        that read it keep working.
+        in <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">.env</code> {{ uiText('still holds the old\n        password. A restart keeps your new one, but update the file so the MCP server\'s password sign-in and scripts\n        that read it keep working.') }}
       </p>
     </form>
   </BaseCard>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, reactive, ref } from 'vue'
 import BaseButton from '../base/BaseButton.vue'
 import BaseCard from '../base/BaseCard.vue'

@@ -11,15 +11,14 @@
   -->
   <div>
     <div class="flex items-center justify-between mb-2">
-      <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Exposed skills</h4>
+      <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Exposed skills') }}</h4>
       <label class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300 cursor-pointer">
         <input type="checkbox" v-model="exposeAll" @change="saveAllowList" :disabled="busy" />
-        Expose all
+        {{ uiText('Expose all') }}
       </label>
     </div>
     <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">
-      Choose which skills shared consumers can call as tools. Approval-gated skills still
-      require operator sign-off; non-invocable skills can never be exposed.
+      {{ uiText('Choose which skills shared consumers can call as tools. Approval-gated skills still\n      require operator sign-off; non-invocable skills can never be exposed.') }}
     </p>
 
     <!-- Playbooks need a running agent -->
@@ -27,9 +26,9 @@
 
     <!-- Empty state: guidance, not a blank panel -->
     <div v-else-if="playbooks.length === 0" class="rounded-lg border border-dashed border-gray-300 dark:border-gray-700 px-3 py-4 text-center">
-      <p class="text-xs font-medium text-gray-700 dark:text-gray-300">No skills to expose</p>
+      <p class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('No skills to expose') }}</p>
       <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-        This agent has no skills under
+        {{ uiText('This agent has no skills under') }}
         <code class="font-mono text-xs bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded">.claude/skills/</code>.
       </p>
     </div>
@@ -65,13 +64,13 @@
             <span
               v-if="pb.automation === 'gated'"
               class="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-state-autonomous-100 dark:bg-state-autonomous-900/40 text-state-autonomous-800 dark:text-state-autonomous-200"
-              title="Runs require operator approval"
-            >approval-gated</span>
+              :title="uiText('Runs require operator approval')"
+            >{{ uiText('approval-gated') }}</span>
             <span
               v-if="!pb.user_invocable"
               class="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
-              title="Marked user-invocable: false in its SKILL.md — cannot be exposed"
-            >not invocable</span>
+              :title="uiText('Marked user-invocable: false in its SKILL.md — cannot be exposed')"
+            >{{ uiText('not invocable') }}</span>
           </div>
           <p
             class="text-xs text-gray-500 dark:text-gray-400 truncate"
@@ -88,6 +87,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, onMounted, watch } from 'vue'
 import api from '../api'
 import { describeSkill } from '../utils/skillDescription'

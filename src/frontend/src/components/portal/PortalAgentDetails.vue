@@ -82,8 +82,8 @@
          you can open, it just stopped being the one the agent reaches you
          in. -->
     <section>
-      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">Your chats</h2>
-      <p v-if="!chats.length" class="text-sm text-gray-400">No conversations yet.</p>
+      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">{{ uiText('Your chats') }}</h2>
+      <p v-if="!chats.length" class="text-sm text-gray-400">{{ uiText('No conversations yet.') }}</p>
       <ul v-else class="divide-y divide-gray-100 dark:divide-gray-800">
         <li v-for="c in chats" :key="c.id || c.session_id">
           <button
@@ -117,7 +117,7 @@
          line (a prompt is not a capability missing one). One heading, two
          arms, so the section never changes shape between them. -->
     <section>
-      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2"><template v-if="capabilityView.tier === 'use_cases'">What you can ask</template><template v-else>What it can do</template></h2>
+      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2"><template v-if="capabilityView.tier === 'use_cases'">{{ uiText('What you can ask') }}</template><template v-else>{{ uiText('What it can do') }}</template></h2>
       <!-- #2597: the failure arm comes FIRST, because the empty arm below it
            is a positive claim ("hasn't published anything") that a failed
            fetch supplies no evidence for. `LoadFailed` is the "failed" member
@@ -158,7 +158,7 @@
          surfaces' raw JSON viewer. Carried over verbatim — that split is a
          disclosure decision, not a style one. -->
     <section>
-      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">Reports</h2>
+      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2">{{ uiText('Reports') }}</h2>
       <div v-if="!reportsLoaded && !reportsError" class="space-y-2" aria-busy="true">
         <div v-for="row in 2" :key="row" class="animate-pulse h-12 rounded-xl bg-gray-100 dark:bg-gray-800/60"></div>
         <span class="sr-only">Loading this agent's reports…</span>
@@ -222,6 +222,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Agent details (ent#523) — the half of the retired agent page that answers
  * "what has this agent got": your chats with it, what it can do, what it has

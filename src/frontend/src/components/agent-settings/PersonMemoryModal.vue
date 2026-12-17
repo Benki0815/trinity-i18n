@@ -21,19 +21,19 @@
           <h2 class="truncate text-lg font-semibold text-gray-900 dark:text-gray-100">{{ email }}</h2>
           <p class="text-[12.5px] text-gray-600 dark:text-gray-400">{{ subtitle }}</p>
         </div>
-        <BaseButton variant="ghost" size="sm" data-testid="person-memory-close" @click="close">Close</BaseButton>
+        <BaseButton variant="ghost" size="sm" data-testid="person-memory-close" @click="close">{{ uiText('Close') }}</BaseButton>
       </header>
 
       <div class="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 py-4">
         <div v-if="personView.state === 'loading'" aria-busy="true">
           <SkeletonLoader variant="rows" :count="5" height="44px" gap="10px" />
-          <span class="sr-only">Loading what this agent remembers about this person…</span>
+          <span class="sr-only">{{ uiText('Loading what this agent remembers about this person…') }}</span>
         </div>
 
         <LoadFailed
           v-else-if="personView.state === 'failed'"
           dense
-          title="Couldn't load this person's memory"
+          :title="uiText('Couldn\'t load this person\'s memory')"
           :message="store.personError"
           @retry="store.openPerson(email)"
         />
@@ -41,27 +41,27 @@
         <template v-else>
           <!-- Notes -->
           <section aria-labelledby="pm-notes" data-testid="person-memory-notes">
-            <h3 id="pm-notes" class="text-sm font-semibold text-gray-900 dark:text-gray-100">Notes</h3>
-            <p class="mb-2 text-[12.5px] text-gray-600 dark:text-gray-400">What the agent wrote down about them.</p>
+            <h3 id="pm-notes" class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Notes') }}</h3>
+            <p class="mb-2 text-[12.5px] text-gray-600 dark:text-gray-400">{{ uiText('What the agent wrote down about them.') }}</p>
             <p v-if="person.notes" class="max-h-48 overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-900 dark:border-gray-750 dark:text-gray-100">{{ person.notes }}</p>
-            <p v-else class="text-[12.5px] text-gray-600 dark:text-gray-400">No notes.</p>
+            <p v-else class="text-[12.5px] text-gray-600 dark:text-gray-400">{{ uiText('No notes.') }}</p>
           </section>
 
           <!-- Summary -->
           <section aria-labelledby="pm-summary" data-testid="person-memory-summary">
-            <h3 id="pm-summary" class="text-sm font-semibold text-gray-900 dark:text-gray-100">Summary</h3>
+            <h3 id="pm-summary" class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Summary') }}</h3>
             <p class="mb-2 text-[12.5px] text-gray-600 dark:text-gray-400">
-              Rebuilt from the latest messages every few turns, so an undone summary can come back while that conversation is recent.
+              {{ uiText('Rebuilt from the latest messages every few turns, so an undone summary can come back while that conversation is recent.') }}
             </p>
             <p v-if="person.summary" class="max-h-48 overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-900 dark:border-gray-750 dark:text-gray-100">{{ person.summary }}</p>
-            <p v-else class="text-[12.5px] text-gray-600 dark:text-gray-400">No summary.</p>
+            <p v-else class="text-[12.5px] text-gray-600 dark:text-gray-400">{{ uiText('No summary.') }}</p>
           </section>
 
           <!-- History -->
           <section aria-labelledby="pm-history" data-testid="person-memory-history">
-            <h3 id="pm-history" class="text-sm font-semibold text-gray-900 dark:text-gray-100">History</h3>
+            <h3 id="pm-history" class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ uiText('History') }}</h3>
             <p class="mb-2 text-[12.5px] text-gray-600 dark:text-gray-400 tabular-nums">
-              Every change to the notes and the summary, newest first. Undo the latest change of each.
+              {{ uiText('Every change to the notes and the summary, newest first. Undo the latest change of each.') }}
               <template v-if="store.writes.length"> · {{ store.writes.length }} shown</template>
             </p>
             <InlineError
@@ -99,7 +99,7 @@
                     :disabled="Boolean(store.undoing) && store.undoing !== w.id"
                     data-testid="person-memory-undo"
                     @click="askUndo(w)"
-                  >Undo</BaseButton>
+                  >{{ uiText('Undo') }}</BaseButton>
                 </div>
                 <p
                   class="mt-1 whitespace-pre-wrap break-words text-[12.5px]"
@@ -178,7 +178,7 @@
                           :aria-expanded="String(Boolean(open[f.id]))"
                           data-testid="person-memory-fact-history"
                           @click="toggleLineage(f.id)"
-                        >History</BaseButton>
+                        >{{ uiText('History') }}</BaseButton>
                         <BaseButton
                           size="sm"
                           variant="ghost"
@@ -193,7 +193,7 @@
                         <p v-if="lineageOf(f.id).state === 'loading'" class="text-[12.5px] text-gray-600 dark:text-gray-400">Loading this fact's history…</p>
                         <p v-else-if="lineageOf(f.id).state === 'failed'" class="text-[12.5px] text-gray-600 dark:text-gray-400">
                           Couldn't load this fact's history.
-                          <button type="button" class="underline" @click="store.loadLineage(f.id)">Try again</button>
+                          <button type="button" class="underline" @click="store.loadLineage(f.id)">{{ uiText('Try again') }}</button>
                         </p>
                         <p v-else-if="!lineageOf(f.id).events.length" class="text-[12.5px] text-gray-600 dark:text-gray-400">Nothing recorded for this fact.</p>
                         <ol v-else class="space-y-1">
@@ -241,6 +241,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { usePersonMemoryStore } from '../../stores/personMemory'
 import { viewState } from '../../utils/loadingState'

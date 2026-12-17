@@ -13,7 +13,7 @@
     <div class="flex items-center gap-2">
       <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Files &amp; reports</h2>
       <span class="flex-1"></span>
-      <BaseButton v-if="canContribute && !archived" size="sm" variant="secondary" data-testid="project-add-item" @click="openPicker">Add from…</BaseButton>
+      <BaseButton v-if="canContribute && !archived" size="sm" variant="secondary" data-testid="project-add-item" @click="openPicker">{{ uiText('Add from…') }}</BaseButton>
     </div>
     <!-- trinity-enterprise#1132: the withheld control, said where it would be. -->
     <p v-if="withheld" class="text-xs text-gray-600 dark:text-gray-300" data-testid="project-material-withheld">{{ withheld }}</p>
@@ -40,42 +40,42 @@
     </p>
 
     <section v-if="files.length">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Files · <span class="tabular-nums">{{ files.length }}</span></h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Files ·') }} <span class="tabular-nums">{{ files.length }}</span></h3>
       <ul class="mt-1.5 divide-y divide-gray-100 dark:divide-gray-750 rounded-lg border border-gray-200 dark:border-gray-750 bg-white dark:bg-gray-800">
         <li v-for="f in files" :key="f.id" class="flex items-center gap-3 px-3 py-2 text-sm">
           <div class="min-w-0 flex-1">
             <p class="truncate text-gray-900 dark:text-gray-100">{{ f.filename }}</p>
             <p class="text-xs text-gray-500 dark:text-gray-400">{{ f.agent_name }} · {{ humanSize(f.size_bytes) }} · link expires {{ formatRelativeTime(f.expires_at) }}</p>
           </div>
-          <BaseBadge v-if="!guest && f.audience === 'guests'" variant="info">Shared with guests</BaseBadge>
+          <BaseBadge v-if="!guest && f.audience === 'guests'" variant="info">{{ uiText('Shared with guests') }}</BaseBadge>
           <!-- trinity-enterprise#1193: the context mark on a linked file. -->
           <label v-if="!guest && canMarkFile(f)" class="inline-flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
             <input type="checkbox" :checked="f.for_agents" :data-testid="`file-mark-${f.id}`" @change="markFile(f, $event)" />
-            For agents
+            {{ uiText('For agents') }}
           </label>
-          <BaseBadge v-else-if="!guest && f.for_agents" variant="info">For agents</BaseBadge>
-          <a :href="f.download_url" class="text-sm text-action-primary-600 dark:text-action-primary-400 hover:underline" :aria-label="`Download ${f.filename}`">Download</a>
+          <BaseBadge v-else-if="!guest && f.for_agents" variant="info">{{ uiText('For agents') }}</BaseBadge>
+          <a :href="f.download_url" class="text-sm text-action-primary-600 dark:text-action-primary-400 hover:underline" :aria-label="`Download ${f.filename}`">{{ uiText('Download') }}</a>
           <ItemMenu v-if="!guest" :item="f" kind="file" :can-share="canShare" :can-remove="canRemove(f)" @share="toggleGuests('file', f)" @remove="remove('file', f)" />
         </li>
       </ul>
     </section>
 
     <section v-if="reports.length">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Reports · <span class="tabular-nums">{{ reports.length }}</span></h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Reports ·') }} <span class="tabular-nums">{{ reports.length }}</span></h3>
       <ul class="mt-1.5 divide-y divide-gray-100 dark:divide-gray-750 rounded-lg border border-gray-200 dark:border-gray-750 bg-white dark:bg-gray-800">
         <li v-for="r in reports" :key="r.id" class="flex items-center gap-3 px-3 py-2 text-sm">
           <button type="button" class="min-w-0 flex-1 text-left" @click="openReport(r)">
             <p class="truncate text-gray-900 dark:text-gray-100 hover:underline">{{ r.title || 'Untitled report' }}</p>
             <p class="text-xs text-gray-500 dark:text-gray-400">{{ r.agent_name }} · <span :title="formatLocalDateTime(r.created_at)">{{ formatRelativeTime(r.created_at) }}</span></p>
           </button>
-          <BaseBadge v-if="!guest && r.audience === 'guests'" variant="info">Shared with guests</BaseBadge>
+          <BaseBadge v-if="!guest && r.audience === 'guests'" variant="info">{{ uiText('Shared with guests') }}</BaseBadge>
           <ItemMenu v-if="!guest" :item="r" kind="report" :can-share="canShare" :can-remove="canRemove(r)" @share="toggleGuests('report', r)" @remove="remove('report', r)" />
         </li>
       </ul>
     </section>
 
     <section v-if="decisions.length">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Decisions · <span class="tabular-nums">{{ decisions.length }}</span></h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Decisions ·') }} <span class="tabular-nums">{{ decisions.length }}</span></h3>
       <ul class="mt-1.5 space-y-2">
         <li v-for="d in decisions" :key="d.id" class="rounded-lg border border-gray-200 dark:border-gray-750 bg-white dark:bg-gray-800 px-3 py-2 text-sm">
           <div class="flex items-center gap-2">
@@ -97,7 +97,7 @@
         <h2 id="add-item-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add to the project</h2>
         <p class="text-sm text-gray-600 dark:text-gray-300">Everyone who can see this project can open what you add, including a file's download link.</p>
         <BaseSelect id="add-item-agent" v-model="pickerAgent" label="From agent">
-          <option value="" disabled>Choose an agent…</option>
+          <option value="" disabled>{{ uiText('Choose an agent…') }}</option>
           <option v-for="a in agents" :key="a" :value="a">{{ a }}</option>
         </BaseSelect>
         <SkeletonLoader v-if="pickerAgent && !mine" :count="3" height="2.25rem" gap="0.5rem" />
@@ -107,12 +107,12 @@
             <li v-for="it in pickable" :key="`${it.kind}:${it.id}`" class="flex items-center gap-3 py-2 text-sm">
               <BaseBadge>{{ it.kind }}</BaseBadge>
               <span class="min-w-0 flex-1 truncate text-gray-900 dark:text-gray-100">{{ it.label }}</span>
-              <BaseButton size="sm" variant="secondary" :loading="adding === it.id" @click="add(it)">Add</BaseButton>
+              <BaseButton size="sm" variant="secondary" :loading="adding === it.id" @click="add(it)">{{ uiText('Add') }}</BaseButton>
             </li>
           </ul>
         </template>
         <InlineError v-if="pickerError" :message="pickerError" @dismiss="pickerError = ''" />
-        <div class="flex justify-end"><BaseButton variant="secondary" @click="pickerOpen = false">Done</BaseButton></div>
+        <div class="flex justify-end"><BaseButton variant="secondary" @click="pickerOpen = false">{{ uiText('Done') }}</BaseButton></div>
       </div>
     </BaseModal>
 
@@ -128,6 +128,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, defineComponent, h, ref, watch } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

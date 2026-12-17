@@ -28,7 +28,7 @@
        each is as wide as its own content asks before either gives anything
        up — the first is the wider one (`Alt+Shift+↑↓` against `Ctrl+J`), and
        an even split would shorten its labels with room to spare beside it. -->
-  <section v-else class="shrink-0 p-2" aria-label="Keyboard shortcut tips" data-testid="ws-key-tips">
+  <section v-else class="shrink-0 p-2" :aria-label="uiText('Keyboard shortcut tips')" data-testid="ws-key-tips">
     <BaseCard flush class="flex items-center gap-1.5 pl-2 pr-1 py-1.5">
       <ul class="flex-1 min-w-0 grid grid-flow-col grid-rows-2 grid-cols-[auto_auto] gap-x-2.5 gap-y-1">
         <li
@@ -46,8 +46,8 @@
         <button
           type="button"
           :class="TIP_BTN"
-          title="Hide"
-          aria-label="Hide shortcut tips"
+          :title="uiText('Hide')"
+          :aria-label="uiText('Hide shortcut tips')"
           data-testid="ws-key-tips-close"
           @click="$emit('dismiss')"
         >
@@ -70,6 +70,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Every chord printed here is read from the one key map (`keyTipRows`,
  * `keyHint`), so nothing in this file can name a key of its own. Closing the

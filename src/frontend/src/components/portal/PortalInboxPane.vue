@@ -49,7 +49,7 @@
         @click="$emit('back')"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
-        Back
+        {{ uiText('Back') }}
       </BaseButton>
       <h2
         :id="headingId"
@@ -95,7 +95,7 @@
         >Mark read</BaseButton>
         <!-- #3714: an ask goes through the card's own `open-thread` path, which
              also opens a chat the sidebar has not loaded (#3140). -->
-        <BaseButton v-if="item.type === 'thread' || item.type === 'room' || askThread" variant="primary" size="sm" class="max-sm:min-h-11" data-testid="inbox-pane-open" @click="askThread ? $emit('open-thread', askThread) : $emit('open-chat', target)">Open in chat</BaseButton>
+        <BaseButton v-if="item.type === 'thread' || item.type === 'room' || askThread" variant="primary" size="sm" class="max-sm:min-h-11" data-testid="inbox-pane-open" @click="askThread ? $emit('open-thread', askThread) : $emit('open-chat', target)">{{ uiText('Open in chat') }}</BaseButton>
         <!-- Esc is handled on the WRAPPER: focus stays on the More button
              when it opens the menu, so a handler on the menu never ran and
              Esc reached the Inbox's own Esc — Back (round 3). -->
@@ -210,7 +210,7 @@
       <template v-else>
         <div v-if="view.state === 'loading'" class="space-y-3" aria-busy="true" data-testid="inbox-pane-loading">
           <div v-for="i in 3" :key="i" class="animate-pulse motion-reduce:animate-none h-12 rounded-lg bg-gray-100 dark:bg-gray-800/60"></div>
-          <span class="sr-only">Loading this conversation…</span>
+          <span class="sr-only">{{ uiText('Loading this conversation…') }}</span>
         </div>
         <LoadFailed
           v-else-if="view.state === 'failed'"
@@ -228,7 +228,7 @@
             data-testid="inbox-pane-earlier"
           >
             {{ windowed.earlier }} earlier {{ windowed.earlier === 1 ? 'arrival' : 'arrivals' }} —
-            <button type="button" class="text-action-primary-600 dark:text-action-primary-400 hover:underline" @click="$emit('open-chat', target)">Open in chat</button>
+            <button type="button" class="text-action-primary-600 dark:text-action-primary-400 hover:underline" @click="$emit('open-chat', target)">{{ uiText('Open in chat') }}</button>
           </p>
           <!-- §3g A13: one header per RUN of one sender (paneRuns), in the
                chat's own bubbles — the user's accent bubble, the agent's avatar
@@ -289,7 +289,7 @@
           >Nothing new in this chat. Open it to see the whole conversation.</p>
 
           <section v-if="deliverables.length" class="mt-4" aria-label="Deliverables in this chat">
-            <h3 class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Delivered here</h3>
+            <h3 class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Delivered here') }}</h3>
             <BaseCard
               v-for="d in deliverables"
               :key="d.id"
@@ -323,6 +323,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import { BUBBLE_WRAP_CLASS } from './portalBubble'

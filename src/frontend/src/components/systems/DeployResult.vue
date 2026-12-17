@@ -28,8 +28,7 @@
         {{ warnings.length }} thing{{ warnings.length === 1 ? '' : 's' }} needing attention
       </h4>
       <p class="mt-1 text-xs text-status-warning-800 dark:text-status-warning-200">
-        Configuration applied after the agents were created is best-effort — these did not
-        stop the deployment, but they did not take effect either.
+        {{ uiText('Configuration applied after the agents were created is best-effort — these did not\n        stop the deployment, but they did not take effect either.') }}
       </p>
       <ul class="mt-2 space-y-1">
         <li
@@ -99,7 +98,7 @@
         v-if="result.prompt_updated"
         class="rounded bg-status-warning-100 dark:bg-status-warning-900/40 px-2 py-1 text-status-warning-800 dark:text-status-warning-200"
       >
-        platform-wide prompt replaced
+        {{ uiText('platform-wide prompt replaced') }}
       </span>
     </section>
 
@@ -108,7 +107,7 @@
       v-if="created.length"
       class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4"
     >
-      <h4 class="font-semibold text-gray-900 dark:text-white">What next</h4>
+      <h4 class="font-semibold text-gray-900 dark:text-white">{{ uiText('What next') }}</h4>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
         <template v-if="viewCreated">
           A system view was created for this fleet.
@@ -152,6 +151,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Outcome of a real (non-dry-run) manifest deploy (trinity-enterprise#126, AC #3/#5).
  *

@@ -316,7 +316,7 @@
                 <thead class="sticky top-0 bg-gray-100 dark:bg-gray-750">
                   <tr class="font-mono text-[11px] uppercase tracking-wide text-gray-600 dark:text-gray-300">
                     <th class="px-3 py-1.5 font-normal">Mandate</th>
-                    <th class="px-3 py-1.5 font-normal">Created</th>
+                    <th class="px-3 py-1.5 font-normal">{{ uiText('Created') }}</th>
                     <th class="px-3 py-1.5 font-normal">Revoked</th>
                   </tr>
                 </thead>
@@ -352,6 +352,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, nextTick, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '../api'

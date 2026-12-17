@@ -16,7 +16,7 @@
     <div class="flex items-center justify-between gap-3">
       <div>
         <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white">
-          Declared Metrics
+          {{ uiText('Declared Metrics') }}
         </h3>
         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
           {{ canManage ? 'Saved in' : 'From' }} <code class="rounded bg-gray-100 px-1 py-0.5 dark:bg-gray-700">template.yaml</code>
@@ -71,7 +71,7 @@
       data-testid="declared-metrics-saved"
     >
       <span class="min-w-0 flex-1">{{ savedNote }}</span>
-      <BaseButton variant="ghost" size="sm" aria-label="Dismiss" @click="savedNote = ''">Dismiss</BaseButton>
+      <BaseButton variant="ghost" size="sm" :aria-label="uiText('Dismiss')" @click="savedNote = ''">{{ uiText('Dismiss') }}</BaseButton>
     </div>
 
     <!-- First load: a skeleton with the tiles' own footprint (p4, p12) — a
@@ -118,7 +118,7 @@
       >+ Declare a metric</BaseButton>
       <p v-else class="mt-3 text-sm text-gray-600 dark:text-gray-300">Ask the agent's owner to declare one.</p>
       <p class="mt-3 text-xs text-gray-600 dark:text-gray-300">
-        Prefer editing files? Add a <code class="rounded bg-gray-100 px-1 py-0.5 dark:bg-gray-700">metrics:</code>
+        Prefer editing files? Add a <code class="rounded bg-gray-100 px-1 py-0.5 dark:bg-gray-700">{{ uiText('metrics:') }}</code>
         block to template.yaml. Both ways write the same definition.
       </p>
     </div>
@@ -266,7 +266,7 @@
             class="mt-3 flex gap-2 border-t border-gray-100 pt-2 dark:border-gray-750"
             data-testid="metric-tile-actions"
           >
-            <BaseButton variant="ghost" size="sm" :aria-label="`Edit ${metric.label || metric.name}`" data-testid="metric-edit" @click="openEdit(metric)">Edit</BaseButton>
+            <BaseButton variant="ghost" size="sm" :aria-label="`Edit ${metric.label || metric.name}`" data-testid="metric-edit" @click="openEdit(metric)">{{ uiText('Edit') }}</BaseButton>
             <BaseButton variant="ghost" size="sm" :aria-label="`Retire ${metric.label || metric.name}`" data-testid="metric-retire" @click="openRetire(metric)">Retire…</BaseButton>
           </div>
         </div>
@@ -292,6 +292,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The agent's declared metrics as tiles (ent#479 C8).
  *

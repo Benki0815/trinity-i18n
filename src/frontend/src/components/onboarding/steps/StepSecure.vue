@@ -21,7 +21,7 @@
   <div data-testid="first-run-step-secure">
     <FirstRunStepHeader
       kicker="Network"
-      title="Secure this instance"
+      :title="uiText('Secure this instance')"
       :lead="copy.headline"
       :badge="stage === 'tunnel' && reached ? 'Done' : 'Recommended'"
       schematic="secure"
@@ -69,7 +69,7 @@
           :disabled="!url.trim()"
           data-testid="first-run-public-url-save"
         >
-          Save domain
+          {{ uiText('Save domain') }}
         </BaseButton>
       </form>
       <InlineError v-if="saveError" :message="saveError" @dismiss="saveError = ''" />
@@ -91,7 +91,7 @@
         data-testid="first-run-public-url-saved"
         role="status"
       >
-        Saved. Nothing has reached
+        {{ uiText('Saved. Nothing has reached') }}
         <span class="font-mono">{{ savedUrl }}</span>
         yet — open it in a browser to confirm it works.
       </p>
@@ -102,7 +102,7 @@
         <summary
           class="cursor-pointer select-none text-[12.5px] text-action-primary-600 hover:text-action-primary-700 dark:text-action-primary-500 dark:hover:text-action-primary-400"
         >
-          Why this matters
+          {{ uiText('Why this matters') }}
         </summary>
 
         <div class="mt-3 space-y-3 border-t border-gray-200 dark:border-gray-750 pt-3">
@@ -117,7 +117,7 @@
           -->
           <div v-if="stage === 'address'" class="min-w-0">
             <h3 class="text-sm font-[550] text-gray-900 dark:text-gray-100">
-              Give it a real name
+              {{ uiText('Give it a real name') }}
             </h3>
             <!--
               Trinity issues no certificates: `public_chat_url` is a display and
@@ -129,7 +129,7 @@
             -->
             <p class="mt-1 text-[12.5px] leading-[1.5] text-gray-500 dark:text-gray-400">
               Point your domain’s A record at this server, then save it as the
-              <span class="text-gray-600 dark:text-gray-300">Public URL</span>
+              <span class="text-gray-600 dark:text-gray-300">{{ uiText('Public URL') }}</span>
               above (it also lives in Settings → General). Trinity does not issue certificates
               itself — the web server in front of it is configured to obtain one for the name
               you save, the first time someone visits. After that Trinity hands out the name
@@ -145,7 +145,7 @@
 
           <div class="min-w-0">
             <h3 class="text-sm font-[550] text-gray-900 dark:text-gray-100">
-              Serve it without exposing it
+              {{ uiText('Serve it without exposing it') }}
             </h3>
             <!--
               #2380, decided 2026-09-01: a Cloudflare Tunnel, NOT a VPN. A VPN
@@ -196,6 +196,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import { useSettingsStore } from '../../../stores/settings'
 import BaseBadge from '../../base/BaseBadge.vue'

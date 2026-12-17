@@ -11,7 +11,7 @@
   <BaseCard v-if="pairs.length > 0 || notice" class="mt-6" data-testid="peer-skill-drift">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <h3 class="text-base font-medium text-gray-900 dark:text-gray-100">Library skills agents can no longer run on each other</h3>
+        <h3 class="text-base font-medium text-gray-900 dark:text-gray-100">{{ uiText('Library skills agents can no longer run on each other') }}</h3>
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
           {{ pairs.length }} agent-to-agent skill call{{ pairs.length === 1 ? '' : 's' }} used a library skill in the last {{ windowDays }} days
           and {{ pairs.length === 1 ? 'is' : 'are' }} now refused. An agent may run the skills another agent declares itself;
@@ -54,6 +54,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { onMounted, ref } from 'vue'
 import BaseBadge from './base/BaseBadge.vue'
 import BaseButton from './base/BaseButton.vue'

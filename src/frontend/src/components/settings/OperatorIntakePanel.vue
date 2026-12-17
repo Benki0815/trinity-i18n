@@ -3,8 +3,8 @@
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-lg font-medium text-gray-900 dark:text-white">Security &amp; product updates</h2>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        Optionally receive occasional emails about
-        <span class="font-medium">security fixes affecting your version</span> and
+        {{ uiText('Optionally receive occasional emails about') }}
+        <span class="font-medium">{{ uiText('security fixes affecting your version') }}</span> and
         significant product updates. Off by default; identified contact (email
         + a few optional details), never anonymous telemetry. (ent#463)
       </p>
@@ -31,9 +31,9 @@
         class="space-y-4"
       >
         <div class="rounded-md border border-status-success-200 dark:border-status-success-800 bg-status-success-50 dark:bg-status-success-900/20 px-4 py-3 text-sm text-status-success-800 dark:text-status-success-300">
-          <div class="font-medium">Already opted in</div>
+          <div class="font-medium">{{ uiText('Already opted in') }}</div>
           <p class="mt-1">
-            Contact details were submitted on
+            {{ uiText('Contact details were submitted on') }}
             <span class="font-medium">{{ fmt(store.status.submitted_at) || 'an earlier date (not recorded)' }}</span>.
             The intake is at-most-once per install, so this cannot be re-sent from here.
           </p>
@@ -41,7 +41,7 @@
 
         <div class="flex items-start justify-between gap-4">
           <div>
-            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Future updates</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Future updates') }}</p>
             <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
               <template v-if="store.status.enabled">Consent is on since {{ fmt(store.status.consent_at) || 'the initial submission' }}.</template>
               <template v-else>Consent is off — future updates would not be sent.</template>
@@ -94,7 +94,7 @@
             />
           </label>
           <label class="block">
-            <span :class="LABEL_CLASS">Company <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
+            <span :class="LABEL_CLASS">{{ uiText('Company') }} <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
             <input v-model.trim="form.company" type="text" maxlength="200" autocomplete="organization" placeholder="Acme Inc." :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
           <label class="block">
@@ -102,7 +102,7 @@
             <input v-model.trim="form.name" type="text" maxlength="200" autocomplete="name" placeholder="Ada Lovelace" :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
           <label class="block">
-            <span :class="LABEL_CLASS">Role <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
+            <span :class="LABEL_CLASS">{{ uiText('Role') }} <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
             <input v-model.trim="form.role" type="text" maxlength="200" autocomplete="organization-title" placeholder="Platform engineer" :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
           <label class="block">
@@ -143,6 +143,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, reactive } from 'vue'
 import { useOperatorIntakeStore } from '../../stores/operatorIntake'
 import { SETTINGS_TEXT_INPUT_CLASS, SETTINGS_FIELD_LABEL_CLASS } from './fieldStyles'

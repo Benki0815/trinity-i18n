@@ -2,11 +2,10 @@
   <div class="rounded-lg bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-900">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h2 class="text-lg font-medium text-gray-900 dark:text-white">Skill Runner</h2>
+        <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Skill Runner') }}</h2>
         <p class="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
-          One agent runs library skills on behalf of others. Grant an agent access to a
-          skill and it can call <code class="rounded bg-gray-100 px-1 dark:bg-gray-700">run_skill</code>
-          for that skill only.
+          {{ uiText('One agent runs library skills on behalf of others. Grant an agent access to a\n          skill and it can call') }} <code class="rounded bg-gray-100 px-1 dark:bg-gray-700">run_skill</code>
+          {{ uiText('for that skill only.') }}
         </p>
       </div>
       <BaseToggle
@@ -25,8 +24,8 @@
     <SkeletonLoader v-if="view.state === 'loading'" class="mt-4" :count="4" />
     <template v-else>
       <div v-if="view.state === 'failed'" class="mt-4 text-sm text-status-danger-600 dark:text-status-danger-400">
-        Skill Runner status could not be loaded.
-        <button type="button" class="underline" @click="load">Retry</button>
+        {{ uiText('Skill Runner status could not be loaded.') }}
+        <button type="button" class="underline" @click="load">{{ uiText('Retry') }}</button>
       </div>
 
       <div v-else-if="status" class="mt-4 space-y-6">
@@ -67,7 +66,7 @@
             :loading="actions.sync.busy"
             loading-label="Syncing…"
             @click="run('sync')"
-          >Sync library onto runner</BaseButton>
+          >{{ uiText('Sync library onto runner') }}</BaseButton>
         </div>
 
         <p v-if="actionError" class="text-sm text-status-danger-600 dark:text-status-danger-400">
@@ -80,17 +79,17 @@
         <!-- Access grants -->
         <section>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-medium text-gray-900 dark:text-white">Access grants</h3>
+            <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Access grants') }}</h3>
             <BaseInput
               v-if="grants.length > FILTER_THRESHOLD"
               v-model="query"
-              placeholder="Filter by agent or skill"
+              :placeholder="uiText('Filter by agent or skill')"
               class="w-56"
             />
           </div>
 
           <p v-if="!grants.length" class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            No agent can run any skill yet. Grant access below to let one start.
+            {{ uiText('No agent can run any skill yet. Grant access below to let one start.') }}
           </p>
           <p v-else-if="!visibleGrants.length" class="mt-2 text-sm text-gray-500 dark:text-gray-400">
             No grant matches “{{ query }}”.
@@ -112,17 +111,17 @@
                 size="sm"
                 :disabled="busy !== null"
                 @click="revoke(g)"
-              >Revoke</BaseButton>
+              >{{ uiText('Revoke') }}</BaseButton>
             </li>
           </ul>
 
           <div class="mt-4 flex flex-wrap items-end gap-2">
             <BaseSelect v-model="newCaller" label="Agent" class="w-52">
-              <option value="">Select an agent…</option>
+              <option value="">{{ uiText('Select an agent…') }}</option>
               <option v-for="a in agentNames" :key="a" :value="a">{{ a }}</option>
             </BaseSelect>
             <BaseSelect v-model="newSkill" label="Skill" class="w-52">
-              <option value="">Select a skill…</option>
+              <option value="">{{ uiText('Select a skill…') }}</option>
               <option v-for="s in skillChoices" :key="s.name" :value="s.name">{{ s.label }}</option>
             </BaseSelect>
             <BaseButton
@@ -131,7 +130,7 @@
               :loading="busy === 'grant'"
               loading-label="Granting…"
               @click="grant"
-            >Grant access</BaseButton>
+            >{{ uiText('Grant access') }}</BaseButton>
           </div>
           <p v-if="grantForm.reason" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {{ grantForm.reason }}
@@ -143,6 +142,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Skill-runner admin surface (ent#242).
  *

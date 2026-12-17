@@ -11,7 +11,7 @@
     testid="retrieval-memory-row"
   >
     <template #value>
-      <span v-if="view.state === 'loading'" class="text-xs text-gray-500 dark:text-gray-400">Loading…</span>
+      <span v-if="view.state === 'loading'" class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</span>
       <span v-else class="text-xs text-gray-500 dark:text-gray-400" data-testid="retrieval-memory-agent-status">
         <template v-if="!state.enabled_platform">Platform switch is off</template>
         <template v-else-if="state.opt_out">Kept out</template>
@@ -38,6 +38,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import api from '../../api'
 import BaseToggle from '../base/BaseToggle.vue'

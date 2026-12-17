@@ -25,15 +25,15 @@
       @saved="onToolAccessSaved"
     />
 
-    <SettingsSection title="Bounds">
+    <SettingsSection :title="uiText('Bounds')">
       <SettingRow
         label="Guardrail rules"
         hint="Hard limits the runtime enforces on every run, whatever the instructions say. Blank means the platform default."
         testid="guardrails-rules"
       >
         <template #value>
-          <span v-if="rules.state === 'loading'" class="block h-3 w-40 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true"><span class="sr-only">Loading rules…</span></span>
-          <span v-else-if="rules.state === 'failed'" class="text-[12.5px] text-gray-600 dark:text-gray-400">Couldn't load the rules.</span>
+          <span v-if="rules.state === 'loading'" class="block h-3 w-40 rounded bg-gray-200 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true"><span class="sr-only">{{ uiText('Loading rules…') }}</span></span>
+          <span v-else-if="rules.state === 'failed'" class="text-[12.5px] text-gray-600 dark:text-gray-400">{{ uiText('Couldn\'t load the rules.') }}</span>
           <span v-else class="text-[12.5px] tabular-nums text-gray-700 dark:text-gray-300">{{ rulesSummary }}</span>
         </template>
         <!-- trinity-enterprise#1512: Gemini CLI and Codex have no turn cap; the
@@ -52,7 +52,7 @@
       </SettingRow>
 
       <div v-if="!grantsStore.hidden" class="px-4 py-3" data-testid="guardrails-self-change">
-        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Permissions to change itself</p>
+        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Permissions to change itself') }}</p>
         <p class="mt-0.5 mb-3 text-[12.5px] text-gray-600 dark:text-gray-400">
           What this agent may change about itself and other agents on its own. Each one is off until an
           instance admin turns it on.
@@ -137,6 +137,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useAgentsStore } from '../../stores/agents'
 import { useCapabilityGrantsStore } from '../../stores/capabilityGrants'

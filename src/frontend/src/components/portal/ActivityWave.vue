@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * ActivityWave (trinity-enterprise#968) — the Workspace agent band's activity
  * chart as a waveform signature.
@@ -284,7 +285,7 @@ const softDeviation = `0 ${SOFT}`
             <span class="font-mono">{{ s.n }}</span>
           </div>
           <div class="flex items-center justify-between gap-3 mt-1 pt-1 border-t border-gray-700 dark:border-gray-600">
-            <span>Total</span><span class="font-mono">{{ hoverDay.total }}</span>
+            <span>{{ uiText('Total') }}</span><span class="font-mono">{{ hoverDay.total }}</span>
           </div>
         </template>
         <div v-else class="text-gray-300 whitespace-nowrap">No runs</div>

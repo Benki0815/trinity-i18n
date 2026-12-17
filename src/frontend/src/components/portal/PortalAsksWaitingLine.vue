@@ -7,11 +7,12 @@
        pinned Inbox row count. -->
   <p v-if="waiting" class="min-w-0 truncate text-xs" :data-testid="`${testidPrefix}-waiting-line`">
     {{ waiting.label }} ·
-    <router-link :to="waiting.to" :class="INBOX_LINK_CLASS" :data-testid="`${testidPrefix}-open-inbox`">Open in Inbox</router-link>
+    <router-link :to="waiting.to" :class="INBOX_LINK_CLASS" :data-testid="`${testidPrefix}-open-inbox`">{{ uiText('Open in Inbox') }}</router-link>
   </p>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { useClientPortalStore } from '@/stores/clientPortal'
 import { asksHomeRoute, asksWaitingLabel, INBOX_LINK_CLASS } from './portalUtils'

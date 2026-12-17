@@ -70,7 +70,7 @@
             <a :href="copy.providerUrl" target="_blank" rel="noopener noreferrer" :class="LINK_CLASS">
               {{ copy.providerLabel }} ↗
             </a>
-            <a :href="CLAUDE_DOCS_URL" target="_blank" rel="noopener noreferrer" :class="LINK_CLASS">Docs ↗</a>
+            <a :href="CLAUDE_DOCS_URL" target="_blank" rel="noopener noreferrer" :class="LINK_CLASS">{{ uiText('Docs ↗') }}</a>
           </span>
         </div>
       </form>
@@ -84,6 +84,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import { usePlatformKeysStore } from '../../../stores/platformKeys'
 import { useSubscriptionsStore } from '../../../stores/subscriptions'

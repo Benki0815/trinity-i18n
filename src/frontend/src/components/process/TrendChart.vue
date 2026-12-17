@@ -90,17 +90,18 @@
     <div v-if="chartType === 'executions'" class="flex items-center justify-center gap-4 mt-4 text-xs">
       <div class="flex items-center gap-1">
         <div class="w-3 h-3 bg-status-success-500 rounded"></div>
-        <span class="text-gray-600 dark:text-gray-400">Completed</span>
+        <span class="text-gray-600 dark:text-gray-400">{{ uiText('Completed') }}</span>
       </div>
       <div class="flex items-center gap-1">
         <div class="w-3 h-3 bg-status-danger-500 rounded"></div>
-        <span class="text-gray-600 dark:text-gray-400">Failed</span>
+        <span class="text-gray-600 dark:text-gray-400">{{ uiText('Failed') }}</span>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { formatCost } from '../../composables/useFormatters'
 

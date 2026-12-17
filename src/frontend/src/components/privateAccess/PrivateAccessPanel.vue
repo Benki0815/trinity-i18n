@@ -12,7 +12,7 @@
   >
     <div class="px-4 py-5 sm:p-6 space-y-3">
       <div>
-        <h2 class="text-[18px] font-semibold text-gray-900 dark:text-gray-100">Private access</h2>
+        <h2 class="text-[18px] font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Private access') }}</h2>
         <p class="text-[12.5px] text-gray-600 dark:text-gray-300">{{ isClosed(store.record) ? 'This instance answers only over Tailscale.' : OFFER_NOTE }}</p>
       </div>
       <PrivateAccessFlow reopenable />
@@ -21,6 +21,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, watch } from 'vue'
 import PrivateAccessFlow from './PrivateAccessFlow.vue'
 import { useAssistantStore } from '../../stores/assistant'

@@ -62,9 +62,9 @@
         :class="INBOX_LINK_CLASS"
         class="mt-2 text-sm font-medium"
         data-testid="project-steward-proposal-review"
-      >Review in Inbox</router-link>
+      >{{ uiText('Review in Inbox') }}</router-link>
     </div>
-    <p v-if="!steward" class="mt-2 text-sm text-gray-600 dark:text-gray-300">The creator stewards it until someone is named.</p>
+    <p v-if="!steward" class="mt-2 text-sm text-gray-600 dark:text-gray-300">{{ uiText('The creator stewards it until someone is named.') }}</p>
 
     <template v-else-if="steward.kind === 'agent'">
       <!-- trinity-enterprise#1161: I am on the project but can't use its steward. -->
@@ -75,11 +75,11 @@
       >
         <p class="text-sm font-semibold text-status-warning-700 dark:text-status-warning-400">You can't use {{ access.agent }} yet</p>
         <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
-          Being on the project doesn't give you the steward agent. Until its owner gives you access, you can't chat with it and its questions don't reach you.
+          {{ uiText('Being on the project doesn\'t give you the steward agent. Until its owner gives you access, you can\'t chat with it and its questions don\'t reach you.') }}
         </p>
-        <p v-if="access.request === 'pending'" class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300" data-testid="project-steward-access-pending">Access requested. Waiting on the agent's owner.</p>
+        <p v-if="access.request === 'pending'" class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300" data-testid="project-steward-access-pending">{{ uiText('Access requested. Waiting on the agent\'s owner.') }}</p>
         <template v-else>
-          <p v-if="access.request === 'denied'" class="mt-2 text-sm text-gray-700 dark:text-gray-300" data-testid="project-steward-access-denied">The agent's owner declined your last request.</p>
+          <p v-if="access.request === 'denied'" class="mt-2 text-sm text-gray-700 dark:text-gray-300" data-testid="project-steward-access-denied">{{ uiText('The agent\'s owner declined your last request.') }}</p>
           <BaseButton
             class="mt-2" size="sm" variant="secondary" :disabled="asking"
             data-testid="project-steward-access-request"
@@ -180,6 +180,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

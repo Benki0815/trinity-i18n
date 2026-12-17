@@ -49,12 +49,12 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <BaseSelect id="project-steward" v-model="form.steward" label="Steward">
           <option value="me">You</option>
-          <option value="person">Someone else…</option>
+          <option value="person">{{ uiText('Someone else…') }}</option>
           <option v-for="a in agents" :key="a" :value="`agent:${a}`">{{ a }} (agent)</option>
         </BaseSelect>
         <BaseSelect id="project-visibility" v-model="form.visibility" label="Who can see it">
-          <option value="members">Members only</option>
-          <option value="company">Company</option>
+          <option value="members">{{ uiText('Members only') }}</option>
+          <option value="company">{{ uiText('Company') }}</option>
         </BaseSelect>
       </div>
       <!-- ent#1169 / #4514: what picking this steward does about the
@@ -73,7 +73,7 @@
         v-model:picked="stewardPicked"
         mode="pick"
         label="Steward"
-        placeholder="Type a name or email"
+        :placeholder="uiText('Type a name or email')"
         :fetch="stewardLookup"
         :no-match="(t) => `No one at your company matches “${t}”.`"
         :accept-text="isInitialSteward"
@@ -84,10 +84,10 @@
            the dialog (principle 29). -->
       <p class="-mt-2 grid text-xs text-gray-500 dark:text-gray-400" data-testid="project-visibility-help">
         <span :class="['col-start-1 row-start-1', form.visibility === 'company' ? '' : 'invisible']">
-          Everyone signed in at your company can see it. Outside clients see it only if invited.
+          {{ uiText('Everyone signed in at your company can see it. Outside clients see it only if invited.') }}
         </span>
         <span :class="['col-start-1 row-start-1', form.visibility === 'company' ? 'invisible' : '']">
-          Only people you add can see it. You can change this later.
+          {{ uiText('Only people you add can see it. You can change this later.') }}
         </span>
       </p>
       <BaseInput
@@ -101,7 +101,7 @@
       <InlineError v-if="submitError" :message="submitError" @dismiss="submitError = ''" />
 
       <div class="flex justify-end gap-2">
-        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">Cancel</BaseButton>
+        <BaseButton variant="secondary" @click="$emit('update:modelValue', false)">{{ uiText('Cancel') }}</BaseButton>
         <BaseButton
           type="submit"
           :loading="saving"
@@ -116,6 +116,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, reactive, ref, watch } from 'vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import BaseInput from '@/components/base/BaseInput.vue'

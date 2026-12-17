@@ -7,7 +7,7 @@
 -->
 <template>
   <BaseCard data-testid="project-needs-you">
-    <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Needs you</h2>
+    <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Needs you') }}</h2>
     <ProjectNeedsYou :ask-ids="myAskIds" :unavailable="asks.unavailable === true" @open-thread="(t) => $emit('open-thread', t)" />
     <p v-if="asks.others_open" class="mt-3 border-t border-gray-100 dark:border-gray-750 pt-3 text-xs text-gray-500 dark:text-gray-400" data-testid="project-asks-others">
       <span class="tabular-nums">{{ asks.others_open }}</span> {{ asks.others_open === 1 ? 'ask is' : 'asks are' }} waiting on other people.
@@ -16,6 +16,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted } from 'vue'
 import BaseCard from '@/components/base/BaseCard.vue'
 import ProjectNeedsYou from './ProjectNeedsYou.vue'

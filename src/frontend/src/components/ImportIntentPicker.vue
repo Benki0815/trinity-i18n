@@ -16,7 +16,7 @@
 <template>
   <fieldset class="mt-3">
     <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-      How should this repository be imported?
+      {{ uiText('How should this repository be imported?') }}
     </legend>
     <div class="mt-1 space-y-2">
       <label
@@ -47,6 +47,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   // 'clone' (default) | 'copy' | 'fork'
   modelValue: { type: String, default: 'clone' },

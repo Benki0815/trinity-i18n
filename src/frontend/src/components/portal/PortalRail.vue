@@ -46,7 +46,7 @@
       :role="mode === 'sheet' ? 'dialog' : undefined"
       :aria-modal="mode === 'sheet' ? 'true' : undefined"
       :data-ws-rail-sheet="mode === 'sheet' ? 'true' : undefined"
-      aria-label="Conversation rail"
+      :aria-label="uiText('Conversation rail')"
     >
       <!-- ============================ COLLAPSED ============================ -->
       <template v-if="mode === 'collapsed'">
@@ -55,7 +55,7 @@
             type="button"
             :class="[ICON_BTN, 'text-gray-400']"
             :title="`Open (${RAIL_KEY_HINT})`"
-            aria-label="Open the conversation rail"
+            :aria-label="uiText('Open the conversation rail')"
             :aria-keyshortcuts="RAIL_KEY_SHORTCUTS"
             aria-expanded="false"
             data-testid="portal-rail-expand"
@@ -199,6 +199,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import OverflowTabs from '../OverflowTabs.vue'
 import BaseButton from '@/components/base/BaseButton.vue'

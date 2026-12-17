@@ -21,9 +21,9 @@
     <div class="px-6 py-5">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">Welcome message for new members</h3>
+          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ uiText('Welcome message for new members') }}</h3>
           <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
-            Shown in a new member's conversation with their agent the moment it is handed to them.
+            {{ uiText('Shown in a new member\'s conversation with their agent the moment it is handed to them.') }}
           </p>
         </div>
         <BaseBadge v-if="welcome" :variant="sourceBadge.variant" dot data-testid="member-welcome-state">
@@ -33,7 +33,7 @@
 
       <!-- #1927: gated on "no data yet", never on the in-flight flag. -->
       <div v-if="view.state === 'loading'" class="mt-4" aria-busy="true" data-testid="member-welcome-loading">
-        <span class="sr-only">Loading the welcome message…</span>
+        <span class="sr-only">{{ uiText('Loading the welcome message…') }}</span>
         <div class="h-28 rounded-md bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-hidden="true"></div>
       </div>
 
@@ -41,7 +41,7 @@
         v-else-if="view.state === 'failed'"
         dense
         class="mt-4"
-        title="Couldn't load the welcome message"
+        :title="uiText('Couldn\'t load the welcome message')"
         message="The member settings could not be read. Try again."
         :detail="errorDetail(store.error)"
         :retrying="store.loading"
@@ -50,7 +50,7 @@
 
       <div v-else-if="welcome" class="mt-5 space-y-4">
         <div v-if="templateState === 'ok'" class="rounded-md border border-gray-200 dark:border-gray-750 bg-gray-50 dark:bg-gray-900 px-4 py-3" data-testid="member-welcome-template">
-          <p class="text-[11px] font-mono uppercase tracking-wide text-gray-600 dark:text-gray-300">The agent template's welcome</p>
+          <p class="text-[11px] font-mono uppercase tracking-wide text-gray-600 dark:text-gray-300">{{ uiText('The agent template\'s welcome') }}</p>
           <p class="mt-1 text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap">{{ templatePreview }}</p>
           <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
             {{ welcome.template.replaces_hello ? "Replaces the agent's own first greeting." : 'The agent still introduces itself after it.' }}
@@ -60,14 +60,14 @@
           </ul>
         </div>
         <div v-if="overridesTemplate" class="flex flex-wrap items-center gap-3" data-testid="member-welcome-override">
-          <p class="text-sm text-gray-600 dark:text-gray-300">This setting overrides the agent template's welcome.</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">{{ uiText('This setting overrides the agent template\'s welcome.') }}</p>
           <BaseButton
             variant="secondary"
             size="sm"
             :disabled="saving"
             data-testid="member-welcome-use-template"
             @click="save(null)"
-          >Use the template's welcome</BaseButton>
+          >{{ uiText('Use the template\'s welcome') }}</BaseButton>
         </div>
         <div
           v-if="templateState === 'refused' || templateState === 'unreadable'"
@@ -83,7 +83,7 @@
           <p v-if="welcome.template.code" class="mt-1 text-xs font-mono text-gray-600 dark:text-gray-300">{{ welcome.template.code }}</p>
         </div>
         <p v-if="templateState === 'absent'" class="text-xs text-gray-600 dark:text-gray-300" data-testid="member-welcome-template-absent">
-          The agent template declares no welcome message, so the message below is used.
+          {{ uiText('The agent template declares no welcome message, so the message below is used.') }}
         </p>
         <BaseTextarea
           v-model="text"
@@ -97,7 +97,7 @@
         <BaseToggle
           v-model="replacesHello"
           label="Replace the agent's own first greeting"
-          aria-label="Replace the agent's own first greeting"
+          :aria-label="uiText('Replace the agent\'s own first greeting')"
           :disabled="saving || toggleLocked"
           data-testid="member-welcome-replaces"
         />
@@ -107,7 +107,7 @@
             : 'Off: the agent still introduces itself after this message, without repeating it.' }}
         </p>
         <div v-if="preview" class="rounded-md border border-gray-200 dark:border-gray-750 bg-gray-50 dark:bg-gray-900 px-4 py-3" data-testid="member-welcome-preview">
-          <p class="text-[11px] font-mono uppercase tracking-wide text-gray-600 dark:text-gray-300">Preview</p>
+          <p class="text-[11px] font-mono uppercase tracking-wide text-gray-600 dark:text-gray-300">{{ uiText('Preview') }}</p>
           <p class="mt-1 text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap">{{ preview }}</p>
         </div>
         <InlineError :message="saveError" :detail="saveErrorDetail" @dismiss="saveError = ''" />
@@ -118,14 +118,14 @@
             loading-label="Saving…"
             data-testid="member-welcome-save"
             @click="save(text)"
-          >Save</BaseButton>
+          >{{ uiText('Save') }}</BaseButton>
           <BaseButton
             v-if="templateState !== 'ok'"
             variant="secondary"
             :disabled="saving || welcome.is_default"
             data-testid="member-welcome-restore"
             @click="save(null)"
-          >Restore the default</BaseButton>
+          >{{ uiText('Restore the default') }}</BaseButton>
           <span v-if="savedNotice" class="text-sm text-status-success-700 dark:text-status-success-400" role="status" data-testid="member-welcome-saved">
             {{ savedNotice }}
           </span>
@@ -136,6 +136,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

@@ -12,16 +12,15 @@
   -->
   <div class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg" data-testid="skill-managers-panel">
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-      <h2 class="text-lg font-medium text-gray-900 dark:text-white">Skill managers</h2>
+      <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Skill managers') }}</h2>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        Agents allowed to change which skills agents hold — their own included. Every
-        other agent is refused. People, and the system agent, are not affected.
+        {{ uiText('Agents allowed to change which skills agents hold — their own included. Every\n        other agent is refused. People, and the system agent, are not affected.') }}
       </p>
     </div>
 
     <div class="px-6 py-4 space-y-4">
       <!-- #1927: gate on "no data yet", never on the in-flight flag. -->
-      <p v-if="view.state === 'loading'" class="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
+      <p v-if="view.state === 'loading'" class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Loading…') }}</p>
 
       <div
         v-else-if="view.state === 'failed'"
@@ -29,7 +28,7 @@
         data-testid="skill-managers-load-error"
       >
         {{ store.loadError }}
-        <button type="button" class="ml-2 underline font-medium" @click="store.fetch()">Retry</button>
+        <button type="button" class="ml-2 underline font-medium" @click="store.fetch()">{{ uiText('Retry') }}</button>
       </div>
 
       <template v-else>
@@ -48,8 +47,7 @@
           class="text-sm text-gray-600 dark:text-gray-300"
           data-testid="skill-managers-empty"
         >
-          No agent can change skills yet. A fleet orchestrator that applies a skill map
-          needs this — grant it below.
+          {{ uiText('No agent can change skills yet. A fleet orchestrator that applies a skill map\n          needs this — grant it below.') }}
         </p>
 
         <ul v-else class="divide-y divide-gray-200 dark:divide-gray-700" data-testid="skill-managers-list">
@@ -72,7 +70,7 @@
               loading-label="Revoking…"
               :disabled="!!store.busyAgent"
               @click="store.setGranted(h.agent_name, false)"
-            >Revoke</BaseButton>
+            >{{ uiText('Revoke') }}</BaseButton>
           </li>
         </ul>
 
@@ -94,7 +92,7 @@
             :loading="!!granting"
             loading-label="Granting…"
             data-testid="skill-managers-grant"
-          >Grant</BaseButton>
+          >{{ uiText('Grant') }}</BaseButton>
         </form>
       </template>
     </div>
@@ -102,6 +100,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import BaseButton from './base/BaseButton.vue'
 import BaseSelect from './base/BaseSelect.vue'

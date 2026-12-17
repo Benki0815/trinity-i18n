@@ -30,7 +30,7 @@
       @click="navigate"
     >
       <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
-      <span class="flex-1 min-w-0 truncate">Inbox</span>
+      <span class="flex-1 min-w-0 truncate">{{ uiText('Inbox') }}</span>
       <span
         v-if="needs"
         class="shrink-0 min-w-[1.25rem] px-1.5 h-5 rounded-full bg-status-urgent-700 text-white text-[11px] font-semibold tabular-nums flex items-center justify-center"
@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { WORKSPACE_INBOX, askBadgeTitle, unreadBadgeTitle } from './portalUtils'
 import { inboxRowLabel } from './portalInbox'
 import { capCount } from '@/utils/tabTitle'

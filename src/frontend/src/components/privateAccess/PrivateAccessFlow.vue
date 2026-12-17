@@ -8,7 +8,7 @@
   <div class="space-y-3 text-[12.5px]" data-testid="private-access">
     <!-- Not read yet: space kept so the card does not jump on arrival. -->
     <div v-if="!store.loaded && !store.failed" class="h-24 rounded-md bg-gray-100 dark:bg-gray-750 animate-pulse motion-reduce:animate-none" aria-busy="true">
-      <span class="sr-only">Reading where private access stands</span>
+      <span class="sr-only">{{ uiText('Reading where private access stands') }}</span>
     </div>
 
     <InlineError
@@ -26,7 +26,7 @@
       </ul>
       <!-- trinity-enterprise#1548: what the person needs first, in order, before any link is issued. -->
       <section v-if="prepare.length" class="space-y-2" data-testid="private-access-prepare">
-        <h3 class="font-semibold text-gray-900 dark:text-gray-100">Before you start</h3>
+        <h3 class="font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Before you start') }}</h3>
         <ol class="space-y-2 list-decimal pl-5">
           <li v-for="p in prepare" :key="p.key" class="space-y-0.5" :data-testid="`private-access-prepare-${p.key}`">
             <p class="font-medium text-gray-900 dark:text-gray-100">{{ p.title }}</p>
@@ -50,10 +50,10 @@
       <p v-if="failed" class="text-gray-600 dark:text-gray-300" data-testid="private-access-failed">{{ failed }}</p>
       <div class="flex flex-wrap gap-2">
         <BaseButton size="sm" :loading="store.busy === 'ask'" loading-label="Asking…" data-testid="private-access-ask" @click="ask">
-          Make it private
+          {{ uiText('Make it private') }}
         </BaseButton>
         <BaseButton v-if="declinable" variant="secondary" size="sm" :disabled="Boolean(store.busy)" data-testid="private-access-decline" @click="$emit('declined')">
-          Not now
+          {{ uiText('Not now') }}
         </BaseButton>
       </div>
     </template>
@@ -195,6 +195,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import BaseButton from '../base/BaseButton.vue'

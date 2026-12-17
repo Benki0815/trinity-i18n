@@ -5,7 +5,7 @@
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">
-          Dedicated Slack bot
+          {{ uiText('Dedicated Slack bot') }}
         </h4>
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
           Give this agent its own Slack bot identity — its own name and avatar,
@@ -24,7 +24,7 @@
       </span>
     </div>
 
-    <p v-if="loading" class="text-xs text-gray-500 dark:text-gray-400 mt-3">Loading…</p>
+    <p v-if="loading" class="text-xs text-gray-500 dark:text-gray-400 mt-3">{{ uiText('Loading…') }}</p>
 
     <!-- Configured -->
     <div v-else-if="status.configured" class="mt-3">
@@ -53,7 +53,7 @@
                  border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200
                  hover:bg-gray-50 dark:hover:bg-gray-700"
         >
-          Replace tokens
+          {{ uiText('Replace tokens') }}
         </button>
         <button
           type="button"
@@ -62,13 +62,13 @@
           class="text-xs text-status-danger-600 dark:text-status-danger-400
                  hover:text-status-danger-800 disabled:opacity-50"
         >
-          Remove
+          {{ uiText('Remove') }}
         </button>
       </div>
     </div>
 
     <p v-else class="text-xs text-gray-500 dark:text-gray-400 mt-3">
-      Not configured — this agent posts under the shared workspace bot.
+      {{ uiText('Not configured — this agent posts under the shared workspace bot.') }}
     </p>
 
     <!-- Token form -->
@@ -99,7 +99,7 @@
         {{ busy ? 'Validating…' : 'Save & validate' }}
       </button>
       <p class="text-xs text-gray-500 dark:text-gray-400">
-        Tokens are validated against Slack and stored encrypted; they are never shown again.
+        {{ uiText('Tokens are validated against Slack and stored encrypted; they are never shown again.') }}
       </p>
     </div>
 
@@ -116,6 +116,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
 import { useEnterpriseStore } from '../stores/enterprise'

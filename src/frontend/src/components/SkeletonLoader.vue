@@ -16,7 +16,7 @@
     class="skeleton-loader w-full"
     role="status"
     aria-busy="true"
-    aria-label="Loading"
+    :aria-label="uiText('Loading')"
   >
     <!-- rows: timeline / list / card placeholders -->
     <div v-if="variant === 'rows'" class="flex flex-col" :style="{ gap }">
@@ -46,11 +46,12 @@
       </div>
     </div>
 
-    <span class="sr-only">Loading…</span>
+    <span class="sr-only">{{ uiText('Loading…') }}</span>
   </div>
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   // 'rows' (stacked bars) | 'nodes' (graph node placeholders)
   variant: { type: String, default: 'rows' },

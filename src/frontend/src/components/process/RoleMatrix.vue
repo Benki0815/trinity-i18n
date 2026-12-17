@@ -181,14 +181,14 @@
             @click="showAddAgentModal = false"
             class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
           >
-            Cancel
+            {{ uiText('Cancel') }}
           </button>
           <button
             @click="addAgent"
             :disabled="!newAgentName.trim()"
             class="px-4 py-2 text-sm font-medium text-white bg-action-primary-600 hover:bg-action-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg"
           >
-            Add
+            {{ uiText('Add') }}
           </button>
         </div>
       </div>
@@ -197,6 +197,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch } from 'vue';
 import { UsersIcon, ExclamationTriangleIcon } from '@heroicons/vue/24/outline';
 import { useAgentsStore } from '../../stores/agents';

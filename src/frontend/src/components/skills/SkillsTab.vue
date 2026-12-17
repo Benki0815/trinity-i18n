@@ -20,7 +20,7 @@
         <div class="min-w-0">
           <h3 class="text-[18px] font-[650] text-gray-900 dark:text-gray-100">Skills</h3>
           <p class="mt-1 text-[12.5px] text-gray-600 dark:text-gray-300">
-            Everything this agent can do: its own skills and the ones it uses from the shared library.
+            {{ uiText('Everything this agent can do: its own skills and the ones it uses from the shared library.') }}
           </p>
           <!-- The stated total (principle 28): the section counts scroll with
                the box, this does not. Reserved, so a read landing moves nothing. -->
@@ -29,8 +29,8 @@
         <BaseInput
           v-model="filter"
           class="w-full sm:w-64"
-          placeholder="Filter skills"
-          aria-label="Filter skills"
+          :placeholder="uiText('Filter skills')"
+          :aria-label="uiText('Filter skills')"
           data-testid="skills-filter"
         />
       </div>
@@ -50,14 +50,14 @@
         class="mt-2 h-5 flex items-center gap-2 text-[12.5px] leading-5 text-status-warning-700 dark:text-status-warning-400"
         data-testid="skills-gates-error"
       >
-        <span class="truncate" :title="gatesStore.error">Couldn't read which skills need approval</span>
+        <span class="truncate" :title="gatesStore.error">{{ uiText('Couldn\'t read which skills need approval') }}</span>
         <button
           type="button"
           class="flex-none text-action-primary-600 dark:text-action-primary-400 hover:underline"
           :class="TEXT_LINK_FOCUS"
           data-testid="skills-gates-retry"
           @click="gatesStore.load(agentName, { probe: showOwnerRow })"
-        >Retry</button>
+        >{{ uiText('Retry') }}</button>
       </p>
     </header>
 
@@ -74,7 +74,7 @@
       <section data-testid="skills-own">
         <div class="sticky top-0 z-10 -mx-1 bg-white px-1 pb-1 dark:bg-gray-800">
           <div class="flex items-baseline gap-2">
-            <h4 class="text-[14px] font-[550] text-gray-900 dark:text-gray-100">Own skills</h4>
+            <h4 class="text-[14px] font-[550] text-gray-900 dark:text-gray-100">{{ uiText('Own skills') }}</h4>
             <span class="text-[12.5px] tabular-nums text-gray-500 dark:text-gray-400" data-testid="skills-own-count">{{ ownCount }}</span>
           </div>
           <p class="mt-0.5 h-5 flex items-center gap-2 min-w-0 text-[12.5px] leading-5" data-testid="skills-own-meta">
@@ -90,7 +90,7 @@
               :class="TEXT_LINK_FOCUS"
               data-testid="skills-own-refresh"
               @click="store.loadAgentList()"
-            >Retry</button>
+            >{{ uiText('Retry') }}</button>
           </p>
         </div>
 
@@ -98,7 +98,7 @@
           <SkeletonLoader v-if="ownView.state === 'loading'" :count="2" height="200px" gap="14px" />
           <LoadFailed
             v-else-if="ownView.state === 'failed'"
-            title="Couldn't load this agent's skills"
+            :title="uiText('Couldn\'t load this agent\'s skills')"
             :message="store.agentListError || 'The request failed. Try again.'"
             @retry="store.loadAgentList()"
           />
@@ -117,7 +117,7 @@
               :class="TEXT_LINK_FOCUS"
               data-testid="skills-own-retry"
               @click="store.loadAgentList()"
-            >Check again</button>
+            >{{ uiText('Check again') }}</button>
           </p>
           <div v-else class="grid gap-3.5 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
             <SkillCard
@@ -153,14 +153,14 @@
         >
           <div class="flex flex-wrap items-center justify-between gap-2" :class="showManage ? 'min-h-[28px]' : ''">
             <div class="flex items-baseline gap-2">
-              <h4 class="text-[14px] font-[550] text-gray-900 dark:text-gray-100">Shared skills</h4>
+              <h4 class="text-[14px] font-[550] text-gray-900 dark:text-gray-100">{{ uiText('Shared skills') }}</h4>
               <span class="text-[12.5px] tabular-nums text-gray-500 dark:text-gray-400">{{ store.assigned.length }}</span>
             </div>
             <!-- Only once this agent's assignments are known: a draft built from
                  an unanswered (or failed) read would save over the real list. -->
             <div v-if="showManage && store.sharedLoaded && store.libraryStatus?.configured" class="flex flex-wrap items-center gap-1.5">
-              <BaseButton size="sm" data-testid="skills-assign-open" @click="assignOpen = true">Assign skills</BaseButton>
-              <BaseButton size="sm" variant="secondary" data-testid="skills-sets-open" @click="setsOpen = true">Manage sets</BaseButton>
+              <BaseButton size="sm" data-testid="skills-assign-open" @click="assignOpen = true">{{ uiText('Assign skills') }}</BaseButton>
+              <BaseButton size="sm" variant="secondary" data-testid="skills-sets-open" @click="setsOpen = true">{{ uiText('Manage sets') }}</BaseButton>
               <BaseButton
                 size="sm"
                 :variant="syncNeedsAttention ? 'primary' : 'secondary'"
@@ -170,7 +170,7 @@
                 :title="running ? 'Re-copy every assigned skill into the agent' : 'The agent is stopped — start it to sync skills'"
                 data-testid="skills-sync"
                 @click="onSync"
-              >Sync now</BaseButton>
+              >{{ uiText('Sync now') }}</BaseButton>
             </div>
           </div>
 
@@ -209,7 +209,7 @@
               :class="TEXT_LINK_FOCUS"
               data-testid="skills-sets-retry"
               @click="store.loadSets()"
-            >Retry</button>
+            >{{ uiText('Retry') }}</button>
           </template>
           <template v-else>
           <button
@@ -277,7 +277,7 @@
             data-testid="skills-shared-empty"
           >
             No shared skills yet.
-            <template v-if="showManage">Use <span class="font-[550]">Assign skills</span> to pick some from the library.</template>
+            <template v-if="showManage">{{ uiText('Use') }} <span class="font-[550]">{{ uiText('Assign skills') }}</span> to pick some from the library.</template>
             <template v-else>The agent's owner can assign them from the library.</template>
           </p>
           <p v-else-if="!sharedCards.length" class="text-[12.5px] text-gray-600 dark:text-gray-300">No shared skill matches the filter.</p>
@@ -306,10 +306,10 @@
 
     <SkillAssignModal v-model="assignOpen" :notice="notice" @saved="onSaved" />
 
-    <BaseModal v-model="setsOpen" aria-label="Skill sets" panel-class="relative w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
+    <BaseModal v-model="setsOpen" :aria-label="uiText('Skill sets')" panel-class="relative w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
       <AgentSkillSets :can-manage="showManage" />
       <div class="mt-5 flex justify-end">
-        <BaseButton variant="secondary" @click="setsOpen = false">Close</BaseButton>
+        <BaseButton variant="secondary" @click="setsOpen = false">{{ uiText('Close') }}</BaseButton>
       </div>
     </BaseModal>
 
@@ -337,6 +337,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import BoundedRegion from '../BoundedRegion.vue'
 import BaseBadge from '../base/BaseBadge.vue'

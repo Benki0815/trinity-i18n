@@ -68,7 +68,7 @@
 
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load files"
+      :title="uiText('Couldn\'t load files')"
       :message="feeds.error || 'The files for this chat could not be read.'"
       :retrying="feeds.loading"
       @retry="feeds.refresh({ uploads: true })"
@@ -121,7 +121,7 @@
                     :data-testid="`portal-rail-files-download-${row.key}`"
                     @click="download(row)"
                   >
-                    Download
+                    {{ uiText('Download') }}
                   </BaseButton>
                   <button
                     type="button"
@@ -181,6 +181,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { isFileDrag, rejectionFor, uploadFailureReason } from '@/composables/usePortalFileDrop'
 import { useClientPortalStore } from '@/stores/clientPortal'

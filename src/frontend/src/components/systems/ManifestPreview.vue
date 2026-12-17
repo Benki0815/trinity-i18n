@@ -106,7 +106,7 @@
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
           <thead class="bg-gray-50 dark:bg-gray-800">
             <tr>
-              <th class="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400">Agent name</th>
+              <th class="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400">{{ uiText('Agent name') }}</th>
               <th class="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400">In manifest</th>
               <th class="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400">Template</th>
             </tr>
@@ -134,7 +134,7 @@
     <!-- Permission topology ---------------------------------------------- -->
     <section>
       <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-        Permissions
+        {{ uiText('Permissions') }}
         <span v-if="permissionGrantCount" class="font-normal text-gray-500 dark:text-gray-400">
           — {{ permissionGrantCount }} grant{{ permissionGrantCount === 1 ? '' : 's' }}
         </span>
@@ -195,7 +195,7 @@
                 >
                   runs automatically
                 </span>
-                <span v-else class="text-xs text-gray-500 dark:text-gray-400">disabled</span>
+                <span v-else class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('disabled') }}</span>
               </td>
             </tr>
           </tbody>
@@ -205,7 +205,7 @@
 
     <!-- Other warnings ---------------------------------------------------- -->
     <section v-if="otherWarnings.length">
-      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">Notes</h4>
+      <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">{{ uiText('Notes') }}</h4>
       <ul class="space-y-1">
         <li
           v-for="w in otherWarnings"
@@ -252,6 +252,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Dry-run preview for a system manifest (trinity-enterprise#126, AC #2).
  *

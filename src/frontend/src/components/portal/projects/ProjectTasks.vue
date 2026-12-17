@@ -54,12 +54,12 @@
 <template>
   <div ref="rootEl" class="space-y-4" data-testid="project-tasks">
     <div class="flex items-center gap-3">
-      <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Tasks</h2>
+      <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Tasks') }}</h2>
       <!-- Kept in the row when the board does not fit, so nothing beside it moves. -->
       <BaseSegmented
         :model-value="tasksView"
         :options="VIEW_OPTIONS"
-        aria-label="Tasks view"
+        :aria-label="uiText('Tasks view')"
         :class="fits ? '' : 'invisible'"
         data-testid="project-tasks-view"
         @update:model-value="setView"
@@ -70,26 +70,26 @@
         id="project-tasks-group"
         v-model="groupBy"
         size="sm"
-        aria-label="Group the board by"
+        :aria-label="uiText('Group the board by')"
         data-testid="project-tasks-group"
       >
-        <option value="status">Group: status</option>
-        <option value="milestone">Group: milestone</option>
+        <option value="status">{{ uiText('Group: status') }}</option>
+        <option value="milestone">{{ uiText('Group: milestone') }}</option>
       </BaseSelect>
       <BaseSelect
         v-if="milestones.length"
         id="project-tasks-milestone"
         :model-value="milestoneFilter"
         size="sm"
-        aria-label="Milestone"
+        :aria-label="uiText('Milestone')"
         data-testid="project-tasks-milestone"
         @update:model-value="$emit('update:milestoneFilter', $event)"
       >
-        <option value="">All milestones</option>
+        <option value="">{{ uiText('All milestones') }}</option>
         <option v-for="m in milestones" :key="m.id" :value="m.id">{{ m.name }}</option>
-        <option value="none">No milestone</option>
+        <option value="none">{{ uiText('No milestone') }}</option>
       </BaseSelect>
-      <BaseButton v-if="canContribute && !archived" size="sm" data-testid="project-task-new" @click="openCreate">New task</BaseButton>
+      <BaseButton v-if="canContribute && !archived" size="sm" data-testid="project-task-new" @click="openCreate">{{ uiText('New task') }}</BaseButton>
     </div>
     <!-- trinity-enterprise#1132: the withheld control, said where it would be. -->
     <p v-if="withheld" class="text-xs text-gray-600 dark:text-gray-300" data-testid="project-tasks-withheld">{{ withheld }}</p>
@@ -97,7 +97,7 @@
     <SkeletonLoader v-if="view.state === 'loading'" :count="4" height="3rem" gap="0.5rem" />
     <LoadFailed
       v-else-if="view.state === 'failed'"
-      title="Couldn't load the tasks"
+      :title="uiText('Couldn\'t load the tasks')"
       :message="state.error"
       dense
       @retry="load"
@@ -185,7 +185,7 @@
               <BaseBadge v-if="waitingLabel(t)" size="sm" variant="neutral">{{ waitingLabel(t) }}</BaseBadge>
               <BaseBadge v-if="t.needs_go" size="sm" variant="warning" :data-testid="`project-task-needs-go-${t.id}`">Needs a go</BaseBadge>
               <BaseBadge v-if="liveRun(t)" size="sm" :variant="RUN_BADGE[liveRun(t).state] || 'neutral'" :data-testid="`project-task-run-${t.id}`">{{ runLabel(liveRun(t)) }}</BaseBadge>
-              <BaseBadge v-if="t.closed_without_claim" size="sm" variant="warning">Done without a done claim</BaseBadge>
+              <BaseBadge v-if="t.closed_without_claim" size="sm" variant="warning">{{ uiText('Done without a done claim') }}</BaseBadge>
               <span v-if="assignedLabel(t)" class="hidden sm:inline max-w-[10rem] truncate text-xs text-gray-500 dark:text-gray-400">{{ assignedLabel(t, ownerLabel) }}</span>
               <span v-if="creatorOf(t)" class="hidden md:inline max-w-[10rem] truncate text-xs text-gray-500 dark:text-gray-400">by {{ creatorOf(t) }}</span>
               <span v-if="!milestoneFilter && milestoneName(milestones, t.milestone)" class="hidden lg:inline max-w-[10rem] truncate text-xs text-gray-500 dark:text-gray-400" :data-testid="`project-task-milestone-${t.id}`">{{ milestoneName(milestones, t.milestone) }}</span>
@@ -199,7 +199,7 @@
               loading-label="Confirming…"
               :data-testid="`project-task-confirm-${t.id}`"
               @click="confirmDone(t)"
-            >Confirm</BaseButton>
+            >{{ uiText('Confirm') }}</BaseButton>
           </li>
         </ul>
       </section>
@@ -228,7 +228,7 @@
           data-testid="project-task-done-note"
         />
         <div class="flex justify-end gap-2">
-          <BaseButton variant="secondary" data-testid="project-task-done-cancel" @click="askDone = null">Cancel</BaseButton>
+          <BaseButton variant="secondary" data-testid="project-task-done-cancel" @click="askDone = null">{{ uiText('Cancel') }}</BaseButton>
           <BaseButton type="submit" data-testid="project-task-done-confirm">Mark done</BaseButton>
         </div>
       </form>
@@ -237,7 +237,7 @@
     <!-- New task -->
     <BaseModal v-model="createOpen" labelledby="task-create-title" :close-on-backdrop="false">
       <form class="space-y-4" @submit.prevent="create">
-        <h2 id="task-create-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">New task</h2>
+        <h2 id="task-create-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('New task') }}</h2>
         <BaseInput id="task-title" v-model="form.title" label="Title" :error="formError.title" placeholder="Draft the launch brief" />
         <BaseTextarea id="task-objective" v-model="form.objective" label="Objective (optional)" :rows="2" :error="formError.objective" />
         <BaseTextarea id="task-dod" v-model="form.done_definition" label="Definition of done (optional)" :rows="3" mono placeholder="- [ ] Brief reviewed by two leads" :error="formError.done_definition" />
@@ -249,7 +249,7 @@
             v-model:picked="createPicked"
             mode="pick"
             label="Owner (optional)"
-            placeholder="Type a name or email"
+            :placeholder="uiText('Type a name or email')"
             :fetch="ownerLookup"
             :no-match="noOwnerMatch"
             :accept-text="isRoleOwner"
@@ -265,13 +265,13 @@
           <BaseInput id="task-blocked-by-new" v-model="form.blocked_by" label="Waits on (optional)" placeholder="T-002, T-004" :error="formError.blocked_by" help="Tasks that must be done first." data-testid="project-task-blocked-by-new" />
         </div>
         <BaseSelect v-if="milestones.length" id="task-milestone-new" v-model="form.milestone" label="Milestone (optional)" :error="formError.milestone" data-testid="project-task-milestone-new">
-          <option value="">No milestone</option>
+          <option value="">{{ uiText('No milestone') }}</option>
           <option v-for="m in milestones" :key="m.id" :value="m.id">{{ m.name }}</option>
         </BaseSelect>
         <BaseToggle v-model="form.for_person" label="A person does this task, not an agent (pick its owner)" data-testid="project-task-for-person-new" />
         <InlineError v-if="actionError" :message="actionError" @dismiss="actionError = ''" />
         <div class="flex justify-end gap-2">
-          <BaseButton variant="secondary" @click="createOpen = false">Cancel</BaseButton>
+          <BaseButton variant="secondary" @click="createOpen = false">{{ uiText('Cancel') }}</BaseButton>
           <BaseButton type="submit" :loading="busy" loading-label="Adding…" data-testid="project-task-create">Add task</BaseButton>
         </div>
       </form>
@@ -298,7 +298,7 @@
           <div><dt class="text-xs text-gray-500 dark:text-gray-400">Subtask of</dt><dd class="font-mono text-gray-900 dark:text-gray-100">{{ task.parent || '—' }}</dd></div>
           <div><dt class="text-xs text-gray-500 dark:text-gray-400">Subtasks</dt><dd class="tabular-nums text-gray-900 dark:text-gray-100">{{ subtaskLabel(task) || '—' }}</dd></div>
           <div><dt class="text-xs text-gray-500 dark:text-gray-400">Waits on</dt><dd class="truncate font-mono text-gray-900 dark:text-gray-100">{{ (task.blocked_by || []).join(', ') || '—' }}</dd></div>
-          <div v-if="milestones.length"><dt class="text-xs text-gray-500 dark:text-gray-400">Milestone</dt><dd class="truncate text-gray-900 dark:text-gray-100" data-testid="project-task-milestone">{{ milestoneName(milestones, task.milestone) || '—' }}</dd></div>
+          <div v-if="milestones.length"><dt class="text-xs text-gray-500 dark:text-gray-400">{{ uiText('Milestone') }}</dt><dd class="truncate text-gray-900 dark:text-gray-100" data-testid="project-task-milestone">{{ milestoneName(milestones, task.milestone) || '—' }}</dd></div>
         </dl>
         <p v-if="waitingLabel(task)" class="text-sm text-gray-600 dark:text-gray-300" data-testid="project-task-waiting">
           {{ waitingLabel(task) }} — it is ready once {{ task.waiting_for.length === 1 ? 'that task is' : 'those tasks are' }} done.
@@ -417,7 +417,7 @@
             v-model:picked="editPicked"
             mode="pick"
             label="Owner"
-            placeholder="Type a name or email"
+            :placeholder="uiText('Type a name or email')"
             maxlength="320"
             :fetch="ownerLookup"
             :no-match="noOwnerMatch"
@@ -457,7 +457,7 @@
             :error="editError.milestone"
             data-testid="project-task-milestone-edit"
           >
-            <option value="">No milestone</option>
+            <option value="">{{ uiText('No milestone') }}</option>
             <option v-for="m in milestones" :key="m.id" :value="m.id">{{ m.name }}</option>
           </BaseSelect>
           <BaseTextarea
@@ -469,12 +469,12 @@
           />
           <InlineError v-if="actionError" :message="actionError" @dismiss="actionError = ''" />
           <div class="flex justify-end">
-            <BaseButton type="submit" size="sm" :loading="busy" loading-label="Saving…" :disabled="!dirty" data-testid="project-task-save">Save</BaseButton>
+            <BaseButton type="submit" size="sm" :loading="busy" loading-label="Saving…" :disabled="!dirty" data-testid="project-task-save">{{ uiText('Save') }}</BaseButton>
           </div>
         </form>
 
         <div>
-          <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400">Log</h3>
+          <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400">{{ uiText('Log') }}</h3>
           <p v-if="!task.log.length" class="mt-1 text-sm text-gray-500 dark:text-gray-400">Nothing logged yet.</p>
           <ol class="mt-2 max-h-72 space-y-2 overflow-y-auto">
             <li v-for="l in task.log" :key="l.id" class="rounded-md bg-gray-50 dark:bg-gray-900 px-3 py-2 text-sm">
@@ -493,6 +493,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, reactive, ref, watch } from 'vue'
 import BaseSegmented from '@/components/base/BaseSegmented.vue'
 import ProjectTaskBoard from './ProjectTaskBoard.vue'

@@ -155,7 +155,7 @@
             <div v-show="activeTab === 'chat'" class="flex-1 overflow-hidden flex flex-col">
               <div class="flex items-center justify-end gap-2 px-3 py-1.5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/40">
                 <span class="text-xs text-gray-500 dark:text-gray-400">
-                  Each message runs as a new agent session; the last 20 messages are included for context.
+                  {{ uiText('Each message runs as a new agent session; the last 20 messages are included for context.') }}
                 </span>
                 <!-- ent#456: opens a new tab, so the agent page you were on is
                      still here when you come back. The ?tab=session REDIRECT
@@ -166,9 +166,9 @@
                   target="_blank"
                   rel="noopener"
                   class="text-xs font-medium text-action-primary-600 hover:text-action-primary-700 dark:text-action-primary-400 dark:hover:text-action-primary-300"
-                  title="The Workspace keeps one continuous conversation — memory, tool results and reasoning carry across turns."
+                  :title="uiText('The Workspace keeps one continuous conversation — memory, tool results and reasoning carry across turns.')"
                 >
-                  Continue in Workspace →
+                  {{ uiText('Continue in Workspace →') }}
                 </router-link>
               </div>
 
@@ -411,6 +411,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { useI18n } from '../i18n'
 const { t } = useI18n()
 import { ref, computed, onMounted, onUnmounted, onActivated, onDeactivated, watch, nextTick } from 'vue'

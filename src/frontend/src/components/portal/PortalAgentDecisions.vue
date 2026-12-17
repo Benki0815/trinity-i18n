@@ -1,14 +1,14 @@
 <template>
   <section data-testid="portal-agent-decisions">
     <div class="flex items-center justify-between gap-2 mb-2">
-      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Decisions</h2>
+      <h2 class="text-[11px] font-semibold uppercase tracking-wide text-gray-400">{{ uiText('Decisions') }}</h2>
       <BaseButton
         v-if="page && page.can_record && !recording"
         size="sm"
         variant="secondary"
         data-testid="portal-decision-record-open"
         @click="openForm()"
-      >Record a decision</BaseButton>
+      >{{ uiText('Record a decision') }}</BaseButton>
     </div>
 
     <!-- Loading: reserve the space, never optimistic. -->
@@ -76,7 +76,7 @@
         <div class="flex items-center gap-2">
           <BaseButton type="submit" size="sm" variant="primary" data-testid="portal-decision-submit"
                       :loading="store.decisionBusy === 'record'" loading-label="Recording…">Record</BaseButton>
-          <BaseButton type="button" size="sm" variant="ghost" @click="recording = false">Cancel</BaseButton>
+          <BaseButton type="button" size="sm" variant="ghost" @click="recording = false">{{ uiText('Cancel') }}</BaseButton>
         </div>
       </form>
 
@@ -119,7 +119,7 @@
             <BaseButton size="sm" variant="secondary" :data-testid="'portal-decision-correct-' + d.id"
                         @click="openForm(d)">Correct</BaseButton>
             <BaseButton size="sm" variant="ghost" :data-testid="'portal-decision-close-' + d.id"
-                        @click="askClose(d)">Close</BaseButton>
+                        @click="askClose(d)">{{ uiText('Close') }}</BaseButton>
             <BaseButton size="sm" variant="ghost" :data-testid="'portal-decision-reverse-' + d.id"
                         @click="openInline('reverse', d)">Reverse</BaseButton>
           </div>
@@ -131,7 +131,7 @@
             <BaseInput v-else v-model="inline.review_by" type="date" label="New review date" data-testid="portal-decision-review-by" />
             <BaseButton type="submit" size="sm" variant="primary" data-testid="portal-decision-inline-submit"
                         :loading="store.decisionBusy === d.id">{{ inline.action === 'reverse' ? 'Reverse' : 'Reconfirm' }}</BaseButton>
-            <BaseButton type="button" size="sm" variant="ghost" @click="inline.id = null">Cancel</BaseButton>
+            <BaseButton type="button" size="sm" variant="ghost" @click="inline.id = null">{{ uiText('Cancel') }}</BaseButton>
           </form>
         </li>
       </ul>
@@ -164,6 +164,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * ent#638 — the seat decision record (Tandem R25): why a thing was approved,
  * deferred or killed, by whom, on which criterion, and what would reverse it.

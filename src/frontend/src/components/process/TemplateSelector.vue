@@ -32,14 +32,14 @@
         <div class="h-3 w-full rounded bg-gray-100 dark:bg-gray-800/60"></div>
         <div class="h-3 w-3/4 rounded bg-gray-100 dark:bg-gray-800/60"></div>
       </div>
-      <span class="sr-only">Loading…</span>
+      <span class="sr-only">{{ uiText('Loading…') }}</span>
     </div>
 
     <!-- Failed state (#1926) — a failed fetch is NOT "no templates found":
          that copy sends the user to create a template when the fix is retry. -->
     <LoadFailed
       v-else-if="loadError"
-      title="Couldn't load templates"
+      :title="uiText('Couldn\'t load templates')"
       message="The template list didn't load. Check your connection and try again."
       :detail="loadError"
       :retrying="loading"
@@ -182,7 +182,7 @@
             @click="previewTemplate = null"
             class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600"
           >
-            Cancel
+            {{ uiText('Cancel') }}
           </button>
           <button
             @click="$emit('select', previewTemplate.id); previewTemplate = null"
@@ -197,6 +197,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, watch } from 'vue'
 import axios from 'axios'
 import { readStoredToken } from '../../utils/platformSession'

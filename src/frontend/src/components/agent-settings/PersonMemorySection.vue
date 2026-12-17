@@ -11,9 +11,9 @@
     a read that SUCCEEDED with nobody, the bounded list otherwise.
   -->
   <div data-testid="person-memory-section">
-    <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Person memory</p>
+    <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Person memory') }}</p>
     <p class="mt-0.5 mb-3 text-[12.5px] text-gray-600 dark:text-gray-400">
-      What this agent remembers about each person it talks to, what changed it, and Undo.
+      {{ uiText('What this agent remembers about each person it talks to, what changed it, and Undo.') }}
     </p>
 
     <div class="min-h-[96px]">
@@ -22,16 +22,16 @@
       <LoadFailed
         v-else-if="view.state === 'failed'"
         dense
-        title="Couldn't load person memory"
+        :title="uiText('Couldn\'t load person memory')"
         :message="store.peopleError"
         data-testid="person-memory-failed"
         @retry="load"
       />
 
       <div v-else-if="view.state === 'empty'" data-testid="person-memory-empty">
-        <p class="text-sm text-gray-900 dark:text-gray-100">No one has memory with this agent yet.</p>
+        <p class="text-sm text-gray-900 dark:text-gray-100">{{ uiText('No one has memory with this agent yet.') }}</p>
         <p class="mt-0.5 text-[12.5px] text-gray-600 dark:text-gray-400">
-          A person appears here once the agent writes notes about them, summarizes a conversation with them, or keeps a fact from one.
+          {{ uiText('A person appears here once the agent writes notes about them, summarizes a conversation with them, or keeps a fact from one.') }}
         </p>
       </div>
 
@@ -91,6 +91,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import { usePersonMemoryStore } from '../../stores/personMemory'
 import { viewState } from '../../utils/loadingState'
