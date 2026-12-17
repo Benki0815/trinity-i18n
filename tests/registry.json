@@ -11239,6 +11239,17 @@
         "credentials"
       ],
       "description": "abilityai/trinity-enterprise#1597 checkpoint 3: on a container whose baseline marks a managed model source, .env cannot replace the source token, ANTHROPIC_API_KEY and CLAUDE_CODE_OAUTH_TOKEN never reach a spawn, the per-turn credential override is ignored and not reported as honoured, and .env cannot switch the marker on; extra secret prefixes from the baseline are redacted; execute_task sends a saved pin through _model_for_turn."
+    },
+    {
+      "file": "unit/test_ent1597_model_source_refusal.py",
+      "feature": "abilityai/trinity-enterprise#1597",
+      "added": "2026-12-17",
+      "categories": [
+        "agent-server",
+        "unit",
+        "error-classification"
+      ],
+      "description": "abilityai/trinity-enterprise#1597 checkpoint 4: on a container whose baseline marks a managed model source, a printed refusal ending in a bracketed code from the baseline's code set is answered 400 model_source_refused in both executors, before the rate-limit, auth, model and zero-token branches; the stderr abort does not fire on it; a 401 retry event stops the run at once; an empty exit is not called unauthenticated. Without the marker each case keeps today's status."
     }
   ]
 }
