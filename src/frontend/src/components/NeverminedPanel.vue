@@ -101,8 +101,8 @@
                 :disabled="!canEdit"
                 :class="['w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm focus:ring-action-primary-500 focus:border-action-primary-500', canEdit ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 cursor-not-allowed']"
               >
-                <option value="sandbox">Sandbox (testnet)</option>
-                <option value="live">Live (mainnet)</option>
+                <option value="sandbox">{{ uiText('Sandbox (testnet)') }}</option>
+                <option value="live">{{ uiText('Live (mainnet)') }}</option>
                 <option value="staging_sandbox">{{ uiText('Staging Sandbox') }}</option>
                 <option value="staging_live">Staging Live</option>
                 <option value="custom">{{ uiText('Custom') }}</option>

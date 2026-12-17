@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Agent compatibility section (#668) — rendered in Settings › General
  * (moved off the Overview tab in trinity-enterprise#1317).

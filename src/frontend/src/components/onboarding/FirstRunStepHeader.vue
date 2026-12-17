@@ -29,6 +29,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import BaseBadge from '../base/BaseBadge.vue'
 import Schematic from './schematics/Schematic.vue'

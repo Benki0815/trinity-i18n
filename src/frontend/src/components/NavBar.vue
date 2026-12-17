@@ -424,6 +424,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import BaseModal from './base/BaseModal.vue'
 import NavSheet from './NavSheet.vue'
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'

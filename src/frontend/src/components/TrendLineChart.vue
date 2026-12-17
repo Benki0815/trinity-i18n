@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Labeled line/area trend chart (#1107). Built on the existing uPlot dep
  * (same engine as SparklineChart) but with axes, a hover cursor, and a

@@ -19,6 +19,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useAgentsStore } from '../stores/agents'
 

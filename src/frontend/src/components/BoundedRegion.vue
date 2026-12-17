@@ -12,6 +12,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * #3451 — the bounded viewport of design-system principle 28: an unbounded set
  * scrolls inside this box and never grows the page. Named and focusable so the

@@ -2,9 +2,7 @@
   <div>
     <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('MCP Connector') }}</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-      Let someone add this agent to their AI client (Claude Code, Cursor, Claude Desktop) in one line.
-      The agent's skills become tools they can run; the agent keeps all credentials server-side.
-      Only a scoped, revocable key reaches the client.
+      {{ uiText('Let someone add this agent to their AI client (Claude Code, Cursor, Claude Desktop) in one line.\n      The agent\'s skills become tools they can run; the agent keeps all credentials server-side.\n      Only a scoped, revocable key reaches the client.') }}
     </p>
 
     <!-- Loading -->

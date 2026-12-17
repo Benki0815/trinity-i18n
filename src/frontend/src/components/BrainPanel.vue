@@ -32,8 +32,7 @@
 
       <template v-if="!writeAvailable">
         <p class="text-sm text-gray-500 dark:text-gray-400">
-          Enable the Brain Orb write surface (Settings → General → Brain Orb → KB-write actions)
-          to configure post-voice processing.
+          {{ uiText('Enable the Brain Orb write surface (Settings → General → Brain Orb → KB-write actions)\n          to configure post-voice processing.') }}
         </p>
       </template>
       <template v-else-if="!running">
@@ -41,10 +40,7 @@
       </template>
       <template v-else>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
-          When on, each finished voice conversation is run through this prompt as a regular agent
-          task and the result is saved back as a note — so a session becomes durable, processed
-          memory. Each run shows up under the agent's Executions (triggered by <code>voice</code>),
-          so you can see it succeed or fail.
+          {{ uiText('When on, each finished voice conversation is run through this prompt as a regular agent\n          task and the result is saved back as a note — so a session becomes durable, processed\n          memory. Each run shows up under the agent\'s Executions (triggered by') + ' ' }}<code>voice</code>{{ uiText('),\n          so you can see it succeed or fail.') }}
         </p>
 
         <label class="flex items-center gap-2 cursor-pointer select-none mb-3">

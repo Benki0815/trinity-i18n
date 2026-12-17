@@ -461,6 +461,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { useI18n } from '../i18n'
 const { t } = useI18n()
 import { computed, nextTick, ref } from 'vue'

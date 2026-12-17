@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Enterprise landing page (#847 Phase 0.5).
  *

@@ -64,6 +64,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import InlineError from '@/components/InlineError.vue'
 import { humanSize } from './portalFiles'

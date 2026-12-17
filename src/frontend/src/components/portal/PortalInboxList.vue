@@ -234,6 +234,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from '@/i18n'
 import BaseBadge from '@/components/base/BaseBadge.vue'

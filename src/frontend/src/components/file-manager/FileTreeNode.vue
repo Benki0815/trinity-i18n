@@ -75,6 +75,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch } from 'vue'
 
 const props = defineProps({

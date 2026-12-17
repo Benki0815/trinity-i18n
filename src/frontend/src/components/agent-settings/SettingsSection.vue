@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { useId } from 'vue'
 
 defineProps({

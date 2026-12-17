@@ -65,6 +65,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onErrorCaptured, ref } from 'vue'
 import ReportRenderer from '../reports/ReportRenderer.vue'
 import CanvasChart from './CanvasChart.vue'

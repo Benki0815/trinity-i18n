@@ -31,6 +31,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref } from 'vue'
 
 const props = defineProps({

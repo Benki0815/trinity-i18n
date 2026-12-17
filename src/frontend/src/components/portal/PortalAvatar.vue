@@ -33,6 +33,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, watch } from 'vue'
 import { agentColor, initials as toInitials } from './portalUtils'
 

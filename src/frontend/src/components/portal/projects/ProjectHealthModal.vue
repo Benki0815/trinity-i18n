@@ -32,7 +32,7 @@
       <BaseInput
         id="project-health-note"
         v-model="note"
-        label="Why (optional)"
+        :label="uiText('Why (optional)')"
         placeholder="e.g. Vendor is two weeks late."
         :error="note.length > NOTE_MAX ? `Keep it under ${NOTE_MAX} characters.` : ''"
         help="One line. It shows on the project and goes into its log."

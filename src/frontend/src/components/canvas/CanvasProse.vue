@@ -4,6 +4,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Markdown prose on a canvas (trinity-enterprise#537) — `ReportMarkdown.vue`
  * with the canvas-mode sanitiser. The one difference is the renderer: canvas

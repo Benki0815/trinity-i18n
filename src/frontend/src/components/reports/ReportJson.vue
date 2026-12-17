@@ -3,6 +3,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 
 const props = defineProps({ payload: { type: [Object, Array, String, Number, Boolean], default: () => ({}) } })

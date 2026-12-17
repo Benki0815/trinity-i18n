@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Overview › one measure tile (trinity-enterprise#1317).
  *

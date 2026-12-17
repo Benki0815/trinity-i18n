@@ -218,7 +218,7 @@
             </span>
             <div class="min-w-0 flex-1">
               <p :class="i.done ? 'line-through opacity-60' : 'font-medium'">
-                {{ i.title }}<span v-if="i.done" class="sr-only"> (done)</span>
+                {{ i.title }}<span v-if="i.done" class="sr-only">{{ ' ' + uiText('(done)') }}</span>
               </p>
               <!-- Only the next step explains itself and offers a hand: one thing to do, not a wall of buttons. -->
               <template v-if="nextStep && i.key === nextStep.key">
@@ -635,8 +635,7 @@
                   data-testid="assistant-full-terms-link"
                   @click.prevent="toggleFullTerms"
                 >Trinity terms</button>
-                <span class="text-gray-500 dark:text-gray-400"> (version {{ store.account.terms?.version }})</span>.
-                They turn on anonymous usage sharing (counts and versions only), which you can turn off in Settings.
+                <span class="text-gray-500 dark:text-gray-400"> (version {{ store.account.terms?.version }})</span>{{ uiText('.\n                They turn on anonymous usage sharing (counts and versions only), which you can turn off in Settings.') }}
               </span>
             </label>
             <div
@@ -696,7 +695,7 @@
           data-testid="assistant-terms-first"
         >
           <p class="text-[12.5px] text-gray-900 dark:text-gray-100">
-            To answer you, your messages and details of your agents are sent to Ability AI, the company behind Trinity, which also keeps what you tell it about your work so its help fits you. Agreeing also turns on anonymous usage sharing (counts and versions only; you can turn it off in Settings). It's free to try, with no sign-up. By continuing you agree to the
+            {{ uiText('To answer you, your messages and details of your agents are sent to Ability AI, the company behind Trinity, which also keeps what you tell it about your work so its help fits you. Agreeing also turns on anonymous usage sharing (counts and versions only; you can turn it off in Settings). It\'s free to try, with no sign-up. By continuing you agree to the') }}
             <a
               v-if="webLink(store.status?.trial_terms?.url)"
               :href="webLink(store.status.trial_terms.url)"

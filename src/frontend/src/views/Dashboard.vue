@@ -537,6 +537,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import NavBar from '@/components/NavBar.vue'
 import { useI18n } from '@/i18n'
 const { t } = useI18n()

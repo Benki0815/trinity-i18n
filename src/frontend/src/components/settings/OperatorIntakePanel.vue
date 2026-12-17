@@ -19,9 +19,8 @@
         v-if="store.status.hard_disabled"
         class="rounded-md border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
       >
-        Intake is disabled by configuration
-        (<code class="text-xs">OPERATOR_INTAKE_ENABLED=false</code> or
-        <code class="text-xs">DO_NOT_TRACK</code>). Nothing leaves the box.
+        {{ uiText('Intake is disabled by configuration\n        (') }}<code class="text-xs">OPERATOR_INTAKE_ENABLED=false</code> or
+        <code class="text-xs">DO_NOT_TRACK</code>{{ uiText('). Nothing leaves the box.') }}
       </div>
 
       <!-- Already submitted: terminal state -->
@@ -93,19 +92,19 @@
             />
           </label>
           <label class="block">
-            <span :class="LABEL_CLASS">{{ uiText('Company') }} <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
+            <span :class="LABEL_CLASS">{{ uiText('Company') }} <span class="font-normal text-gray-500 dark:text-gray-400">{{ uiText('(optional)') }}</span></span>
             <input v-model.trim="form.company" type="text" maxlength="200" autocomplete="organization" placeholder="Acme Inc." :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
           <label class="block">
-            <span :class="LABEL_CLASS">Name <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
+            <span :class="LABEL_CLASS">Name <span class="font-normal text-gray-500 dark:text-gray-400">{{ uiText('(optional)') }}</span></span>
             <input v-model.trim="form.name" type="text" maxlength="200" autocomplete="name" placeholder="Ada Lovelace" :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
           <label class="block">
-            <span :class="LABEL_CLASS">{{ uiText('Role') }} <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
+            <span :class="LABEL_CLASS">{{ uiText('Role') }} <span class="font-normal text-gray-500 dark:text-gray-400">{{ uiText('(optional)') }}</span></span>
             <input v-model.trim="form.role" type="text" maxlength="200" autocomplete="organization-title" placeholder="Platform engineer" :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
           <label class="block">
-            <span :class="LABEL_CLASS">Primary use case <span class="font-normal text-gray-500 dark:text-gray-400">(optional)</span></span>
+            <span :class="LABEL_CLASS">{{ uiText('Primary use case') + ' ' }}<span class="font-normal text-gray-500 dark:text-gray-400">{{ uiText('(optional)') }}</span></span>
             <input v-model.trim="form.use_case" type="text" maxlength="500" placeholder="What you plan to run on Trinity" :class="[SETTINGS_TEXT_INPUT_CLASS, 'mt-1 w-full']" />
           </label>
         </div>

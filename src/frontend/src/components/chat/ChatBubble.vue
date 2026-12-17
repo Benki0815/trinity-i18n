@@ -94,6 +94,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import { renderMarkdown } from '../../utils/markdown'
 import ChatSystemLine from './ChatSystemLine.vue'

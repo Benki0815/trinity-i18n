@@ -109,8 +109,7 @@
                     <li v-for="p in retention.pending_acknowledgements" :key="p.key" class="rounded-md bg-white dark:bg-gray-800 border border-amber-200 dark:border-amber-800 p-3">
                       <p class="text-sm text-gray-900 dark:text-gray-100">{{ p.label }}</p>
                       <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                        <strong>{{ p.candidate_count }}</strong> item{{ p.candidate_count === 1 ? '' : 's' }} past the <strong>{{ p.window_days }}-day</strong> window
-                        (<code class="text-[11px]">{{ p.key }}</code>).
+                        {{ t('settings.retention.pastWindow', { count: p.candidate_count, days: p.window_days, key: p.key }) }}
                       </p>
                       <div class="mt-2 flex items-center gap-3">
                         <button
@@ -281,13 +280,13 @@
                what a fresh install captures at first-run setup. -->
           <div v-if="activeTab === 'general'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg mb-6">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">Admin sign-in email</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Admin sign-in email') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Sign in with this email and your password instead of the <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">admin</code> username. We email a 6-digit code to confirm the address is yours.
+                {{ uiText('Sign in with this email and your password instead of the') + ' ' }}<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">admin</code>{{ ' ' + uiText('username. We email a 6-digit code to confirm the address is yours.') }}
               </p>
             </div>
             <div class="px-6 py-4">
-              <label for="admin-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+              <label for="admin-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ uiText('Email') }}</label>
               <div class="mt-1 flex gap-2">
                 <input
                   type="email"
@@ -305,7 +304,7 @@
                   type="text"
                   inputmode="numeric"
                   autocomplete="one-time-code"
-                  aria-label="Confirmation code"
+                  :aria-label="uiText('Confirmation code')"
                   :placeholder="uiText('6-digit code')"
                   v-model="adminEmailCode"
                   :disabled="savingAdminEmail"
@@ -330,7 +329,7 @@
                   <svg class="h-4 w-4 text-status-success-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
-                  <span class="text-status-success-700 dark:text-status-success-400">Saved — you can now sign in with this email</span>
+                  <span class="text-status-success-700 dark:text-status-success-400">{{ uiText('Saved — you can now sign in with this email') }}</span>
                 </template>
                 <template v-else-if="adminEmailError">
                   <span class="text-status-danger-600 dark:text-status-danger-400">{{ adminEmailError }}</span>
@@ -339,7 +338,7 @@
                   <span class="text-gray-500 dark:text-gray-400" data-testid="admin-email-status">{{ adminEmailCodeSent ? `Code sent to ${adminEmailInput.trim()} — it expires in 10 minutes.` : `Current: ${adminEmailCurrent}` }}</span>
                 </template>
                 <template v-else>
-                  <span class="text-state-autonomous-700 dark:text-state-autonomous-400">No email set — you currently sign in as <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">admin</code></span>
+                  <span class="text-state-autonomous-700 dark:text-state-autonomous-400">{{ uiText('No email set — you currently sign in as') + ' ' }}<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">admin</code></span>
                 </template>
               </div>
             </div>
@@ -353,7 +352,7 @@
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <h2 class="text-lg font-medium text-gray-900 dark:text-white">Platform</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Core platform configuration.
+                {{ uiText('Core platform configuration.') }}
               </p>
             </div>
 
@@ -427,7 +426,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                       </svg>
                       <span class="text-state-autonomous-700 dark:text-state-autonomous-400">
-                        Not configured — required for Telegram bots and public links
+                        {{ uiText('Not configured — required for Telegram bots and public links') }}
                       </span>
                     </template>
                   </div>
@@ -436,7 +435,7 @@
                        lines live in `onboarding/hardeningGuide.js`, so this
                        field and the first-run step cannot drift apart. -->
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    The externally-accessible URL of this Trinity instance (e.g. <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">https://your-domain.com</code>).
+                    {{ uiText('The externally-accessible URL of this Trinity instance (e.g.') + ' ' }}<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">https://your-domain.com</code>).
                     {{ DOMAIN_BENEFIT }}
                     It is the address Telegram, WhatsApp and VoIP call back on, the one Slack's
                     OAuth returns to, and the base for every shareable public link, workspace
@@ -449,7 +448,7 @@
                 <!-- Platform Default Model (#831) -->
                 <div v-if="isAdmin">
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Default Model
+                    {{ uiText('Default Model') }}
                   </label>
                   <div class="mt-1 flex gap-2 items-center">
                     <!-- #2197 — `min-w-0`. A flex item defaults to
@@ -492,8 +491,7 @@
                     {{ uiText('Saved') }}
                   </div>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    Model used for schedules and chats where no model is explicitly selected.
-                    Changes take effect on the next execution — no restart required.
+                    {{ uiText('Model used for schedules and chats where no model is explicitly selected.\n                    Changes take effect on the next execution — no restart required.') }}
                   </p>
                 </div>
 
@@ -501,7 +499,7 @@
                 <div v-if="isAdmin" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
                   <label class="flex items-center justify-between cursor-pointer">
                     <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Require verified email for new agents
+                      {{ uiText('Require verified email for new agents') }}
                     </span>
                     <input
                       type="checkbox"
@@ -518,17 +516,14 @@
                     {{ uiText('Saved') }}
                   </div>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    Secure-by-default. When on, newly created agents require a verified email on
-                    incoming DMs / public chat / shared access. Applies to <strong>new agents
-                    only</strong> — existing agents keep their current setting, and owners can
-                    override per agent in the agent's Settings › Channels.
+                    {{ uiText('Secure-by-default. When on, newly created agents require a verified email on\n                    incoming DMs / public chat / shared access. Applies to') + ' ' }}<strong>{{ uiText('new agents\n                    only') }}</strong>{{ ' ' + uiText('— existing agents keep their current setting, and owners can\n                    override per agent in the agent\'s Settings › Channels.') }}
                   </p>
                 </div>
 
                 <!-- Fleet Capacity (#506) — admin-set ceiling on per-agent max_parallel_tasks -->
                 <div v-if="isAdmin" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
                   <label for="max-parallel-ceiling" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Fleet capacity ceiling
+                    {{ uiText('Fleet capacity ceiling') }}
                   </label>
                   <div class="mt-1 flex gap-2 items-center">
                     <input
@@ -558,18 +553,15 @@
                     {{ ceilingError }}
                   </p>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    Maximum parallel tasks any single agent is allowed to consume on this host
-                    ({{ ceilingMin }}–{{ ceilingMax }}). Owners pick a per-agent value within this
-                    ceiling; existing agents above it are clamped at runtime.
+                    {{ t('settings.capacityBody', { min: ceilingMin, max: ceilingMax }) }}
                   </p>
                 </div>
 
                 <!-- Proactive message limits (#1609) — admin-tunable per-hour caps on agent-INITIATED channel sends -->
                 <div v-if="isAdmin" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-                  <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">Proactive message limits</h3>
+                  <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ uiText('Proactive message limits') }}</h3>
                   <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Per-hour caps on messages an agent <span class="font-medium">initiates</span> to Slack, Telegram, and direct messages (anti-spam).
-                    Replies to inbound messages are never limited by these. Set <span class="font-medium">0</span> to disable a cap (unlimited).
+                    {{ uiText('Per-hour caps on messages an agent initiates to Slack, Telegram, and direct messages (anti-spam). Replies to inbound messages are never limited by these. Set 0 to disable a cap (unlimited).') }}
                   </p>
                   <div class="mt-3 space-y-2.5">
                     <div v-for="row in PROACTIVE_ROWS" :key="row.key" class="flex items-center gap-3">
@@ -606,10 +598,9 @@
                 <div v-if="isAdmin" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
                   <h3 class="text-sm font-medium text-gray-900 dark:text-white">Brain Orb</h3>
                   <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Per-agent 3D knowledge-graph surface for agents with the
+                    {{ uiText('Per-agent 3D knowledge-graph surface for agents with the') }}
                     <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">brain-orb</code>
-                    capability. Changes apply immediately — no restart; users with open
-                    sessions pick them up on the next page load.
+                    {{ uiText('capability. Changes apply immediately — no restart; users with open\n                    sessions pick them up on the next page load.') }}
                   </p>
                   <div class="mt-3 space-y-3">
                     <div v-for="flag in brainOrbFlagRows" :key="flag.key">
@@ -619,12 +610,12 @@
                           <span
                             v-if="brainOrb[flag.key].source === 'override'"
                             class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-action-primary-100 text-action-primary-800 dark:bg-action-primary-900 dark:text-action-primary-200"
-                            title="A stored setting overrides the environment variable"
+                            :title="uiText('A stored setting overrides the environment variable')"
                           >override</span>
                           <span
                             v-else-if="brainOrb[flag.key].source === 'env'"
                             class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300"
-                            title="Enabled by the environment variable; no stored override"
+                            :title="uiText('Enabled by the environment variable; no stored override')"
                           >env</span>
                         </span>
                         <input
@@ -639,7 +630,7 @@
                         {{ flag.hint }}
                         <template v-if="flag.key === 'voice_enabled' && !brainOrbGeminiKey">
                           <span class="text-state-autonomous-700 dark:text-state-autonomous-400">
-                            GEMINI_API_KEY is not configured (env-only) — voice stays unavailable even when on.
+                            {{ uiText('GEMINI_API_KEY is not configured (env-only) — voice stays unavailable even when on.') }}
                           </span>
                         </template>
                         <button
@@ -647,7 +638,7 @@
                           @click="clearBrainOrbFlag(flag.key)"
                           :disabled="savingBrainOrb"
                           class="ml-1 text-action-primary-600 dark:text-action-primary-400 hover:underline disabled:opacity-50"
-                        >Reset to env/default</button>
+                        >{{ uiText('Reset to env/default') }}</button>
                       </p>
                     </div>
                   </div>
@@ -667,24 +658,23 @@
 
                 <!-- ElevenLabs / Voice platform settings (trinity-enterprise#117) -->
                 <div v-if="isAdmin" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-                  <h3 class="text-sm font-medium text-gray-900 dark:text-white">Voice (ElevenLabs)</h3>
+                  <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Voice (ElevenLabs)') }}</h3>
                   <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    API key + default voice for outbound voice replies. Agents with voice enabled can
-                    reply with a spoken voice note on messaging channels. Changes apply immediately — no restart.
+                    {{ uiText('API key + default voice for outbound voice replies. Agents with voice enabled can\n                    reply with a spoken voice note on messaging channels. Changes apply immediately — no restart.') }}
                   </p>
 
                   <!-- API key -->
                   <div class="mt-3">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      ElevenLabs API key
+                      {{ uiText('ElevenLabs API key') }}
                       <span
                         v-if="elevenLabs.keyConfigured"
                         class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-status-success-100 text-status-success-800 dark:bg-status-success-900 dark:text-status-success-200"
-                      >{{ elevenLabs.keySource === 'env' ? 'configured (env)' : 'configured' }}</span>
+                      >{{ elevenLabs.keySource === 'env' ? uiText('configured (env)') : uiText('configured') }}</span>
                       <span
                         v-else
                         class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300"
-                      >not set</span>
+                      >{{ uiText('not set') }}</span>
                       <!-- #2695: "configured" is presence; this is whether the key can
                            TRANSCRIBE. ElevenLabs permissions are per endpoint, so a key
                            that speaks may still refuse speech-to-text — and then the
@@ -744,12 +734,12 @@
 
                   <!-- Default voice id -->
                   <div class="mt-3">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Default voice ID</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Default voice ID') }}</label>
                     <div class="flex gap-2">
                       <input
                         v-model="elevenLabs.defaultVoiceId"
                         type="text"
-                        placeholder="e.g. 21m00Tcm4TlvDq8ikWAM"
+                        :placeholder="uiText('e.g. 21m00Tcm4TlvDq8ikWAM')"
                         :disabled="savingElevenLabs"
                         class="flex-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md px-3 py-1.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-action-primary-500 disabled:opacity-50"
                       />
@@ -761,7 +751,7 @@
                       >{{ uiText('Save') }}</button>
                     </div>
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                      Agents without their own voice ID fall back to this one.
+                      {{ uiText('Agents without their own voice ID fall back to this one.') }}
                     </p>
                   </div>
 
@@ -988,7 +978,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                       <span class="text-gray-600 dark:text-gray-400">
-                        Optional - required for GitHub repository initialization
+                        {{ uiText('Optional - required for GitHub repository initialization') }}
                       </span>
                     </template>
                   </div>
@@ -996,12 +986,12 @@
                   <div v-if="githubPatPropagation" class="mt-2 text-sm">
                     <template v-if="githubPatPropagation.error">
                       <div class="text-status-danger-600 dark:text-status-danger-400">
-                        PAT saved, but propagation failed: {{ githubPatPropagation.error }}
+                        {{ t('settings.patFailed', { error: githubPatPropagation.error }) }}
                       </div>
                     </template>
                     <template v-else-if="githubPatPropagation.total_running === 0">
                       <div class="text-gray-600 dark:text-gray-400">
-                        PAT updated. No running agents to propagate to.
+                        {{ uiText('PAT updated. No running agents to propagate to.') }}
                       </div>
                     </template>
                     <template v-else>
@@ -1011,10 +1001,10 @@
                            Reaching nothing is the loudest state here, not the
                            quietest. -->
                       <div v-if="!githubPatPropagation.updated.length" class="text-status-danger-600 dark:text-status-danger-400">
-                        PAT saved, but applied to <strong>0 of {{ githubPatPropagation.total_running }}</strong> running agent{{ githubPatPropagation.total_running === 1 ? '' : 's' }} — they keep using the previous token until restarted.
+                        {{ t('settings.patNone', { total: githubPatPropagation.total_running, count: githubPatPropagation.total_running }) }}
                       </div>
                       <div v-else :class="githubPatPropagation.failed.length ? 'text-status-warning-700 dark:text-status-warning-400' : 'text-status-success-700 dark:text-status-success-400'">
-                        PAT updated and applied to {{ githubPatPropagation.updated.length }} of {{ githubPatPropagation.total_running }} running agent{{ githubPatPropagation.total_running === 1 ? '' : 's' }}.
+                        {{ t('settings.patSome', { updated: githubPatPropagation.updated.length, total: githubPatPropagation.total_running, count: githubPatPropagation.total_running }) }}
                       </div>
                       <!-- The .env write only lands on the next restart; the
                            remote rewrite is what makes git work NOW. Surfaced
@@ -1024,7 +1014,7 @@
                         v-if="githubPatPropagation.updated.length && (githubPatPropagation.remotes_updated ?? 0) < githubPatPropagation.updated.length"
                         class="mt-1 text-status-warning-700 dark:text-status-warning-400"
                       >
-                        Git remotes re-templated on {{ githubPatPropagation.remotes_updated ?? 0 }} of {{ githubPatPropagation.updated.length }} — the rest pick the token up for git on their next restart.
+                        {{ t('settings.patRemotes', { done: githubPatPropagation.remotes_updated ?? 0, total: githubPatPropagation.updated.length }) }}
                       </div>
                       <div v-if="githubPatPropagation.failed.length" class="mt-1 text-status-danger-600 dark:text-status-danger-400">
                         Failed: {{ githubPatPropagation.failed.map(a => a.agent_name).join(', ') }}
@@ -1035,7 +1025,7 @@
                     </template>
                   </div>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    Required for creating and pushing agents to GitHub repositories. Get your token at
+                    {{ uiText('Required for creating and pushing agents to GitHub repositories. Get your token at') }}
                     <a href="https://github.com/settings/tokens/new" target="_blank" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">
                       github.com/settings/tokens
                     </a>
@@ -1060,9 +1050,9 @@
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <div class="flex items-center justify-between">
                 <div>
-                  <h2 class="text-lg font-medium text-gray-900 dark:text-white">Slack Integration</h2>
+                  <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Slack Integration') }}</h2>
                   <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Connect your Slack workspace to route messages to Trinity agents.
+                    {{ uiText('Connect your Slack workspace to route messages to Trinity agents.') }}
                   </p>
                 </div>
                 <span class="flex items-center gap-2">
@@ -1080,7 +1070,7 @@
             <div class="px-6 py-4">
               <div class="space-y-4">
                 <!-- OAuth Credentials -->
-                <h3 class="text-sm font-medium text-gray-900 dark:text-white">OAuth Credentials</h3>
+                <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('OAuth Credentials') }}</h3>
 
                 <!-- Slack Client ID -->
                 <div>
@@ -1098,14 +1088,14 @@
                     />
                   </div>
                   <div v-if="slackSettings.client_id?.configured" class="mt-1 text-xs text-status-success-700 dark:text-status-success-400">
-                    ✓ Configured ({{ slackSettings.client_id.source === 'settings' ? 'from settings' : 'from environment' }})
+                    {{ slackSettings.client_id.source === 'settings' ? uiText('✓ Configured (from settings)') : uiText('✓ Configured (from environment)') }}
                   </div>
                 </div>
 
                 <!-- Slack Client Secret -->
                 <div>
                   <label for="slack-client-secret" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Client Secret
+                    {{ uiText('Client Secret') }}
                   </label>
                   <div class="mt-1 relative">
                     <input
@@ -1131,14 +1121,14 @@
                     </button>
                   </div>
                   <div v-if="slackSettings.client_secret?.configured" class="mt-1 text-xs text-status-success-700 dark:text-status-success-400">
-                    ✓ Configured ({{ slackSettings.client_secret.source === 'settings' ? 'from settings' : 'from environment' }})
+                    {{ slackSettings.client_secret.source === 'settings' ? uiText('✓ Configured (from settings)') : uiText('✓ Configured (from environment)') }}
                   </div>
                 </div>
 
                 <!-- Slack Signing Secret -->
                 <div>
                   <label for="slack-signing-secret" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Signing Secret
+                    {{ uiText('Signing Secret') }}
                   </label>
                   <div class="mt-1 relative">
                     <input
@@ -1164,7 +1154,7 @@
                     </button>
                   </div>
                   <div v-if="slackSettings.signing_secret?.configured" class="mt-1 text-xs text-status-success-700 dark:text-status-success-400">
-                    ✓ Configured ({{ slackSettings.signing_secret.source === 'settings' ? 'from settings' : 'from environment' }})
+                    {{ slackSettings.signing_secret.source === 'settings' ? uiText('✓ Configured (from settings)') : uiText('✓ Configured (from environment)') }}
                   </div>
                 </div>
 
@@ -1179,7 +1169,7 @@
                       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Save Credentials
+                    {{ uiText('Save Credentials') }}
                   </button>
                   <button
                     v-if="slackHasStoredCredentials"
@@ -1191,28 +1181,28 @@
                       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Remove Credentials
+                    {{ uiText('Remove Credentials') }}
                   </button>
                   <span v-if="slackSaveSuccess" class="text-sm text-status-success-700 dark:text-status-success-400">
-                    ✓ Saved
+                    {{ uiText('✓ Saved') }}
                   </span>
                 </div>
 
                 <!-- Divider -->
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
-                  <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-3">Transport Connection</h3>
+                  <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-3">{{ uiText('Transport Connection') }}</h3>
                 </div>
 
                 <!-- Transport Mode (Socket Mode only for now) -->
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Transport Mode</label>
-                  <p class="text-sm text-gray-600 dark:text-gray-400">Socket Mode <span class="text-xs text-gray-400">(outbound WebSocket, no public URL needed)</span></p>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Transport Mode') }}</label>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">{{ uiText('Socket Mode') + ' ' }}<span class="text-xs text-gray-400">{{ uiText('(outbound WebSocket, no public URL needed)') }}</span></p>
                 </div>
 
                 <!-- App Token (for Socket Mode) -->
                 <div v-if="slackTransportMode === 'socket'">
                   <label for="slack-app-token" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    App Token
+                    {{ uiText('App Token') }}
                   </label>
                   <div class="mt-1 relative">
                     <input
@@ -1238,10 +1228,10 @@
                     </button>
                   </div>
                   <div v-if="slackTransportStatus.app_token_configured" class="mt-1 text-xs text-status-success-700 dark:text-status-success-400">
-                    ✓ App token configured
+                    {{ uiText('✓ App token configured') }}
                   </div>
                   <p class="mt-1 text-xs text-gray-400">
-                    From Slack App &gt; Basic Information &gt; App-Level Tokens (scope: <code class="px-0.5 bg-gray-200 dark:bg-gray-600 rounded">connections:write</code>)
+                    {{ uiText('From Slack App &gt; Basic Information &gt; App-Level Tokens (scope:') + ' ' }}<code class="px-0.5 bg-gray-200 dark:bg-gray-600 rounded">connections:write</code>)
                   </p>
                 </div>
 
@@ -1261,7 +1251,7 @@
                     {{ connectingSlack ? 'Connecting...' : 'Connect' }}
                   </button>
                   <span v-if="slackTransportStatus.connected" class="text-sm text-status-success-700 dark:text-status-success-400">
-                    ✓ Socket Mode active
+                    {{ uiText('✓ Socket Mode active') }}
                   </span>
 
                   <!-- Install to Workspace (OAuth) -->
@@ -1277,13 +1267,13 @@
                     {{ slackTransportStatus.workspaces.length > 0 ? 'Reinstall to Workspace' : 'Install to Workspace' }}
                   </button>
                   <span v-if="slackInstallSuccess" class="text-sm text-status-success-700 dark:text-status-success-400">
-                    ✓ Workspace installed
+                    {{ uiText('✓ Workspace installed') }}
                   </span>
                 </div>
 
                 <!-- Connected Workspaces -->
                 <div v-if="slackTransportStatus.workspaces.length > 0">
-                  <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Connected Workspaces</p>
+                  <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ uiText('Connected Workspaces') }}</p>
                   <div class="space-y-2">
                     <div
                       v-for="ws in slackTransportStatus.workspaces"
@@ -1310,17 +1300,17 @@
                 <!-- Setup Instructions -->
                 <details class="mt-2">
                   <summary class="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer hover:text-action-primary-600 dark:hover:text-action-primary-400">
-                    Setup Instructions
+                    {{ uiText('Setup Instructions') }}
                   </summary>
                   <div class="mt-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 space-y-2">
-                    <p><strong>1.</strong> Create a Slack App at <a href="https://api.slack.com/apps" target="_blank" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">api.slack.com/apps</a></p>
-                    <p><strong>2.</strong> Copy <strong>{{ uiText('Client ID') }}</strong>, <strong>Client Secret</strong>, and <strong>Signing Secret</strong> from Basic Information and save above</p>
-                    <p><strong>3.</strong> Add Bot Token Scopes: <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:history</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:write</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">chat:write</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">chat:write.customize</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">users:read.email</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">app_mentions:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">channels:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">channels:manage</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">reactions:write</code></p>
-                    <p><strong>4.</strong> Enable <strong>Socket Mode</strong> and create an App-Level Token with <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">connections:write</code> scope. Paste it above as App Token.</p>
-                    <p><strong>5.</strong> Subscribe to events: <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">message.im</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">app_mention</code></p>
-                    <p><strong>6.</strong> Add OAuth Redirect URL: <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs break-all">https://YOUR_DOMAIN/api/public/slack/oauth/callback</code></p>
-                    <p><strong>7.</strong> Click <strong>{{ uiText('Connect') }}</strong> above to start receiving messages</p>
-                    <p><strong>8.</strong> Install the app to your workspace, then bind agents to channels from each agent's Settings › Channels</p>
+                    <p><strong>1.</strong>{{ ' ' + uiText('Create a Slack App at') + ' ' }}<a href="https://api.slack.com/apps" target="_blank" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">api.slack.com/apps</a></p>
+                    <p><strong>2.</strong> Copy <strong>{{ uiText('Client ID') }}</strong>, <strong>{{ uiText('Client Secret') }}</strong>{{ uiText(', and') + ' ' }}<strong>{{ uiText('Signing Secret') }}</strong>{{ ' ' + uiText('from Basic Information and save above') }}</p>
+                    <p><strong>3.</strong>{{ ' ' + uiText('Add Bot Token Scopes:') + ' ' }}<code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:history</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">im:write</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">chat:write</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">chat:write.customize</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">users:read.email</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">app_mentions:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">channels:read</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">channels:manage</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">reactions:write</code></p>
+                    <p><strong>4.</strong> Enable <strong>{{ uiText('Socket Mode') }}</strong>{{ ' ' + uiText('and create an App-Level Token with') + ' ' }}<code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">connections:write</code>{{ ' ' + uiText('scope. Paste it above as App Token.') }}</p>
+                    <p><strong>5.</strong>{{ ' ' + uiText('Subscribe to events:') + ' ' }}<code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">message.im</code>, <code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs">app_mention</code></p>
+                    <p><strong>6.</strong>{{ ' ' + uiText('Add OAuth Redirect URL:') + ' ' }}<code class="px-1 py-0.5 bg-gray-200 dark:bg-gray-600 rounded text-xs break-all">https://YOUR_DOMAIN/api/public/slack/oauth/callback</code></p>
+                    <p><strong>7.</strong> Click <strong>{{ uiText('Connect') }}</strong>{{ ' ' + uiText('above to start receiving messages') }}</p>
+                    <p><strong>8.</strong>{{ ' ' + uiText('Install the app to your workspace, then bind agents to channels from each agent\'s Settings › Channels') }}</p>
                   </div>
                 </details>
               </div>
@@ -1344,10 +1334,9 @@
           <!-- Trinity Prompt Section -->
           <div v-if="activeTab === 'general'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">Trinity Prompt</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Trinity Prompt') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Custom instructions added to every agent's instructions on each chat and task turn.
-                A saved change applies from the next turn — no restart needed.
+                {{ uiText('Custom instructions added to every agent\'s instructions on each chat and task turn.\n                A saved change applies from the next turn — no restart needed.') }}
               </p>
             </div>
 
@@ -1355,7 +1344,7 @@
               <div class="space-y-4">
                 <div>
                   <label for="trinity-prompt" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Custom Instructions
+                    {{ uiText('Custom Instructions') }}
                   </label>
                   <div class="mt-1">
                     <textarea
@@ -1363,18 +1352,12 @@
                       v-model="trinityPrompt"
                       rows="15"
                       class="shadow-sm focus:ring-action-primary-500 focus:border-action-primary-500 block w-full sm:text-sm border border-gray-300 dark:border-gray-600 rounded-md font-mono bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
-                      placeholder="Enter custom instructions for all agents...
-
-Example:
-- Always use TypeScript for new files
-- Follow the project's coding conventions
-- Check for security vulnerabilities before committing"
+                      :placeholder="uiText('Enter custom instructions for all agents...\n\nExample:\n- Always use TypeScript for new files\n- Follow the project\'s coding conventions\n- Check for security vulnerabilities before committing')"
                       :disabled="saving"
                     ></textarea>
                   </div>
                   <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    This content appears under a "## Custom Instructions" heading in each agent's instructions.
-                    Supports Markdown formatting.
+                    {{ uiText('This content appears under a "## Custom Instructions" heading in each agent\'s instructions.\n                    Supports Markdown formatting.') }}
                   </p>
                 </div>
 
@@ -1412,10 +1395,9 @@ Example:
           <!-- Build Info Section (#926) -->
           <div v-if="activeTab === 'general'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">Build Info</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Build Info') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Provenance of the currently-running backend image. Populated at <code>docker compose build</code> time
-                via <code>scripts/deploy/start.sh</code> (#926).
+                {{ uiText('Provenance of the currently-running backend image. Populated at') + ' ' }}<code>docker compose build</code>{{ ' ' + uiText('time\n                via') + ' ' }}<code>scripts/deploy/start.sh</code> (#926).
               </p>
             </div>
             <div class="px-6 py-4">
@@ -1423,14 +1405,14 @@ Example:
                 {{ uiText('Loading…') }}
               </div>
               <div v-else-if="buildInfo.error.value" class="text-sm text-status-danger-600 dark:text-status-danger-400">
-                Failed to load build info.
+                {{ uiText('Failed to load build info.') }}
               </div>
               <div
                 v-else-if="buildInfo.isMissing.value"
                 class="text-sm text-gray-600 dark:text-gray-400"
               >
-                Build metadata not available — rebuild with
-                <code class="font-mono">scripts/deploy/start.sh</code> to populate.
+                {{ uiText('Build metadata not available — rebuild with') }}
+                <code class="font-mono">scripts/deploy/start.sh</code>{{ ' ' + uiText('to populate.') }}
               </div>
               <dl v-else-if="buildInfo.info.value" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
                 <div>
@@ -1449,15 +1431,15 @@ Example:
                   </dd>
                 </div>
                 <div class="sm:col-span-2">
-                  <dt class="text-gray-500 dark:text-gray-400">Commit subject</dt>
+                  <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Commit subject') }}</dt>
                   <dd class="text-gray-900 dark:text-white break-words">{{ buildInfo.info.value.git_commit_subject }}</dd>
                 </div>
                 <div>
-                  <dt class="text-gray-500 dark:text-gray-400">Commit timestamp</dt>
+                  <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Commit timestamp') }}</dt>
                   <dd class="font-mono text-gray-900 dark:text-white text-xs">{{ buildInfo.info.value.git_commit_timestamp }}</dd>
                 </div>
                 <div>
-                  <dt class="text-gray-500 dark:text-gray-400">Build date</dt>
+                  <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Build date') }}</dt>
                   <dd class="font-mono text-gray-900 dark:text-white text-xs">{{ buildInfo.info.value.build_date }}</dd>
                 </div>
               </dl>
@@ -1478,7 +1460,7 @@ Example:
                 class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm mt-3 pt-3 border-t border-gray-200 dark:border-gray-700"
               >
                 <div>
-                  <dt class="text-gray-500 dark:text-gray-400">Install source</dt>
+                  <dt class="text-gray-500 dark:text-gray-400">{{ uiText('Install source') }}</dt>
                   <dd class="text-gray-900 dark:text-white">
                     <span>{{ installSourceLabel }}</span>
                     <span class="ml-2 text-xs font-mono opacity-60">{{ installSourceRaw }}</span>
@@ -1512,10 +1494,9 @@ Example:
           <!-- Email Whitelist Section (Phase 12.4) -->
           <div v-if="activeTab === 'access'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">Email Whitelist</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Email Whitelist') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Manage whitelisted emails for email-based authentication.
-                Only whitelisted users can login with email verification codes.
+                {{ uiText('Manage whitelisted emails for email-based authentication.\n                Only whitelisted users can login with email verification codes.') }}
               </p>
             </div>
 
@@ -1533,7 +1514,7 @@ Example:
                   />
                   <BaseSelect
                     v-model="newEmailRole"
-                    aria-label="Role on first sign-in"
+                    :aria-label="uiText('Role on first sign-in')"
                     data-testid="whitelist-role"
                     :disabled="addingEmail"
                     class="w-56 shrink-0"
@@ -1552,7 +1533,7 @@ Example:
                       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Add Email
+                    {{ uiText('Add Email') }}
                   </button>
                 </div>
                 <InlineError :message="whitelistAddError" data-testid="whitelist-add-error" @dismiss="whitelistAddError = ''" />
@@ -1569,9 +1550,9 @@ Example:
                         <th
                           scope="col"
                           class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
-                          title="The role an account gets the first time it signs in. Change an existing account's role in User Management."
+                          :title="uiText('The role an account gets the first time it signs in. Change an existing account\'s role in User Management.')"
                         >
-                          Role at first sign-in
+                          {{ uiText('Role at first sign-in') }}
                         </th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                           {{ uiText('Source') }}
@@ -1592,7 +1573,7 @@ Example:
                       </tr>
                       <tr v-else-if="emailWhitelist.length === 0">
                         <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-                          No whitelisted emails. Add one above to get started.
+                          {{ uiText('No whitelisted emails. Add one above to get started.') }}
                         </td>
                       </tr>
                       <tr v-else v-for="entry in emailWhitelist" :key="entry.id" class="hover:bg-gray-50 dark:hover:bg-gray-700">
@@ -1604,7 +1585,7 @@ Example:
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                           <span v-if="entry.source === 'agent_sharing'" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
-                            🤝 Auto (Agent Sharing)
+                            {{ uiText('🤝 Auto (Agent Sharing)') }}
                           </span>
                           <span v-else class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200">
                             {{ whitelistSourceLabel(entry.source) }}
@@ -1628,9 +1609,7 @@ Example:
                 </div>
 
                 <p :class="[HELP_CLASS, 'mt-2']">
-                  💡 Sharing an agent adds no one here: people an agent is shared with sign in to the
-                  Workspace with an emailed code. An email added here gets a platform account at the role
-                  you pick — <code>user</code> works in the Workspace only.
+                  {{ uiText('💡 Sharing an agent adds no one here: people an agent is shared with sign in to the\n                  Workspace with an emailed code. An email added here gets a platform account at the role\n                  you pick —') + ' ' }}<code>user</code>{{ ' ' + uiText('works in the Workspace only.') }}
                 </p>
               </div>
             </div>
@@ -1639,19 +1618,19 @@ Example:
           <!-- User Management Section (ROLE-001) -->
           <div v-if="activeTab === 'access'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">User Management</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('User Management') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Manage user roles. Roles control what actions each user can perform on the platform.
+                {{ uiText('Manage user roles. Roles control what actions each user can perform on the platform.') }}
               </p>
             </div>
 
             <div class="px-6 py-4">
               <!-- Role legend -->
               <div class="flex flex-wrap gap-2 mb-4 text-xs text-gray-500 dark:text-gray-400">
-                <span class="font-medium">Roles:</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent-purple-100 text-accent-purple-800 dark:bg-accent-purple-900 dark:text-accent-purple-200">admin — full control</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-action-primary-100 text-action-primary-800 dark:bg-action-primary-900 dark:text-action-primary-200">creator — create &amp; manage agents</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">operator — run existing agents</span>
+                <span class="font-medium">{{ uiText('Roles:') }}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent-purple-100 text-accent-purple-800 dark:bg-accent-purple-900 dark:text-accent-purple-200">{{ uiText('admin — full control') }}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-action-primary-100 text-action-primary-800 dark:bg-action-primary-900 dark:text-action-primary-200">{{ uiText('creator — create &amp; manage agents') }}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">{{ uiText('operator — run existing agents') }}</span>
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200">{{ WORKSPACE_ONLY_ROLE_LABEL }}</span>
               </div>
 
@@ -1669,12 +1648,10 @@ Example:
               >
                 <template v-if="workspaceOnlyCount">
                 <span>
-                  {{ workspaceOnlyCount }} {{ workspaceOnlyCount === 1 ? 'account works' : 'accounts work' }}
-                  in the Workspace only (role <code>user</code>). Raise anyone who operates agents to
-                  <code>{{ uiText('operator') }}</code>.
+                  {{ t('settings.workspaceOnly', { count: workspaceOnlyCount }) }}
                 </span>
                 <BaseButton variant="ghost" size="sm" type="button" @click="showWorkspaceOnlyUsers = !showWorkspaceOnlyUsers">
-                  {{ showWorkspaceOnlyUsers ? 'Show all users' : 'Show only these' }}
+                  {{ showWorkspaceOnlyUsers ? uiText('Show all users') : uiText('Show only these') }}
                 </BaseButton>
                 </template>
               </div>
@@ -1688,13 +1665,13 @@ Example:
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                   <thead class="bg-gray-50 dark:bg-gray-700">
                     <tr>
-                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">User</th>
-                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Email</th>
+                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ uiText('User') }}</th>
+                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ uiText('Email') }}</th>
                       <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ uiText('Role') }}</th>
-                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Last Login</th>
+                      <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ uiText('Last Login') }}</th>
                       <!-- #995 — enterprise user management actions; column only when entitled -->
                       <th v-if="umEntitled" scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                        Management
+                        {{ uiText('Management') }}
                         <span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-200 align-middle">PRO</span>
                       </th>
                     </tr>
@@ -1706,7 +1683,7 @@ Example:
                       </td>
                     </tr>
                     <tr v-else-if="usersList.length === 0">
-                      <td :colspan="umEntitled ? 5 : 4" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">No users found.</td>
+                      <td :colspan="umEntitled ? 5 : 4" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">{{ uiText('No users found.') }}</td>
                     </tr>
                     <tr v-else v-for="u in visibleUsers" :key="u.username" class="hover:bg-gray-50 dark:hover:bg-gray-700">
                       <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
@@ -1772,15 +1749,15 @@ Example:
                 <div v-else-if="activityError" class="text-sm text-status-danger-600 dark:text-status-danger-400">{{ activityError }}</div>
                 <template v-else-if="activityData">
                   <div class="mb-4 rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3 text-sm">
-                    <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Total events</span><span class="font-medium text-gray-900 dark:text-gray-100">{{ activityData.summary.total }}</span></div>
-                    <div v-if="activityData.summary.last_seen" class="flex justify-between mt-1"><span class="text-gray-500 dark:text-gray-400">Last seen</span><span class="text-gray-900 dark:text-gray-100">{{ formatDate(activityData.summary.last_seen) }}</span></div>
-                    <div v-if="activityData.summary.first_seen" class="flex justify-between mt-1"><span class="text-gray-500 dark:text-gray-400">First seen</span><span class="text-gray-900 dark:text-gray-100">{{ formatDate(activityData.summary.first_seen) }}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">{{ uiText('Total events') }}</span><span class="font-medium text-gray-900 dark:text-gray-100">{{ activityData.summary.total }}</span></div>
+                    <div v-if="activityData.summary.last_seen" class="flex justify-between mt-1"><span class="text-gray-500 dark:text-gray-400">{{ uiText('Last seen') }}</span><span class="text-gray-900 dark:text-gray-100">{{ formatDate(activityData.summary.last_seen) }}</span></div>
+                    <div v-if="activityData.summary.first_seen" class="flex justify-between mt-1"><span class="text-gray-500 dark:text-gray-400">{{ uiText('First seen') }}</span><span class="text-gray-900 dark:text-gray-100">{{ formatDate(activityData.summary.first_seen) }}</span></div>
                     <div v-for="(n, et) in activityData.summary.by_event_type" :key="et" class="flex justify-between mt-1">
                       <span class="text-gray-500 dark:text-gray-400">{{ et }}</span><span class="text-gray-900 dark:text-gray-100">{{ n }}</span>
                     </div>
                   </div>
 
-                  <p v-if="!activityData.entries.length" class="text-sm text-gray-500 dark:text-gray-400">No recorded activity.</p>
+                  <p v-if="!activityData.entries.length" class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('No recorded activity.') }}</p>
                   <ul v-else class="space-y-2">
                     <li v-for="e in activityData.entries" :key="e.event_id" class="text-sm border-l-2 border-gray-200 dark:border-gray-600 pl-3 py-1">
                       <div class="flex items-center gap-2">
@@ -1845,7 +1822,7 @@ Example:
                   :disabled="savingMcpUrl"
                   class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50"
                 >
-                  Reset to Default
+                  {{ uiText('Reset to Default') }}
                 </button>
               </div>
 
@@ -1861,16 +1838,16 @@ Example:
           <!-- GitHub Templates Section (TMPL-001) -->
           <div v-if="activeTab === 'agents'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">GitHub Templates</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('GitHub Templates') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                 Configure which GitHub repositories appear as agent templates.
                 <!-- #1931: "Using defaults" is a lie about an empty set — the
                      shipped default list is now []. Say what is actually true. -->
                 <span v-if="githubTemplatesSource === 'defaults'" class="inline-flex items-center ml-2 px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300">
-                  No defaults configured
+                  {{ uiText('No defaults configured') }}
                 </span>
                 <span v-else class="inline-flex items-center ml-2 px-2 py-0.5 rounded-full text-xs font-medium bg-action-primary-100 text-action-primary-700 dark:bg-action-primary-900 dark:text-action-primary-300">
-                  Custom config
+                  {{ uiText('Custom config') }}
                 </span>
               </p>
             </div>
@@ -1890,7 +1867,7 @@ Example:
                   <input
                     v-model="newTemplateName"
                     type="text"
-                    placeholder="Display name (optional)"
+                    :placeholder="uiText('Display name (optional)')"
                     class="w-48 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-action-primary-500 focus:border-action-primary-500 dark:bg-gray-700 dark:text-white text-sm"
                     :disabled="savingGithubTemplates"
                     @keyup.enter="addGithubTemplate"
@@ -1916,7 +1893,7 @@ Example:
                           Repository
                         </th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                          Display Name
+                          {{ uiText('Display Name') }}
                         </th>
                         <th scope="col" class="relative px-6 py-3">
                           <span class="sr-only">{{ uiText('Actions') }}</span>
@@ -1938,7 +1915,7 @@ Example:
                            here. -->
                       <tr v-else-if="githubTemplates.length === 0">
                         <td colspan="3" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-                          No GitHub templates configured. Trinity ships no defaults — add an <span class="font-mono">owner/repo</span> above to publish it to the Library.
+                          {{ uiText('No GitHub templates configured. Trinity ships no defaults — add an') + ' ' }}<span class="font-mono">owner/repo</span>{{ ' ' + uiText('above to publish it to the Library.') }}
                         </td>
                       </tr>
                       <tr v-else v-for="(tmpl, index) in githubTemplates" :key="tmpl.github_repo" class="hover:bg-gray-50 dark:hover:bg-gray-700">
@@ -1947,7 +1924,7 @@ Example:
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                           {{ tmpl.resolved_name || tmpl.display_name || '-' }}
-                          <span v-if="tmpl.display_name" class="ml-1 text-xs text-action-primary-500">(custom)</span>
+                          <span v-if="tmpl.display_name" class="ml-1 text-xs text-action-primary-500">{{ uiText('(custom)') }}</span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                           <button
@@ -1970,7 +1947,7 @@ Example:
                     :disabled="savingGithubTemplates || githubTemplatesSource === 'defaults'"
                     class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Reset to Defaults
+                    {{ uiText('Reset to Defaults') }}
                   </button>
                   <button
                     @click="saveGithubTemplates"
@@ -1981,7 +1958,7 @@ Example:
                       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Save Templates
+                    {{ uiText('Save Templates') }}
                   </button>
                 </div>
               </div>
@@ -1999,9 +1976,9 @@ Example:
           <!-- SSH Access Section -->
           <div v-if="activeTab === 'access'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">SSH Access</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('SSH Access') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Allow generating ephemeral SSH credentials for direct terminal access to agent containers.
+                {{ uiText('Allow generating ephemeral SSH credentials for direct terminal access to agent containers.') }}
               </p>
             </div>
 
@@ -2009,10 +1986,10 @@ Example:
               <div class="flex items-center justify-between">
                 <div>
                   <label for="ssh-access-toggle" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Enable SSH Access
+                    {{ uiText('Enable SSH Access') }}
                   </label>
                   <p class="text-sm text-gray-500 dark:text-gray-400">
-                    When enabled, the MCP tool <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">get_agent_ssh_access</code> can generate temporary SSH credentials.
+                    {{ uiText('When enabled, the MCP tool') + ' ' }}<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">get_agent_ssh_access</code>{{ ' ' + uiText('can generate temporary SSH credentials.') }}
                   </p>
                 </div>
                 <button
@@ -2045,9 +2022,9 @@ Example:
           <!-- Agent Quotas Section (QUOTA-001) -->
           <div v-if="activeTab === 'agents'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">Agent Quotas</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Agent Quotas') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Set the maximum number of agents each role can create. Set to 0 for unlimited.
+                {{ uiText('Set the maximum number of agents each role can create. Set to 0 for unlimited.') }}
               </p>
             </div>
 
@@ -2056,7 +2033,7 @@ Example:
               <div class="flex items-center justify-between">
                 <div>
                   <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Admin</label>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">Admins can always create unlimited agents</p>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">{{ uiText('Admins can always create unlimited agents') }}</p>
                 </div>
                 <span class="text-sm font-medium text-status-success-700 dark:text-status-success-400">Unlimited</span>
               </div>
@@ -2109,7 +2086,7 @@ Example:
               <!-- Legacy setting warning -->
               <div v-if="agentQuotaLegacy" class="rounded-md bg-status-warning-50 dark:bg-status-warning-900/20 p-3">
                 <p class="text-sm text-status-warning-700 dark:text-status-warning-400">
-                  Legacy setting <code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900/40 rounded text-xs">max_agents_per_user={{ agentQuotaLegacy }}</code> is active and used as fallback. Save per-role quotas to override it.
+                  {{ uiText('Legacy setting') + ' ' }}<code class="px-1 py-0.5 bg-status-warning-100 dark:bg-status-warning-900/40 rounded text-xs">max_agents_per_user={{ agentQuotaLegacy }}</code>{{ ' ' + uiText('is active and used as fallback. Save per-role quotas to override it.') }}
                 </p>
               </div>
 
@@ -2125,7 +2102,7 @@ Example:
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
-                  Save Quotas
+                  {{ uiText('Save Quotas') }}
                 </button>
               </div>
             </div>
@@ -2162,16 +2139,16 @@ Example:
                 class="mt-0.5 h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-action-primary-600 focus:ring-action-primary-500"
               />
               <span class="text-sm">
-                <span class="font-medium text-gray-700 dark:text-gray-300">Scheduled auto-sync</span>
+                <span class="font-medium text-gray-700 dark:text-gray-300">{{ uiText('Scheduled auto-sync') }}</span>
                 <span class="block text-xs text-gray-500 dark:text-gray-400">
-                  Pull the library on a schedule instead of clicking Sync Library.
+                  {{ uiText('Pull the library on a schedule instead of clicking Sync Library.') }}
                 </span>
               </span>
             </label>
 
             <div v-if="skillsAutomation.auto_sync_enabled" class="pl-7">
               <label for="skills-sync-interval" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Interval (seconds)
+                {{ uiText('Interval (seconds)') }}
               </label>
               <input
                 type="number"
@@ -2193,10 +2170,9 @@ Example:
                 class="mt-0.5 h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-action-primary-600 focus:ring-action-primary-500"
               />
               <span class="text-sm">
-                <span class="font-medium text-gray-700 dark:text-gray-300">Re-inject across the fleet after a sync</span>
+                <span class="font-medium text-gray-700 dark:text-gray-300">{{ uiText('Re-inject across the fleet after a sync') }}</span>
                 <span class="block text-xs text-gray-500 dark:text-gray-400">
-                  When the library commit changes, push updated skills to running agents.
-                  Stopped agents update on their next start.
+                  {{ uiText('When the library commit changes, push updated skills to running agents.\n                  Stopped agents update on their next start.') }}
                 </span>
               </span>
             </label>
@@ -2206,7 +2182,7 @@ Example:
               v-if="skillsAutomation.last_fleet_reinject"
               class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-300"
             >
-              <div class="font-medium text-gray-700 dark:text-gray-200">Last fleet re-inject</div>
+              <div class="font-medium text-gray-700 dark:text-gray-200">{{ uiText('Last fleet re-inject') }}</div>
               <div class="mt-1">
                 {{ formatDate(skillsAutomation.last_fleet_reinject.finished_at) }} —
                 {{ skillsAutomation.last_fleet_reinject.agents_injected }} updated,
@@ -2245,10 +2221,9 @@ Example:
           <!-- Default Avatars (AVATAR-003) -->
           <div v-if="activeTab === 'general'" class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-medium text-gray-900 dark:text-white">Default Avatars</h2>
+              <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Default Avatars') }}</h2>
               <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Generate AI avatars for all agents that don't have a custom one yet.
-                Uses the same Gemini image generation pipeline as custom avatars.
+                {{ uiText('Generate AI avatars for all agents that don\'t have a custom one yet.\n                Uses the same Gemini image generation pipeline as custom avatars.') }}
               </p>
             </div>
             <div class="px-6 py-4 space-y-4">
@@ -2291,20 +2266,20 @@ Example:
                 </svg>
               </div>
               <div class="ml-3">
-                <h3 class="text-sm font-medium text-blue-800 dark:text-blue-300">How it works</h3>
+                <h3 class="text-sm font-medium text-blue-800 dark:text-blue-300">{{ uiText('How it works') }}</h3>
                 <div class="mt-2 text-sm text-blue-700 dark:text-blue-400">
                   <ul class="list-disc list-inside space-y-1">
-                    <li>The Trinity Prompt is read on every chat and task turn, so a saved change reaches running agents from the next turn — no restart</li>
-                    <li>It is added after Trinity's platform instructions, under a "## Custom Instructions" heading</li>
-                    <li>Deploying a system manifest with a top-level <code>prompt:</code> replaces this setting for every agent</li>
-                    <li>Add fleet rules only — never copy platform instructions here, which agents already receive — and keep it short</li>
-                    <li>Use Markdown formatting for structured instructions</li>
+                    <li>{{ uiText('The Trinity Prompt is read on every chat and task turn, so a saved change reaches running agents from the next turn — no restart') }}</li>
+                    <li>{{ uiText('It is added after Trinity\'s platform instructions, under a "## Custom Instructions" heading') }}</li>
+                    <li>{{ uiText('Deploying a system manifest with a top-level') + ' ' }}<code>prompt:</code>{{ ' ' + uiText('replaces this setting for every agent') }}</li>
+                    <li>{{ uiText('Add fleet rules only — never copy platform instructions here, which agents already receive — and keep it short') }}</li>
+                    <li>{{ uiText('Use Markdown formatting for structured instructions') }}</li>
                   </ul>
                   <!-- docs/user-docs/agents/recommended-fleet-prompt.md, published under guides/ (#3206) -->
                   <p class="mt-2">
-                    See the
-                    <a href="https://docs.ability.ai/guides/recommended-fleet-prompt" target="_blank" rel="noopener noreferrer" data-testid="trinity-prompt-docs-link" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">recommended Trinity prompt</a>
-                    for fleet rules worth adding and what to leave out.
+                    {{ uiText('See the') }}
+                    <a href="https://docs.ability.ai/guides/recommended-fleet-prompt" target="_blank" rel="noopener noreferrer" data-testid="trinity-prompt-docs-link" class="text-action-primary-600 dark:text-action-primary-400 hover:underline">{{ uiText('recommended Trinity prompt') }}</a>
+                    {{ uiText('for fleet rules worth adding and what to leave out.') }}
                   </p>
                 </div>
               </div>
@@ -2336,7 +2311,7 @@ Example:
               </svg>
             </div>
             <div class="ml-3">
-              <p class="text-sm font-medium text-status-success-800 dark:text-status-success-300">Settings saved successfully!</p>
+              <p class="text-sm font-medium text-status-success-800 dark:text-status-success-300">{{ uiText('Settings saved successfully!') }}</p>
             </div>
           </div>
         </div>

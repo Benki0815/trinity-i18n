@@ -95,7 +95,7 @@
                 :class="showCronError ? 'text-status-danger-600 dark:text-status-danger-400' : 'text-gray-500 dark:text-gray-400'"
               >
                 <template v-if="showCronError"><span data-testid="cron-error">{{ cronVerdict.error }}</span></template>
-                <template v-else>Format: minute hour day month day_of_week (e.g., "0 9 * * *" for 9 AM daily)</template>
+                <template v-else>{{ uiText('Format: minute hour day month day_of_week (e.g., "0 9 * * *" for 9 AM daily)') }}</template>
               </p>
               <div class="mt-1 flex flex-wrap gap-1">
                 <!-- #925: presets come from the exported CRON_PRESETS so "presets
@@ -123,7 +123,7 @@
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description (optional)</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Description (optional)') }}</label>
               <input
                 v-model="formData.description"
                 type="text"
@@ -170,7 +170,7 @@
                   <option :value="300">5 minutes</option>
                   <option :value="900">15 minutes</option>
                   <option :value="1800">30 minutes</option>
-                  <option :value="3600">1 hour (default)</option>
+                  <option :value="3600">{{ uiText('1 hour (default)') }}</option>
                   <option :value="7200">2 hours</option>
                 </select>
               </div>
@@ -184,7 +184,7 @@
                   v-model="formData.max_retries"
                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
                 >
-                  <option :value="0">Disabled (default)</option>
+                  <option :value="0">{{ uiText('Disabled (default)') }}</option>
                   <option :value="1">1 retry</option>
                   <option :value="2">2 retries</option>
                   <option :value="3">3 retries</option>
@@ -198,7 +198,7 @@
                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
                 >
                   <option :value="30">30 seconds</option>
-                  <option :value="60">1 minute (default)</option>
+                  <option :value="60">{{ uiText('1 minute (default)') }}</option>
                   <option :value="120">2 minutes</option>
                   <option :value="300">5 minutes</option>
                   <option :value="600">10 minutes</option>
@@ -206,7 +206,7 @@
               </div>
             </div>
             <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">
-              Auto-retry failed executions. Rate-limited (429) failures use 2x delay.
+              {{ uiText('Auto-retry failed executions. Rate-limited (429) failures use 2x delay.') }}
             </p>
 
             <!-- Allowed Tools Section -->

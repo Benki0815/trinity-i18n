@@ -4,9 +4,7 @@
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
       {{ uiText('Make this agent reachable over the open') }}
       <a href="https://a2a-protocol.org" target="_blank" rel="noopener" class="text-action-primary-600 hover:underline">{{ uiText('A2A protocol') }}</a>
-      so external orchestrators (Google ADK, LangChain, Bedrock, another Trinity) can discover its
-      Agent Card and task it. Callers authenticate with a Trinity MCP API key; only identities you
-      allow-list below may task it.
+      {{ uiText('so external orchestrators (Google ADK, LangChain, Bedrock, another Trinity) can discover its\n      Agent Card and task it. Callers authenticate with a Trinity MCP API key; only identities you\n      allow-list below may task it.') }}
     </p>
 
     <!-- Toggle -->

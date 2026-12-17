@@ -29,8 +29,7 @@
           {{ status.enabled ? 'Exposed' : 'Not exposed' }}
         </div>
         <div class="text-xs text-gray-500 dark:text-gray-400">
-          No agent restart needed — the change appears in connected MCP clients
-          within a few seconds (the MCP server polls and refreshes their tool list).
+          {{ uiText('No agent restart needed — the change appears in connected MCP clients\n          within a few seconds (the MCP server polls and refreshes their tool list).') }}
         </div>
       </div>
     </div>
@@ -56,9 +55,7 @@
         Connect an external client
       </h4>
       <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
-        Copy a ready-to-paste config (Claude Code, Cursor, Claude Desktop) with a
-        scoped API key already embedded — no separate key steps. The key reaches
-        only this agent and is revocable below.
+        {{ uiText('Copy a ready-to-paste config (Claude Code, Cursor, Claude Desktop) with a\n        scoped API key already embedded — no separate key steps. The key reaches\n        only this agent and is revocable below.') }}
       </p>
 
       <!-- Loading connector state -->
@@ -157,10 +154,7 @@
               </div>
             </div>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-              The live key is shown only when generated. “Copy config” copies the
-              config with a placeholder — use “Regenerate &amp; copy” to embed a
-              fresh live key (this invalidates the old one). Revoking severs any
-              connected client.
+              {{ uiText('The live key is shown only when generated. “Copy config” copies the\n              config with a placeholder — use “Regenerate &amp; copy” to embed a\n              fresh live key (this invalidates the old one). Revoking severs any\n              connected client.') }}
             </p>
           </div>
 

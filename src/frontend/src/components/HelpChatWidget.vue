@@ -193,7 +193,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Your email <span class="font-normal text-gray-400">(optional)</span>
+                Your email <span class="font-normal text-gray-400">{{ uiText('(optional)') }}</span>
               </label>
               <input
                 v-model="bugEmail"
@@ -249,7 +249,7 @@
             </details>
 
             <p class="text-[11px] text-gray-500 dark:text-gray-400">
-              Secrets, tokens, and emails are automatically removed and shown above as <code>[REDACTED]</code> / <code>[email]</code> (re-checked on the server too).
+              Secrets, tokens, and emails are automatically removed and shown above as <code>[REDACTED]</code> / <code>[email]</code>{{ ' ' + uiText('(re-checked on the server too).') }}
             </p>
 
             <div v-if="bugError" class="p-2 rounded bg-status-danger-50 dark:bg-status-danger-900/20 border border-status-danger-200 dark:border-status-danger-800 text-xs text-status-danger-600 dark:text-status-danger-400">

@@ -240,9 +240,7 @@
         <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
           <h3 class="text-lg font-medium text-gray-900 dark:text-white">Upload Credential File</h3>
           <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            For cloud service-account JSON (.config/gcloud/…), TLS certs/keys
-            (*.pem/*.key/*.crt/*.p12/*.pfx), kubeconfig (.kube/config) and SSH keys
-            (.ssh/id_*). Binary files are handled automatically.
+            {{ uiText('For cloud service-account JSON (.config/gcloud/…), TLS certs/keys\n            (*.pem/*.key/*.crt/*.p12/*.pfx), kubeconfig (.kube/config) and SSH keys\n            (.ssh/id_*). Binary files are handled automatically.') }}
           </p>
         </div>
         <div class="p-4 space-y-3">
@@ -254,7 +252,7 @@
           />
           <input
             v-model="uploadPath"
-            placeholder="Destination path (e.g. .config/gcloud/sa.json, client.pem, .ssh/id_ed25519)"
+            :placeholder="uiText('Destination path (e.g. .config/gcloud/sa.json, client.pem, .ssh/id_ed25519)')"
             :disabled="agentStatus !== 'running' || uploadLoading"
             class="w-full font-mono text-sm border border-gray-300 dark:border-gray-600 rounded-lg p-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
           />

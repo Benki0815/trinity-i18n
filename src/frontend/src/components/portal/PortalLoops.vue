@@ -129,7 +129,7 @@
                    class="mt-0.5 w-full text-xs rounded border-gray-300 dark:border-gray-600 dark:bg-gray-800" />
           </label>
           <label class="block text-[11px] text-gray-500 dark:text-gray-400">
-            Cost budget (USD)
+            {{ uiText('Cost budget (USD)') }}
             <input v-model="form.max_cost_usd" type="number" step="0.01" min="0" placeholder="none"
                    class="mt-0.5 w-full text-xs rounded border-gray-300 dark:border-gray-600 dark:bg-gray-800" />
           </label>

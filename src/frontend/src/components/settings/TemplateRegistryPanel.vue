@@ -162,6 +162,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from '../../i18n'
 import api from '../../api'

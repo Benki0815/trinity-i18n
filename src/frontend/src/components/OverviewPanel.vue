@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Agent Detail "Overview" tab — the default landing tab (#1107, rebuilt in
  * trinity-enterprise#1317).

@@ -58,6 +58,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { MODEL_CATALOG } from '../constants/modelCatalog'
 

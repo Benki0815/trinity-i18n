@@ -2,8 +2,7 @@
   <div>
     <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">WhatsApp (Twilio)</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-      Connect a Twilio WhatsApp sender so users can message this agent on WhatsApp.
-      Each agent brings its own Twilio account; direct messages only (Twilio does not support WhatsApp groups).
+      {{ uiText('Connect a Twilio WhatsApp sender so users can message this agent on WhatsApp.\n      Each agent brings its own Twilio account; direct messages only (Twilio does not support WhatsApp groups).') }}
     </p>
 
     <!-- Loading -->
@@ -84,8 +83,7 @@
       <!-- Ops prerequisite notice -->
       <div class="p-3 rounded-lg text-xs bg-state-autonomous-50 dark:bg-state-autonomous-900/30 text-state-autonomous-800 dark:text-state-autonomous-200">
         <strong>{{ uiText('Deployment prerequisite:') }}</strong> {{ uiText('Cloudflare Tunnel ingress must route') }}
-        <code class="font-mono">/api/whatsapp/webhook/*</code> to the <strong>backend</strong> service (<code class="font-mono">http://backend:8000</code>).
-        See <em>docs/requirements/PUBLIC_EXTERNAL_ACCESS_SETUP.md</em>.
+        <code class="font-mono">/api/whatsapp/webhook/*</code> to the <strong>backend</strong>{{ ' ' + uiText('service (') }}<code class="font-mono">http://backend:8000</code>{{ uiText(').\n        See') + ' ' }}<em>docs/requirements/PUBLIC_EXTERNAL_ACCESS_SETUP.md</em>.
       </div>
 
       <!-- Webhook URL warning (no public_chat_url) -->

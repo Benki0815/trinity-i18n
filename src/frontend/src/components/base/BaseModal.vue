@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The shared modal shell (#1923, design-system principle 23).
  *

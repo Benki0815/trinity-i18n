@@ -60,7 +60,7 @@
         </div>
         <BaseInput v-model="form.reversal" label="What would reverse it" :error="fieldError('reversal')" placeholder="One line" />
         <div class="grid gap-2 sm:grid-cols-2">
-          <BaseInput v-model="form.ask_class" label="Ask class (optional)" :error="fieldError('ask_class')"
+          <BaseInput v-model="form.ask_class" :label="uiText('Ask class (optional)')" :error="fieldError('ask_class')"
                      placeholder="vendor-approval" help="Groups the graduation evidence" />
           <BaseSelect v-model="form.scope" label="Scope" :error="fieldError('scope')"
                       help="Direction (pricing, positioning, roadmap) is routed to canon">
@@ -68,7 +68,7 @@
             <option value="direction">Direction — route to canon</option>
           </BaseSelect>
         </div>
-        <BaseTextarea v-model="form.notes" label="Notes (optional)" :error="fieldError('notes')"
+        <BaseTextarea v-model="form.notes" :label="uiText('Notes (optional)')" :error="fieldError('notes')"
                       help="The reasoning and the trade-off — the only free prose" :rows="2" />
         <InlineError v-if="store.decisionError && !store.decisionError.decisionId" class="mt-1"
                      :message="store.decisionError.message" data-testid="portal-decision-refusal"
@@ -84,8 +84,7 @@
 
       <!-- Empty state teaches the next action -->
       <p v-if="!page.decisions.length && !recording" class="text-sm text-gray-400" data-testid="portal-decisions-empty">
-        Nothing recorded yet. When you and this companion approve, defer or kill something, record why — the
-        criterion is what compounds. Your companion can record one too (record_decision).
+        {{ uiText('Nothing recorded yet. When you and this companion approve, defer or kill something, record why — the\n        criterion is what compounds. Your companion can record one too (record_decision).') }}
       </p>
 
       <!-- Active + expired + routed -->

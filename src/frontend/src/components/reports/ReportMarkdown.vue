@@ -4,6 +4,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { renderMarkdown } from '../../utils/markdown'
 

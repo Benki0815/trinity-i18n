@@ -94,7 +94,7 @@
 
             <div v-if="hardIssues.length > 0" class="mt-2">
               <p class="text-xs font-medium text-gray-700 dark:text-gray-300">
-                Hard issues (<span class="tabular-nums">{{ hardIssues.length }}</span>) — fix these for the agent to work reliably:
+                {{ uiText('Hard issues (') }}<span class="tabular-nums">{{ hardIssues.length }}</span>{{ uiText(') — fix these for the agent to work reliably:') }}
               </p>
               <ul class="mt-1 max-h-32 overflow-y-auto space-y-1 border border-gray-200 dark:border-gray-700 rounded-md p-2">
                 <li v-for="c in hardIssues" :key="c.check_id" class="flex items-start gap-2 text-xs">
@@ -125,9 +125,7 @@
               The agent didn't start — the initial clone may have failed.
             </p>
             <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
-              Open the agent page to check its logs, and verify the repository is
-              reachable (correct <span class="font-mono">owner/repo</span>, and a token if it's private).
-              The agent itself was created — nothing is lost.
+              {{ uiText('Open the agent page to check its logs, and verify the repository is\n              reachable (correct') + ' ' }}<span class="font-mono">owner/repo</span>{{ uiText(', and a token if it\'s private).\n              The agent itself was created — nothing is lost.') }}
             </p>
           </div>
         </template>

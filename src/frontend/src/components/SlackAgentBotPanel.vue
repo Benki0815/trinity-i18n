@@ -77,7 +77,7 @@
         v-model="botToken"
         type="password"
         autocomplete="off"
-        placeholder="Bot token (xoxb-…)"
+        :placeholder="uiText('Bot token (xoxb-…)')"
         class="w-full text-sm px-2 py-1.5 rounded border border-gray-300 dark:border-gray-600
                bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
       />
@@ -85,7 +85,7 @@
         v-model="appToken"
         type="password"
         autocomplete="off"
-        placeholder="App-level token (xapp-…, needs connections:write)"
+        :placeholder="uiText('App-level token (xapp-…, needs connections:write)')"
         class="w-full text-sm px-2 py-1.5 rounded border border-gray-300 dark:border-gray-600
                bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
       />

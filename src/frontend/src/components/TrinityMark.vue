@@ -1,3 +1,6 @@
+<script setup>
+import { uiText } from '@/utils/uiText'
+</script>
 <!--
   The Trinity mark — the ONE copy of the logo paths (ent#581 / ent#580).
   Fill is `currentColor` and it carries no size of its own: every consumer

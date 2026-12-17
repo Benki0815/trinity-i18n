@@ -76,7 +76,7 @@
             </span>
           </template>
           <form v-else class="flex flex-wrap items-end gap-2" data-testid="holder-form" @submit.prevent="saveHolder">
-            <BaseInput v-model="holderForm" label="Seat this agent holds (role id)" :list="roleListId" data-testid="holder-role" />
+            <BaseInput v-model="holderForm" :label="uiText('Seat this agent holds (role id)')" :list="roleListId" data-testid="holder-role" />
             <BaseButton type="submit" size="sm" :disabled="!holderForm.trim()" :loading="savingHolder"
                         loading-label="Saving…" data-testid="holder-save">{{ uiText('Save') }}</BaseButton>
             <BaseButton variant="ghost" size="sm" :disabled="savingHolder" @click="editingHolder = false">{{ uiText('Cancel') }}</BaseButton>
@@ -233,7 +233,7 @@
               <option v-for="k in STAKEHOLDER_KINDS" :key="k" :value="k">{{ kindLabel(k) }}</option>
               <option value="remove">Removed from this agent</option>
             </BaseSelect>
-            <BaseInput v-model="replaceForm.roleId" label="Seat (role id, optional)" help="The canon role id the new primary holds." :list="roleListId" data-testid="replace-role" />
+            <BaseInput v-model="replaceForm.roleId" :label="uiText('Seat (role id, optional)')" help="The canon role id the new primary holds." :list="roleListId" data-testid="replace-role" />
           </div>
           <InlineError v-if="replaceError" :message="replaceError" @dismiss="replaceError = ''" />
           <div class="flex gap-2">
@@ -271,7 +271,7 @@
           <BaseSelect v-model="addForm.kind" label="Kind" data-testid="add-kind">
             <option v-for="k in addKinds" :key="k" :value="k">{{ kindLabel(k) }}</option>
           </BaseSelect>
-          <BaseInput v-model="addForm.roleId" label="Seat (role id, optional)" :list="roleListId" data-testid="add-role" />
+          <BaseInput v-model="addForm.roleId" :label="uiText('Seat (role id, optional)')" :list="roleListId" data-testid="add-role" />
           <!-- The fields' height (13.5px × 1.5 + py-2 + border), so the row reads as one
                line; the hidden label puts it level with the fields from sm up. -->
           <div>
@@ -283,8 +283,7 @@
         <InlineError v-if="isAdmin && (addError || assignments.usersError)" :message="addError || assignments.usersError" @dismiss="addError = ''" />
         <p v-if="isAdmin && shareNote" class="text-xs text-gray-600 dark:text-gray-300" role="status" data-testid="assignments-share-note">{{ shareNote.text }}</p>
         <p v-if="isAdmin" class="text-xs text-gray-600 dark:text-gray-300" data-testid="assignments-share-hint">
-          Adding someone this agent isn't shared with also shares it with them, so they can use it in the
-          Workspace (operators and above, in the operator UI too).
+          {{ uiText('Adding someone this agent isn\'t shared with also shares it with them, so they can use it in the\n          Workspace (operators and above, in the operator UI too).') }}
         </p>
         <p v-if="isAdmin && notOffered" class="text-xs text-gray-600 dark:text-gray-300" data-testid="assignments-not-offered">
           Not offered: {{ notOffered }} (no platform account yet).

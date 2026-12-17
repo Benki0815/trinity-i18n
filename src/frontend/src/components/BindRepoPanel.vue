@@ -145,7 +145,7 @@
               :disabled="binding"
               class="text-action-primary-600 focus:ring-action-primary-500 border-gray-300 dark:border-gray-600"
             />
-            Private <span class="text-gray-500 dark:text-gray-400">(recommended)</span>
+            Private <span class="text-gray-500 dark:text-gray-400">{{ uiText('(recommended)') }}</span>
           </label>
           <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
             <input

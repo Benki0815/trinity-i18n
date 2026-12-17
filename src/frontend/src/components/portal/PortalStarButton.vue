@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The star toggle (ent#359) — one component for its three homes: the sidebar
  * row, the 1:1 chat header, and the room header.

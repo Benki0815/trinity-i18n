@@ -70,7 +70,7 @@
             <span class="w-2 h-2 rounded" style="background-color: #22c55e"></span>
             <span>{{ uiText('Manual') }}</span>
           </span>
-          <span class="flex items-center space-x-1" title="MCP executions (via Claude Code)">
+          <span class="flex items-center space-x-1" :title="uiText('MCP executions (via Claude Code)')">
             <span class="w-2 h-2 rounded" style="background-color: #ec4899"></span>
             <span>MCP</span>
           </span>
@@ -78,11 +78,11 @@
             <span class="w-2 h-2 rounded" style="background-color: #8b5cf6"></span>
             <span>{{ uiText('Scheduled') }}</span>
           </span>
-          <span class="flex items-center space-x-1" title="Agent-triggered executions (called by another agent)">
+          <span class="flex items-center space-x-1" :title="uiText('Agent-triggered executions (called by another agent)')">
             <span class="w-2 h-2 rounded" style="background-color: #06b6d4"></span>
             <span>{{ uiText('Agent-Triggered') }}</span>
           </span>
-          <span class="flex items-center space-x-1" title="Paid executions (via Nevermined payment)">
+          <span class="flex items-center space-x-1" :title="uiText('Paid executions (via Nevermined payment)')">
             <span class="w-2 h-2 rounded" style="background-color: #eab308"></span>
             <span>{{ uiText('Paid') }}</span>
           </span>
@@ -90,7 +90,7 @@
             <span class="w-2 h-2 rounded" style="background-color: #0d9488"></span>
             <span>{{ uiText('Public') }}</span>
           </span>
-          <span class="flex items-center space-x-1" title="Schedule marker (shows next scheduled run time)">
+          <span class="flex items-center space-x-1" :title="uiText('Schedule marker (shows next scheduled run time)')">
             <span class="text-accent-purple-500 text-xs font-bold">▼</span>
             <span>{{ uiText('Next Run') }}</span>
           </span>

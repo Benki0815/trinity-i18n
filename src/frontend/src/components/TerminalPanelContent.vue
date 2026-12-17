@@ -15,7 +15,7 @@
       <button
         @click="$emit('toggle-fullscreen')"
         class="p-1.5 text-gray-400 hover:text-gray-200 rounded transition-colors"
-        title="Exit Fullscreen (Esc)"
+        :title="uiText('Exit Fullscreen (Esc)')"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />

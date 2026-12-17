@@ -40,6 +40,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import BaseButton from '../base/BaseButton.vue'
 import { useAgentRestartStore } from '../../stores/agentRestart'

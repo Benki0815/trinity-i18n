@@ -36,6 +36,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Pie / donut for canvas `chart` blocks (ent#536). Pure SVG — uPlot has no
  * pie, and a second charting engine for one shape is not worth its weight.

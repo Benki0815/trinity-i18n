@@ -432,7 +432,7 @@ const detailsJson = computed(() => {
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         <div class="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
           <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-            Total events
+            {{ uiText('Total events') }}
           </div>
           <div class="text-2xl font-semibold text-gray-900 dark:text-white mt-1">
             {{ store.statsLoading ? '…' : (store.stats?.total ?? '—') }}
@@ -808,7 +808,7 @@ const detailsJson = computed(() => {
           </div>
           <div>
             <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-              >Start (ISO 8601 UTC)</label
+              >{{ uiText('Start (ISO 8601 UTC)') }}</label
             >
             <input
               v-model="filters.start_time"
@@ -819,7 +819,7 @@ const detailsJson = computed(() => {
           </div>
           <div>
             <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-              >End (ISO 8601 UTC)</label
+              >{{ uiText('End (ISO 8601 UTC)') }}</label
             >
             <input
               v-model="filters.end_time"
@@ -849,7 +849,7 @@ const detailsJson = computed(() => {
           <button
             class="px-3 py-1.5 text-sm font-medium rounded border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
             :disabled="store.exporting"
-            title="Download a CSV of the current filter window (uses /api/audit-log/export)."
+            :title="uiText('Download a CSV of the current filter window (uses /api/audit-log/export).')"
             @click="exportAs('csv')"
           >
             ⬇ CSV

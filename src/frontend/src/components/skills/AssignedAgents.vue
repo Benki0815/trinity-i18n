@@ -142,6 +142,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The agents currently holding one skill (ent#384).
  *

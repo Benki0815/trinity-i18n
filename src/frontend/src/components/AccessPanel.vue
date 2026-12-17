@@ -124,7 +124,7 @@
             <span
               v-if="op.role && !roleEditable(op)"
               class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
-            >{{ op.role }}<template v-if="isSelf(op)"> (you)</template></span>
+            >{{ op.role }}<template v-if="isSelf(op)">{{ ' ' + uiText('(you)') }}</template></span>
           </div>
           <p class="text-xs text-gray-500 dark:text-gray-400 truncate">
             {{ op.username ? op.email : 'No platform account — uses the Workspace' }}
@@ -213,8 +213,7 @@
       v-if="view.state === 'ready'"
       class="text-xs text-gray-500 dark:text-gray-400"
     >
-      <span class="font-medium">Proactive</span> lets the agent message a user without being
-      prompted (e.g. Telegram alerts). The agent owner always receives proactive messages.
+      <span class="font-medium">Proactive</span>{{ ' ' + uiText('lets the agent message a user without being\n      prompted (e.g. Telegram alerts). The agent owner always receives proactive messages.') }}
       <span v-if="invitesUnavailable" data-testid="access-invite-unavailable">{{ INVITE_UNAVAILABLE }}</span>
     </p>
 

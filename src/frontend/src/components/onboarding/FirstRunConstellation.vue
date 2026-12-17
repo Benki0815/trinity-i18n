@@ -25,6 +25,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import TrinityMark from '../TrinityMark.vue'
 
 // Which capability nodes are lit, 1-4, in registry order:

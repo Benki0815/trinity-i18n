@@ -34,6 +34,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, useAttrs, useId } from 'vue'
 import {
   FIELD_CLASS,

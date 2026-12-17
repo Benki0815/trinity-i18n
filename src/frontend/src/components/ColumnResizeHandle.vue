@@ -36,6 +36,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * A column splitter (ent#492).
  *

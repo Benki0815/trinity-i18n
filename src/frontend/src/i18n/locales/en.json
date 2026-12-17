@@ -395,6 +395,7 @@
       "approveDeletion": "Approve deletion",
       "noDeletionsAwaiting": "No deletions are awaiting approval. If a cleanup cycle ever needs to delete more than the safety threshold at once (e.g. several soft-deleted agents reaching their purge date — which destroys their data volumes), it pauses and asks here first.",
       "approvedNote": "Approved — the next cleanup cycle will delete these, then the guard re-arms (single-use).",
+      "pastWindow": "{count} item past the {days}-day window ({key}). | {count} items past the {days}-day window ({key}).",
       "communityFloorPrefix": "The community edition keeps a fixed",
       "communityFloorDays": "{days}-day",
       "communityFloorSuffix": "retention floor. An enterprise license unlocks configurable, longer windows — set per class, applied live with no restart.",
@@ -661,7 +662,13 @@
       "saveFailed": "Couldn't save the registry URL.",
       "toggleFailed": "Couldn't change the registry setting.",
       "resetFailed": "Couldn't reset the registry to its default."
-    }
+    },
+    "capacityBody": "Maximum parallel tasks any single agent is allowed to consume on this host ({min}–{max}). Owners pick a per-agent value within this ceiling; existing agents above it are clamped at runtime.",
+    "patFailed": "PAT saved, but propagation failed: {error}",
+    "patNone": "PAT saved, but applied to 0 of {total} running agent — they keep using the previous token until restarted. | PAT saved, but applied to 0 of {total} running agents — they keep using the previous token until restarted.",
+    "patSome": "PAT updated and applied to {updated} of {total} running agent. | PAT updated and applied to {updated} of {total} running agents.",
+    "patRemotes": "Git remotes re-templated on {done} of {total} — the rest pick the token up for git on their next restart.",
+    "workspaceOnly": "{count} account works in the Workspace only (role user). Raise anyone who operates agents to operator. | {count} accounts work in the Workspace only (role user). Raise anyone who operates agents to operator."
   },
   "agentTabs": {
     "overview": "Overview",

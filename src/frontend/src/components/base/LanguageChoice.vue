@@ -34,6 +34,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref } from 'vue'
 import { useI18n } from '@/i18n'
 import { LOCALE_OPTIONS } from '@/utils/localeSwitch'

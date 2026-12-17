@@ -11,6 +11,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   content: {
     type: String,

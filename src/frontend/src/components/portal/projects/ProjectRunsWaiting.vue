@@ -52,7 +52,7 @@
       </ul>
 
       <div v-if="canDecide && rows.length" class="mt-3 space-y-2">
-        <BaseInput id="runs-decline-note" v-model="note" label="Note for a decline (optional)" maxlength="500" data-testid="project-runs-note" />
+        <BaseInput id="runs-decline-note" v-model="note" :label="uiText('Note for a decline (optional)')" maxlength="500" data-testid="project-runs-note" />
         <div class="flex flex-wrap gap-2">
           <BaseButton size="sm" :disabled="!picked.length" :loading="busy === 'approve'" loading-label="Approving…" data-testid="project-runs-approve" @click="decide('approve')">
             Approve selected

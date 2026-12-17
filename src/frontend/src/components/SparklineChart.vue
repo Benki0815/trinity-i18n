@@ -1,4 +1,5 @@
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, onMounted, onUnmounted, watch, nextTick, toRaw } from 'vue'
 import uPlot from 'uplot'
 import 'uplot/dist/uPlot.min.css'

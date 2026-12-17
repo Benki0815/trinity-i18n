@@ -300,7 +300,7 @@ watch(
                 </a>
               </template>
               <template v-else>
-                <span class="text-gray-500 dark:text-gray-400">Setup link (host could not be verified, so it is not clickable): </span>
+                <span class="text-gray-500 dark:text-gray-400">{{ uiText('Setup link (host could not be verified, so it is not clickable):') + ' ' }}</span>
                 <span class="font-mono text-gray-600 dark:text-gray-300 break-all">{{ row.setup_url }}</span>
               </template>
             </p>

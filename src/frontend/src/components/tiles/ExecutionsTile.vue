@@ -120,6 +120,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Fleet executions over 24h, hourly, stacked by trigger bucket (ent#96).
  *

@@ -42,6 +42,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { WORKSPACE_BRAND_NAME } from './portalBrand'
 
 defineProps({

@@ -40,6 +40,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 const SIZE_CLASSES = {
   md: 'text-[13.5px] px-3.5 py-[7px]',
   sm: 'text-[12.5px] px-2.5 py-1',

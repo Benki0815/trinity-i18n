@@ -73,6 +73,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Subscription pressure (ent#259) — per-SUBSCRIPTION headroom at a glance, so
  * "how much is left on any of my subscriptions?" is answerable from the board

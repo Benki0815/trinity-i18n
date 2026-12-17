@@ -10,6 +10,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The rendered body of an agent's markdown, and everything that belongs to it:
  * the one `v-html`, the one `.prose-portal` stylesheet, and the one copy

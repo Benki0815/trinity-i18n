@@ -6,7 +6,7 @@
   <div class="bg-white dark:bg-gray-800 shadow dark:shadow-gray-900 rounded-lg" data-testid="aauth-panel">
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div class="flex items-center gap-2">
-        <h2 class="text-lg font-medium text-gray-900 dark:text-white">Calls between Trinity instances (AAuth)</h2>
+        <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Calls between Trinity instances (AAuth)') }}</h2>
         <BaseBadge v-if="view.state === 'ready'" :variant="statusVariant" data-testid="aauth-status">
           <span aria-hidden="true">{{ statusGlyph }}</span>
           {{ statusLabel }}

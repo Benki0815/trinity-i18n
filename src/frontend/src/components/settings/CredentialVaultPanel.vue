@@ -9,9 +9,7 @@
     <div>
       <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('System Credential Vault') }}</h3>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        Store a shared secret once and grant it to agents. An agent fetches a granted value by
-        name at runtime; the value is scrubbed from its saved transcript. Values are encrypted
-        (AES-256-GCM) and are never shown again after you save them.
+        {{ uiText('Store a shared secret once and grant it to agents. An agent fetches a granted value by\n        name at runtime; the value is scrubbed from its saved transcript. Values are encrypted\n        (AES-256-GCM) and are never shown again after you save them.') }}
       </p>
     </div>
 
@@ -23,8 +21,7 @@
     >
       <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ uiText('Administrator access required') }}</p>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        Managing vault credentials and grants requires an administrator signed in interactively
-        (not an API key). Ask an administrator to add credentials or grant one to your agent.
+        {{ uiText('Managing vault credentials and grants requires an administrator signed in interactively\n        (not an API key). Ask an administrator to add credentials or grant one to your agent.') }}
       </p>
     </div>
 
@@ -108,7 +105,7 @@
               v-model="editValue"
               type="password"
               autocomplete="off"
-              placeholder="New value (min 8 chars)"
+              :placeholder="uiText('New value (min 8 chars)')"
               :class="inputCls"
             />
             <button
@@ -165,17 +162,17 @@
       <section class="space-y-3 p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
         <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Add a credential') }}</h4>
         <form @submit.prevent="add" class="space-y-3">
-          <input v-model="form.name" placeholder="Name (e.g. openai-api-key)" required :class="inputCls" />
+          <input v-model="form.name" :placeholder="uiText('Name (e.g. openai-api-key)')" required :class="inputCls" />
           <input
             v-model="form.value"
             type="password"
             autocomplete="off"
-            placeholder="Value (min 8 chars, max 32 KiB) — stored encrypted, shown once"
+            :placeholder="uiText('Value (min 8 chars, max 32 KiB) — stored encrypted, shown once')"
             required
             :class="inputCls"
           />
-          <input v-model="form.description" placeholder="Description (optional)" :class="inputCls" />
-          <input v-model="form.kind" placeholder="Kind (default: secret)" :class="inputCls" />
+          <input v-model="form.description" :placeholder="uiText('Description (optional)')" :class="inputCls" />
+          <input v-model="form.kind" :placeholder="uiText('Kind (default: secret)')" :class="inputCls" />
           <button type="submit" :disabled="busy || !form.name || !form.value" :class="btnCls">
             {{ busy ? 'Saving…' : 'Add credential' }}
           </button>

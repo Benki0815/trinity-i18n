@@ -64,6 +64,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import TrendLineChart from '../TrendLineChart.vue'
 import StackedBarChart from '../StackedBarChart.vue'

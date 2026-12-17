@@ -4,7 +4,7 @@
     <div class="mb-4">
       <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-1">{{ uiText('Agent Permissions Matrix') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">
-        {{ uiText('Fleet-wide view of which agent may call which over the Trinity MCP tools.\n        A check at') }} <span class="font-medium">(caller&nbsp;row, target&nbsp;column)</span>
+        {{ uiText('Fleet-wide view of which agent may call which over the Trinity MCP tools.\n        A check at') }} <span class="font-medium">{{ uiText('(caller&nbsp;row, target&nbsp;column)') }}</span>
         {{ uiText('means the row agent may call the column agent — grants are one-directional.\n        Writes go through the same grant/revoke path as each agent\'s Permissions tab.') }}
       </p>
     </div>
@@ -33,7 +33,7 @@
           <input
             v-model="filter"
             type="text"
-            placeholder="Filter agents (both axes)…"
+            :placeholder="uiText('Filter agents (both axes)…')"
             class="w-64 pl-3 pr-8 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring-action-primary-500 focus:border-action-primary-500"
           />
           <button

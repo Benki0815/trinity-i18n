@@ -7,8 +7,7 @@
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {{ uiText('Repositories the platform syncs reusable agent skills from. Skills live at') }}
             <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">skills/&lt;name&gt;/SKILL.md</code>
-            (declared via <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">catalog.yaml</code>)
-            or the legacy
+            {{ uiText('(declared via') + ' ' }}<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">catalog.yaml</code>{{ uiText(')\n            or the legacy') }}
             <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">.claude/skills/&lt;name&gt;/SKILL.md</code>.
           </p>
         </div>
@@ -143,8 +142,8 @@
             <div>
               <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">{{ uiText('Track') }}</label>
               <select v-model="form.ref_type" :class="inputClass">
-                <option value="branch">Branch (follows new commits)</option>
-                <option value="tag">Tag (pinned — a moved tag is refused)</option>
+                <option value="branch">{{ uiText('Branch (follows new commits)') }}</option>
+                <option value="tag">{{ uiText('Tag (pinned — a moved tag is refused)') }}</option>
               </select>
             </div>
             <div>

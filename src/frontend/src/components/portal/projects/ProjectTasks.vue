@@ -239,8 +239,8 @@
       <form class="space-y-4" @submit.prevent="create">
         <h2 id="task-create-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('New task') }}</h2>
         <BaseInput id="task-title" v-model="form.title" label="Title" :error="formError.title" placeholder="Draft the launch brief" />
-        <BaseTextarea id="task-objective" v-model="form.objective" label="Objective (optional)" :rows="2" :error="formError.objective" />
-        <BaseTextarea id="task-dod" v-model="form.done_definition" label="Definition of done (optional)" :rows="3" mono placeholder="- [ ] Brief reviewed by two leads" :error="formError.done_definition" />
+        <BaseTextarea id="task-objective" v-model="form.objective" :label="uiText('Objective (optional)')" :rows="2" :error="formError.objective" />
+        <BaseTextarea id="task-dod" v-model="form.done_definition" :label="uiText('Definition of done (optional)')" :rows="3" mono placeholder="- [ ] Brief reviewed by two leads" :error="formError.done_definition" />
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <BasePeopleInput
             id="task-owner"
@@ -248,7 +248,7 @@
             v-model="form.owner"
             v-model:picked="createPicked"
             mode="pick"
-            label="Owner (optional)"
+            :label="uiText('Owner (optional)')"
             :placeholder="uiText('Type a name or email')"
             :fetch="ownerLookup"
             :no-match="noOwnerMatch"
@@ -261,14 +261,14 @@
           </BaseSelect>
         </div>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <BaseInput id="task-parent-new" v-model="form.parent" label="Subtask of (optional)" placeholder="T-001" :error="formError.parent" help="One level deep." data-testid="project-task-parent-new" />
-          <BaseInput id="task-blocked-by-new" v-model="form.blocked_by" label="Waits on (optional)" placeholder="T-002, T-004" :error="formError.blocked_by" help="Tasks that must be done first." data-testid="project-task-blocked-by-new" />
+          <BaseInput id="task-parent-new" v-model="form.parent" :label="uiText('Subtask of (optional)')" placeholder="T-001" :error="formError.parent" help="One level deep." data-testid="project-task-parent-new" />
+          <BaseInput id="task-blocked-by-new" v-model="form.blocked_by" :label="uiText('Waits on (optional)')" placeholder="T-002, T-004" :error="formError.blocked_by" help="Tasks that must be done first." data-testid="project-task-blocked-by-new" />
         </div>
-        <BaseSelect v-if="milestones.length" id="task-milestone-new" v-model="form.milestone" label="Milestone (optional)" :error="formError.milestone" data-testid="project-task-milestone-new">
+        <BaseSelect v-if="milestones.length" id="task-milestone-new" v-model="form.milestone" :label="uiText('Milestone (optional)')" :error="formError.milestone" data-testid="project-task-milestone-new">
           <option value="">{{ uiText('No milestone') }}</option>
           <option v-for="m in milestones" :key="m.id" :value="m.id">{{ m.name }}</option>
         </BaseSelect>
-        <BaseToggle v-model="form.for_person" label="A person does this task, not an agent (pick its owner)" data-testid="project-task-for-person-new" />
+        <BaseToggle v-model="form.for_person" :label="uiText('A person does this task, not an agent (pick its owner)')" data-testid="project-task-for-person-new" />
         <InlineError v-if="actionError" :message="actionError" @dismiss="actionError = ''" />
         <div class="flex justify-end gap-2">
           <BaseButton variant="secondary" @click="createOpen = false">{{ uiText('Cancel') }}</BaseButton>
@@ -384,7 +384,7 @@
           <BaseTextarea
             id="task-objective-edit"
             v-model="edit.objective"
-            label="Objective (optional)"
+            :label="uiText('Objective (optional)')"
             :rows="4"
             :disabled="locked"
             :error="editError.objective"
@@ -394,7 +394,7 @@
           <BaseTextarea
             id="task-dod-edit"
             v-model="edit.done_definition"
-            label="Definition of done (optional)"
+            :label="uiText('Definition of done (optional)')"
             :rows="5"
             mono
             :disabled="locked"

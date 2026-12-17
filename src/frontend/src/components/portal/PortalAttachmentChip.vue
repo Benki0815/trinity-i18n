@@ -36,6 +36,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { attachmentState } from '@/composables/usePortalFileDrop'
 
 defineProps({

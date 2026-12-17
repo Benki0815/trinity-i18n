@@ -17,7 +17,7 @@
   >
     <div class="flex items-center justify-between mb-2">
       <p class="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-300">{{ uiText('People in this room') }}</p>
-      <BaseButton variant="ghost" size="sm" :aria-label="uiText('Close people panel')" title="Close (Esc)" data-testid="room-people-close" @click="emit('close')">
+      <BaseButton variant="ghost" size="sm" :aria-label="uiText('Close people panel')" :title="uiText('Close (Esc)')" data-testid="room-people-close" @click="emit('close')">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
       </BaseButton>
     </div>
@@ -31,7 +31,7 @@
         <PortalAvatar :name="p.identity" :size="22" />
         <div class="min-w-0 flex-1">
           <p class="text-sm truncate" :class="p.left_at ? 'text-gray-500 dark:text-gray-400' : 'text-gray-900 dark:text-gray-100'">
-            {{ p.identity }}<span v-if="isYou(p)" class="text-gray-600 dark:text-gray-300"> (you)</span>
+            {{ p.identity }}<span v-if="isYou(p)" class="text-gray-600 dark:text-gray-300">{{ ' ' + uiText('(you)') }}</span>
           </p>
           <p class="text-xs text-gray-600 dark:text-gray-400 truncate">
             <template v-if="p.left_at">

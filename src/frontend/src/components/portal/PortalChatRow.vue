@@ -74,6 +74,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * One chat row in the Workspace sidebar (ent#359) — a thread or a room.
  *

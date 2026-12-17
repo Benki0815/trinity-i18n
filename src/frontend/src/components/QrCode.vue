@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 // Renders a QR for a TOTP otpauth:// URI (#5). The `qrcode` package is
 // imported dynamically and best-effort: if it isn't installed yet the
 // component degrades to a hint and the caller's manual-entry secret carries

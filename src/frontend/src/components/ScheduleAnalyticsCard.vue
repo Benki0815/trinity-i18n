@@ -99,7 +99,7 @@
       <div>
         <div class="flex items-center justify-between mb-1">
           <div class="text-xs text-gray-500 dark:text-gray-400">
-            Daily activity (UTC)
+            {{ uiText('Daily activity (UTC)') }}
           </div>
           <div class="flex items-center gap-3 text-xs">
             <span class="flex items-center gap-1">

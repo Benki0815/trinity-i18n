@@ -6,6 +6,7 @@ export const FIXED_TAB_WIDTH = 'w-48'
 </script>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Responsive tab strip with a "More ▾" overflow dropdown (#1114).
  *

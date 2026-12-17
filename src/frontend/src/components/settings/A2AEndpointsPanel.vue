@@ -10,9 +10,7 @@
         <div>
           <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Outbound A2A endpoints') }}</h2>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Agents on other instances (or any A2A server) that agents here may call. An agent picks a
-            target by name and never supplies a URL; every agent on this instance may call every
-            endpoint listed.
+            {{ uiText('Agents on other instances (or any A2A server) that agents here may call. An agent picks a\n            target by name and never supplies a URL; every agent on this instance may call every\n            endpoint listed.') }}
           </p>
         </div>
         <div class="flex items-center gap-2 flex-none">
@@ -139,7 +137,7 @@
               data-testid="a2a-endpoint-scheme"
             >
               <option value="bearer">{{ uiText('Bearer credential') }}</option>
-              <option value="aauth">AAuth (signed as the agent)</option>
+              <option value="aauth">{{ uiText('AAuth (signed as the agent)') }}</option>
             </BaseSelect>
             <BaseInput
               v-if="form.auth_scheme !== 'aauth'"

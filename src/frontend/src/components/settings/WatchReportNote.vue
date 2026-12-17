@@ -26,6 +26,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted } from 'vue'
 import { useI18n } from '../../i18n'
 import { useAssistantWatchStore } from '../../stores/assistantWatch'

@@ -93,8 +93,8 @@
         >
           <option value="created_desc">{{ uiText('Newest First') }}</option>
           <option value="created_asc">{{ uiText('Oldest First') }}</option>
-          <option value="name_asc">Name (A-Z)</option>
-          <option value="name_desc">Name (Z-A)</option>
+          <option value="name_asc">{{ uiText('Name (A-Z)') }}</option>
+          <option value="name_desc">{{ uiText('Name (Z-A)') }}</option>
           <option value="status">{{ uiText('Running First') }}</option>
           <option value="success_desc">{{ uiText('Success Rate') }}</option>
         </select>
@@ -351,7 +351,7 @@
               <span
                 v-if="agent.ephemeral"
                 class="px-1.5 py-0.5 text-[10px] font-semibold bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-300 rounded flex-shrink-0"
-                title="Ephemeral agent — budgeted, auto-discarded when its executions or TTL run out (no recovery)"
+                :title="uiText('Ephemeral agent — budgeted, auto-discarded when its executions or TTL run out (no recovery)')"
               >
                 GHOST
               </span>

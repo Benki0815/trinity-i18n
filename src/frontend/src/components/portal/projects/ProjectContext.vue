@@ -56,7 +56,7 @@
       <form class="space-y-3" @submit.prevent="save">
         <h2 id="context-write-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ editing ? 'Edit the brief' : 'Write a brief' }}</h2>
         <BaseInput id="context-filename" v-model="form.filename" label="Name" placeholder="kickoff-brief.md" />
-        <BaseTextarea id="context-content" v-model="form.content" :rows="14" label="Brief (markdown)"
+        <BaseTextarea id="context-content" v-model="form.content" :rows="14" :label="uiText('Brief (markdown)')"
                       :disabled="loadingContent || loadFailed"
                       :placeholder="loadingContent ? 'Loading the brief…' : 'The transcript, your view, the background an agent needs.'" />
         <p class="text-xs text-gray-500 dark:text-gray-400" data-testid="context-size">

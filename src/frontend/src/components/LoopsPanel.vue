@@ -67,7 +67,7 @@
 
           <!-- Delay -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Delay between runs (seconds)</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Delay between runs (seconds)') }}</label>
             <input
               v-model.number="form.delay_seconds"
               type="number"
@@ -79,7 +79,7 @@
 
           <!-- Timeout per run -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Timeout per run (seconds)</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Timeout per run (seconds)') }}</label>
             <input
               v-model.number="form.timeout_per_run"
               type="number"
@@ -92,7 +92,7 @@
 
           <!-- Max duration (wall-clock deadline) -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max duration (seconds)</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Max duration (seconds)') }}</label>
             <input
               v-model.number="form.max_duration_seconds"
               type="number"
@@ -106,7 +106,7 @@
 
           <!-- Max cost (USD budget) #1155 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max cost (USD)</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ uiText('Max cost (USD)') }}</label>
             <input
               v-model.number="form.max_cost_usd"
               type="number"
@@ -115,7 +115,7 @@
               :placeholder="uiText('no budget')"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Hard USD budget; checked between runs (the current run always finishes).</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ uiText('Hard USD budget; checked between runs (the current run always finishes).') }}</p>
           </div>
 
           <!-- No-progress threshold (doom-loop detection) #1157 -->
@@ -128,7 +128,7 @@
               placeholder="3"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             />
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Stops after this many identical responses in a row (default 3). Set 0 to disable.</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ uiText('Stops after this many identical responses in a row (default 3). Set 0 to disable.') }}</p>
           </div>
 
           <!-- Failure policy (#1167) -->
@@ -138,7 +138,7 @@
               v-model="form.on_failure"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-action-primary-500"
             >
-              <option value="abort">Abort — stop the loop (default)</option>
+              <option value="abort">{{ uiText('Abort — stop the loop (default)') }}</option>
               <option value="continue">{{ uiText('Continue — skip to next run') }}</option>
             </select>
           </div>

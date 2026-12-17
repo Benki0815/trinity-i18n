@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 
 // Expected payload shape: { tiles: Array<{label, value, unit?}> }

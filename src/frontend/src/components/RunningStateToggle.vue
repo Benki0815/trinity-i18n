@@ -51,6 +51,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * RunningStateToggle - Unified toggle control for agent start/stop
  *

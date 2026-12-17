@@ -5,6 +5,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The canvas design kit (trinity-enterprise#537) — the ONE stylesheet that
  * makes an agent's `html` / `markdown` blocks look designed without the agent

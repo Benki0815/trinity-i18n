@@ -13,7 +13,7 @@
           <input v-model="name" type="text" placeholder="Design review" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-sm px-3 py-2 focus:ring-2 focus:ring-action-primary-500/40 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Topic <span class="text-gray-400">(optional)</span></label>
+          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Topic <span class="text-gray-400">{{ uiText('(optional)') }}</span></label>
           <input v-model="topic" type="text" placeholder="What should they work on?" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-sm px-3 py-2 focus:ring-2 focus:ring-action-primary-500/40 focus:outline-none" />
         </div>
 
@@ -45,7 +45,7 @@
         </div>
 
         <div v-if="selected.length > 1">
-          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Scribe <span class="text-gray-400">(optional — records outcomes)</span></label>
+          <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Scribe <span class="text-gray-400">{{ uiText('(optional — records outcomes)') }}</span></label>
           <select v-model="scribe" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-sm px-3 py-2 focus:outline-none">
             <option :value="null">None</option>
             <option v-for="n in selected" :key="n" :value="n">{{ n }}</option>

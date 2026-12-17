@@ -35,7 +35,7 @@
         <BaseInput
           v-model="expiryDays"
           type="number"
-          label="Expires after (days)"
+          :label="uiText('Expires after (days)')"
           :disabled="creating"
           :error="expiryError"
           data-testid="invite-expiry"

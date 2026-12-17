@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 // Full literal class strings so Tailwind's content scan sees every one.
 // `sm` (trinity-enterprise#754) is the Skills card's author-mode chip: the
 // 11px step of the type scale, one fact per badge like `md`.

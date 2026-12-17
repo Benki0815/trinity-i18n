@@ -63,6 +63,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onBeforeUnmount, ref, useAttrs, useId, watch } from 'vue'
 import PortalTypeahead from '../portal/PortalTypeahead.vue'
 import { usePeoplePicker } from '../../composables/usePeoplePicker'

@@ -31,7 +31,7 @@
 
           <!-- Developer-facing raw git output (S5 / issue #386). -->
           <details v-if="rawStderr" class="mt-4 text-xs text-gray-600 dark:text-gray-400" data-testid="gcm-details">
-            <summary class="cursor-pointer select-none">Git details (for developers)</summary>
+            <summary class="cursor-pointer select-none">{{ uiText('Git details (for developers)') }}</summary>
             <pre class="mt-2 whitespace-pre-wrap bg-gray-50 dark:bg-gray-900/40 rounded p-2 overflow-auto max-h-60" data-testid="gcm-raw-stderr">{{ rawStderr }}</pre>
           </details>
 
@@ -47,7 +47,7 @@
                 </svg>
               </div>
               <div class="ml-4 text-left">
-                <p class="text-sm font-medium text-gray-900 dark:text-white">Stash & Reapply (Recommended)</p>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Stash & Reapply (Recommended)') }}</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ uiText('Save local changes, pull remote, then reapply your changes') }}</p>
               </div>
             </button>
@@ -63,7 +63,7 @@
               </div>
               <div class="ml-4 text-left">
                 <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Force Replace Local') }}</p>
-                <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">Discard all local changes and reset to remote (destructive!)</p>
+                <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">{{ uiText('Discard all local changes and reset to remote (destructive!)') }}</p>
               </div>
             </button>
           </div>
@@ -80,7 +80,7 @@
                 </svg>
               </div>
               <div class="ml-4 text-left">
-                <p class="text-sm font-medium text-gray-900 dark:text-white">Pull First, Then Push (Recommended)</p>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Pull First, Then Push (Recommended)') }}</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ uiText('Fetch remote changes, merge with yours, then push') }}</p>
               </div>
             </button>
@@ -96,7 +96,7 @@
               </div>
               <div class="ml-4 text-left">
                 <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Force Push') }}</p>
-                <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">Overwrite remote with your local changes (destructive!)</p>
+                <p class="text-xs text-status-danger-600 dark:text-status-danger-400 mt-0.5">{{ uiText('Overwrite remote with your local changes (destructive!)') }}</p>
               </div>
             </button>
           </div>
@@ -153,7 +153,7 @@
                 </svg>
               </div>
               <div class="ml-4 text-left">
-                <p class="text-sm font-medium text-gray-900 dark:text-white">Adopt latest upstream (preserve my state)</p>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{{ uiText('Adopt latest upstream (preserve my state)') }}</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                   {{ uiText('Reset the agent\'s source files to') }} <code class="font-mono">{{ pullBranchLabel }}</code> while keeping
                   its workspace / persistent state intact. Recommended.

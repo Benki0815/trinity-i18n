@@ -26,6 +26,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * TileRowList — a bounded list of linked rows inside a grid info tile
  * (epic ent#94; first consumer ent#100 "Recent failures").

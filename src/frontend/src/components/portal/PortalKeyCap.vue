@@ -1,3 +1,6 @@
+<script setup>
+import { uiText } from '@/utils/uiText'
+</script>
 <template>
   <!-- `<kbd>` on gray + `font-mono`, the Dashboard's shape: a key cap reads as
        a key cap without a hue claiming meaning it has not got. ONE recipe for

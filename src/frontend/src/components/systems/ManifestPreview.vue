@@ -154,7 +154,7 @@
             <span class="font-mono text-gray-700 dark:text-gray-300">{{ targets.join(', ') }}</span>
           </template>
           <span v-else class="ml-1 text-gray-500 dark:text-gray-400 italic">
-            permissions cleared (cannot call anyone)
+            {{ uiText('permissions cleared (cannot call anyone)') }}
           </span>
         </li>
       </ul>

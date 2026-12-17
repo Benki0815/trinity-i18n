@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Voice Calls (Twilio / VoIP)</h3>
+    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Voice Calls (Twilio / VoIP)') }}</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
       {{ uiText('Connect a Twilio voice sender so this agent can place outbound phone calls.\n      Each agent brings its own Twilio account. Outbound only.') }}
     </p>
@@ -139,12 +139,12 @@
             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-action-primary-500 disabled:bg-gray-100 dark:disabled:bg-gray-900 font-mono text-xs"
           />
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            A Twilio voice-capable number in E.164 format (e.g. <code class="font-mono">+14155551234</code>).
+            {{ uiText('A Twilio voice-capable number in E.164 format (e.g.') + ' ' }}<code class="font-mono">+14155551234</code>).
           </p>
         </div>
         <div>
           <label for="voip-cap" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            {{ uiText('Daily call cap') }} <span class="text-gray-500 dark:text-gray-400">(optional)</span>
+            {{ uiText('Daily call cap') }} <span class="text-gray-500 dark:text-gray-400">{{ uiText('(optional)') }}</span>
           </label>
           <input
             id="voip-cap"

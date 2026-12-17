@@ -26,6 +26,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import BaseCard from '../base/BaseCard.vue'
 import LanguageChoice from '../base/LanguageChoice.vue'
 import { useLocaleStore } from '@/stores/locale'

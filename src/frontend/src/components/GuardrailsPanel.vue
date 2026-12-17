@@ -19,7 +19,7 @@
       <form v-else @submit.prevent="save" class="space-y-5 max-w-md">
         <div>
           <label for="gr-max-turns-chat" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Max turns (chat)
+            {{ uiText('Max turns (chat)') }}
           </label>
           <input
             id="gr-max-turns-chat"
@@ -38,7 +38,7 @@
 
         <div>
           <label for="gr-max-turns-task" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Max turns (task)
+            {{ uiText('Max turns (task)') }}
           </label>
           <input
             id="gr-max-turns-task"

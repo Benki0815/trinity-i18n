@@ -13,7 +13,7 @@
         id="opq-aging-hours"
         v-model="draft"
         type="number"
-        label="Operator queue aging bound (hours)"
+        :label="uiText('Operator queue aging bound (hours)')"
         help="Hours a pending item may wait before its card is marked as waiting and the filing agent receives a receipt. 0 disables."
         :error="error"
         :disabled="saving || !loaded"
@@ -29,6 +29,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { onMounted, ref } from 'vue'
 import api from '../../api'
 import BaseInput from '../base/BaseInput.vue'

@@ -48,7 +48,7 @@
       type="button"
       class="shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white bg-status-danger-600 hover:bg-status-danger-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-status-danger-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
       :aria-label="uiText('End call')"
-      title="End call (Esc when it is quiet)"
+      :title="uiText('End call (Esc when it is quiet)')"
       data-testid="direct-call-end"
       @click="$emit('end')"
     >

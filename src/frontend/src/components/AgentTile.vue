@@ -209,6 +209,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { formatCostCompact } from '../composables/useFormatters'

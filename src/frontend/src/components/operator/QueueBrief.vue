@@ -22,6 +22,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import PortalMarkdown from '../portal/PortalMarkdown.vue'
 import { briefOf, ifNoAnswerLabel } from '../../utils/operatorQueue'

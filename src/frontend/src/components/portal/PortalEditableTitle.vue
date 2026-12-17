@@ -74,6 +74,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, nextTick } from 'vue'
 import InlineError from '@/components/InlineError.vue'
 import { CHAT_TITLE_MAX_CHARS, normalizeChatTitle, renameFailureMessage } from './portalUtils'

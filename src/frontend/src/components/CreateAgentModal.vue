@@ -191,8 +191,7 @@
             />
             <SavedGithubTokenField v-model="forkPat" v-model:overriding="forkPatOverriding" :has-saved="hasSavedGithubPat" input-id="fork-github-token">
               <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
-                Prefer a fine-grained token scoped to this repository (Administration and Contents write).
-                A classic token with <code>repo</code> scope reaches all your repositories, and the agent can read
+                {{ uiText('Prefer a fine-grained token scoped to this repository (Administration and Contents write).\n                A classic token with') + ' ' }}<code>repo</code> scope reaches all your repositories, and the agent can read
                 its own git credential. Stored encrypted as this agent's git identity.
               </p>
             </SavedGithubTokenField>
@@ -201,7 +200,7 @@
               <div class="mt-1 flex gap-4">
                 <label class="inline-flex items-center text-sm text-gray-700 dark:text-gray-300">
                   <input v-model="forkPrivate" type="radio" :value="true" class="text-action-primary-600 focus:ring-action-primary-500" />
-                  <span class="ml-1.5">Private (recommended)</span>
+                  <span class="ml-1.5">{{ uiText('Private (recommended)') }}</span>
                 </label>
                 <label class="inline-flex items-center text-sm text-gray-700 dark:text-gray-300">
                   <input v-model="forkPrivate" type="radio" :value="false" class="text-action-primary-600 focus:ring-action-primary-500" />

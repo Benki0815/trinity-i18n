@@ -23,6 +23,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { onMounted, ref } from 'vue'
 import api from '../../api'
 import BaseInput from '../base/BaseInput.vue'

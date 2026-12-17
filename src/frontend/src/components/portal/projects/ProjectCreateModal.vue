@@ -93,7 +93,7 @@
       <BaseInput
         id="project-tracker"
         v-model="form.tracker_url"
-        label="Tracker link (optional)"
+        :label="uiText('Tracker link (optional)')"
         placeholder="https://"
         :error="errors.tracker_url"
       />

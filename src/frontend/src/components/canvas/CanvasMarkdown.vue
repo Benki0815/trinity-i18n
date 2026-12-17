@@ -20,6 +20,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * A markdown block with figures fenced inside it (ent#536) — the explainer
  * pattern: one write, a narrative page with charts in it. The split is

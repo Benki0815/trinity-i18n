@@ -25,7 +25,7 @@
       <BaseTextarea
         id="milestone-reached-means"
         v-model="form.reached_means"
-        label="Reached means (optional)"
+        :label="uiText('Reached means (optional)')"
         :rows="2"
         :error="errors.reached_means"
         :placeholder="uiText('Ten companies use the beta every week')"

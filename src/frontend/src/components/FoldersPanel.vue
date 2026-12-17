@@ -188,7 +188,7 @@
           </li>
           <li class="flex items-start">
             <span class="text-action-primary-500 mr-2">2.</span>
-            Grant Agent B permission to access Agent A (via Permissions tab)
+            {{ uiText('Grant Agent B permission to access Agent A (via Permissions tab)') }}
           </li>
           <li class="flex items-start">
             <span class="text-action-primary-500 mr-2">3.</span>

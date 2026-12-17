@@ -157,6 +157,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * The agent's numbers, above its conversation (ent#523).
  *

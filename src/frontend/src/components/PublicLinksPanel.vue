@@ -259,7 +259,7 @@
                 <!-- Expiration -->
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Expiration (optional)
+                    {{ uiText('Expiration (optional)') }}
                   </label>
                   <input
                     v-model="formData.expires_at"

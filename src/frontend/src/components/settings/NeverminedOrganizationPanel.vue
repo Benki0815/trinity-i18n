@@ -160,6 +160,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed, onMounted, ref } from 'vue'
 import api from '../../api'
 import BaseBadge from '../base/BaseBadge.vue'

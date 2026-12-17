@@ -55,6 +55,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { computed } from 'vue'
 import { workspaceText } from '@/utils/workspaceText'
 import OverflowTabs from '@/components/OverflowTabs.vue'

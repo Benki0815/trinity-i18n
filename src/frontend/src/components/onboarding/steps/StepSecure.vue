@@ -130,16 +130,7 @@
             <p class="mt-1 text-[12.5px] leading-[1.5] text-gray-500 dark:text-gray-400">
               Point your domain’s A record at this server, then save it as the
               <span class="text-gray-600 dark:text-gray-300">{{ uiText('Public URL') }}</span>
-              above (it also lives in Settings → General). Trinity does not issue certificates
-              itself — the web server in front of it is configured to obtain one for the name
-              you save, the first time someone visits. After that Trinity hands out the name
-              instead of the IP. Only the name you save is allowed, so nobody else can point a
-              domain here and have certificates issued. Point the domain at this server before
-              you save: the certificate is
-              obtained on the first request that arrives for the name, so if the record is
-              missing or points elsewhere, that request never gets here — the visitor sees a
-              certificate error, and Trinity, which is not part of that exchange, carries on
-              showing the name as saved.
+              {{ uiText('above (it also lives in Settings → General). Trinity does not issue certificates\n              itself — the web server in front of it is configured to obtain one for the name\n              you save, the first time someone visits. After that Trinity hands out the name\n              instead of the IP. Only the name you save is allowed, so nobody else can point a\n              domain here and have certificates issued. Point the domain at this server before\n              you save: the certificate is\n              obtained on the first request that arrives for the name, so if the record is\n              missing or points elsewhere, that request never gets here — the visitor sees a\n              certificate error, and Trinity, which is not part of that exchange, carries on\n              showing the name as saved.') }}
             </p>
           </div>
 

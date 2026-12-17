@@ -66,6 +66,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * An agent's message as it appears in a chat: the bubble, and the row of
  * actions under it (#2515).

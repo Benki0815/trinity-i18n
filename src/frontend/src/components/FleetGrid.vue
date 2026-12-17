@@ -271,8 +271,8 @@
 
     <!-- PROTOTYPE org overlay controls -->
     <div class="gv-orgctl">
-      <button type="button" :class="{ on: showZones }" title="Show department zones (dept-* tags; plain tags as fallback)" @click="toggleZones">Zones</button>
-      <button type="button" :class="{ on: showLines }" title="Show reporting lines (reports-to-* tags)" @click="toggleLines">Lines</button>
+      <button type="button" :class="{ on: showZones }" :title="uiText('Show department zones (dept-* tags; plain tags as fallback)')" @click="toggleZones">Zones</button>
+      <button type="button" :class="{ on: showLines }" :title="uiText('Show reporting lines (reports-to-* tags)')" @click="toggleLines">Lines</button>
       <button
         type="button"
         class="act"
@@ -344,11 +344,11 @@
     </div>
 
     <!-- Board-level legend: the activity chart's trigger colors, once -->
-    <div class="gv-legend" title="Execution trigger types (14-day activity chart)">
+    <div class="gv-legend" :title="uiText('Execution trigger types (14-day activity chart)')">
       <span><i class="ls"></i>{{ uiText('Scheduled') }}</span>
       <span><i class="lm"></i>Manual · MCP</span>
       <span><i class="le"></i>External</span>
-      <span v-if="showLines" class="lrep" title="Reporting line (manager → report)">
+      <span v-if="showLines" class="lrep" :title="uiText('Reporting line (manager → report)')">
         <svg viewBox="0 0 22 8" width="22" height="8" aria-hidden="true"><path d="M0 4 H14" stroke="currentColor" stroke-width="1.5" fill="none"></path><path d="M13 0.8 L21 4 L13 7.2 Z" fill="currentColor"></path></svg>
         Reporting
       </span>

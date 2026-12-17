@@ -65,7 +65,7 @@
           </div>
 
           <div>
-            <label for="rbd-cost" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Cost cap (USD)</label>
+            <label for="rbd-cost" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ uiText('Cost cap (USD)') }}</label>
             <div class="mt-1 flex items-center gap-2">
               <input
                 id="rbd-cost"

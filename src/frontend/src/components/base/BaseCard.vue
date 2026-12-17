@@ -15,6 +15,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({
   // For header/body compositions that own their internal padding.
   flush: {

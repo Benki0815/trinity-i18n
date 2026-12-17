@@ -2,10 +2,9 @@
   <div class="space-y-8">
     <!-- Header -->
     <div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Single Sign-On (OIDC)</h3>
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ uiText('Single Sign-On (OIDC)') }}</h3>
       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        Let users sign in through your identity provider (Okta, Entra ID, Google Workspace).
-        SAML support is coming separately.
+        {{ uiText('Let users sign in through your identity provider (Okta, Entra ID, Google Workspace).\n        SAML support is coming separately.') }}
       </p>
     </div>
 
@@ -27,7 +26,7 @@
         <div class="min-w-0">
           <p class="font-medium text-gray-900 dark:text-gray-100 truncate">
             {{ p.name }}
-            <span v-if="!p.enabled" class="ml-2 text-xs text-gray-400">(disabled)</span>
+            <span v-if="!p.enabled" class="ml-2 text-xs text-gray-400">{{ uiText('(disabled)') }}</span>
           </p>
           <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ p.issuer }}</p>
         </div>
@@ -44,8 +43,8 @@
     <section class="space-y-3 p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
       <h4 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ uiText('Add provider') }}</h4>
       <form @submit.prevent="add" class="space-y-3">
-        <input v-model="form.name" placeholder="Display name (e.g. Okta)" required :class="inputCls" />
-        <input v-model="form.issuer" placeholder="Issuer / discovery URL (https://…)" required :class="inputCls" />
+        <input v-model="form.name" :placeholder="uiText('Display name (e.g. Okta)')" required :class="inputCls" />
+        <input v-model="form.issuer" :placeholder="uiText('Issuer / discovery URL (https://…)')" required :class="inputCls" />
         <input v-model="form.client_id" :placeholder="uiText('Client ID')" required :class="inputCls" />
         <input v-model="form.client_secret" type="password" :placeholder="uiText('Client secret')" required :class="inputCls" />
         <input v-model="form.scopes" :placeholder="uiText('Scopes')" :class="inputCls" />
@@ -73,7 +72,7 @@
       </label>
       <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
         <input v-model="cfg.auto_provision" type="checkbox" @change="saveConfig" />
-        Auto-provision new users from SSO (otherwise the email must be whitelisted)
+        {{ uiText('Auto-provision new users from SSO (otherwise the email must be whitelisted)') }}
       </label>
       <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
         {{ uiText('Default role for provisioned users') }}

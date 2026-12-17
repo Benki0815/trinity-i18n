@@ -23,8 +23,7 @@
           engage regardless of this setting.
           <span class="font-medium">Remedy:</span> an admin must set
           <code class="font-mono text-[11px] bg-amber-100 dark:bg-amber-800/60 px-1 py-0.5 rounded">DISPATCH_BREAKER_ENABLED=true</code>
-          in the platform environment (then restart). Your choice below is saved
-          and applies automatically once that's on.
+          {{ uiText('in the platform environment (then restart). Your choice below is saved\n          and applies automatically once that\'s on.') }}
         </p>
       </div>
 
@@ -89,10 +88,7 @@
           Wakes when an ask ends: {{ resumeEnabled === null ? 'unknown' : resumeEnabled ? 'on' : 'off' }}
         </p>
         <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-          Each wake-up costs one agent turn, billed to you — one per answer, and one
-          per cancellation event (a sweep of several asks is one turn; an expiry
-          costs nothing, it wakes nobody).
-          That is why the switch is yours, per agent, not the agent's per request.
+          {{ uiText('Each wake-up costs one agent turn, billed to you — one per answer, and one\n          per cancellation event (a sweep of several asks is one turn; an expiry\n          costs nothing, it wakes nobody).\n          That is why the switch is yours, per agent, not the agent\'s per request.') }}
         </p>
         <p v-if="resumeMessage" class="mt-1 text-xs" :class="resumeMessageOk ? 'text-green-600 dark:text-green-400' : 'text-amber-700 dark:text-amber-400'">
           {{ resumeMessage }}

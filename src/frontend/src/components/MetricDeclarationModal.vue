@@ -160,7 +160,7 @@
           <BaseInput
             v-if="form.type !== 'status'"
             v-model="form.unit"
-            label="Unit (optional)"
+            :label="uiText('Unit (optional)')"
             placeholder="e.g. USD, leads, ms"
             help="Shown after the number."
             :error="fieldErrors.unit"
@@ -182,7 +182,7 @@
           <p class="text-xs text-gray-600 dark:text-gray-300">Colours the trend arrow green or red.</p>
         </div>
 
-        <BaseTextarea v-model="form.description" label="Description (optional)" :rows="2" :error="fieldErrors.description" />
+        <BaseTextarea v-model="form.description" :label="uiText('Description (optional)')" :rows="2" :error="fieldErrors.description" />
 
         <div class="border-t border-gray-200 pt-3 dark:border-gray-750">
           <button
@@ -198,19 +198,19 @@
           <div v-if="advanced" class="mt-4 space-y-4 pl-4">
             <BaseInput
               v-model="form.recordedBy"
-              label="Recorded by (optional note)"
+              :label="uiText('Recorded by (optional note)')"
               placeholder="e.g. the weekly-pipeline-review skill"
               help="For people reading the tile. Trinity doesn't use it to record anything."
               :error="fieldErrors.recorded_by || fieldErrors['x-recorded-by']"
               data-testid="metric-recorded-by-input"
             />
             <div v-if="form.type !== 'status'" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <BaseInput v-model="form.warning" label="Warning threshold (optional)" placeholder="e.g. 25" inputmode="decimal" :error="fieldErrors.warning_threshold" data-testid="metric-warning" />
-              <BaseInput v-model="form.critical" label="Critical threshold (optional)" placeholder="e.g. 20" inputmode="decimal" :error="fieldErrors.critical_threshold" />
+              <BaseInput v-model="form.warning" :label="uiText('Warning threshold (optional)')" placeholder="e.g. 25" inputmode="decimal" :error="fieldErrors.warning_threshold" data-testid="metric-warning" />
+              <BaseInput v-model="form.critical" :label="uiText('Critical threshold (optional)')" placeholder="e.g. 20" inputmode="decimal" :error="fieldErrors.critical_threshold" />
             </div>
             <BaseInput
               v-model="form.dimensions"
-              label="Dimensions (optional, up to 10)"
+              :label="uiText('Dimensions (optional, up to 10)')"
               placeholder="e.g. region, segment"
               :help="isEdit
                 ? 'Removing a dimension the agent still records with makes those points fail. Add, don\'t remove, unless the agent has been updated.'

@@ -17,7 +17,7 @@
         </button>
         <label class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
           <input type="checkbox" v-model="autoRefreshLogs" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700" />
-          <span>Auto-refresh (10s)</span>
+          <span>{{ uiText('Auto-refresh (10s)') }}</span>
         </label>
       </div>
       <div class="flex items-center space-x-2">

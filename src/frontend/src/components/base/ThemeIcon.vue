@@ -8,5 +8,6 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 defineProps({ name: { type: String, required: true } })
 </script>

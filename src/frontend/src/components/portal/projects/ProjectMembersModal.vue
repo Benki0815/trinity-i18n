@@ -64,7 +64,7 @@
       </section>
 
       <section data-testid="project-guests">
-        <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Guests (outside clients)</h3>
+        <h3 class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ uiText('Guests (outside clients)') }}</h3>
         <p v-if="!(project.guests || []).length" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ uiText('No guests.') }}</p>
         <ul class="mt-1 divide-y divide-gray-100 dark:divide-gray-750">
           <li v-for="g in project.guests || []" :key="g" class="flex items-center gap-2 py-2 text-sm">

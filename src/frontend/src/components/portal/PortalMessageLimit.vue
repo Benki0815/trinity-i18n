@@ -13,6 +13,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 // `limit` is a `messageLimitState(...)` result from `./portalMessageLimit`.
 defineProps({ limit: { type: Object, required: true } })
 </script>

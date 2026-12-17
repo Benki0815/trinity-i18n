@@ -75,7 +75,7 @@
           <!-- Token Input (SUB-002) -->
           <div class="mt-4">
             <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
-              Token (from <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">claude setup-token</code>)
+              {{ uiText('Token (from') + ' ' }}<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">claude setup-token</code>)
             </label>
             <input
               type="password"
@@ -89,7 +89,7 @@
               {{ uiText('Token must start with sk-ant-oat01-') }}
             </p>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              {{ uiText('Run') }} <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">claude setup-token</code> locally to generate a long-lived token (~1 year)
+              {{ uiText('Run') }} <code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">claude setup-token</code>{{ ' ' + uiText('locally to generate a long-lived token (~1 year)') }}
             </p>
           </div>
 
@@ -230,7 +230,7 @@
                               @click.stop="refreshHeadroom(sub.id)"
                               :disabled="subsStore.refreshingHeadroom[sub.id]"
                               class="inline-flex items-center px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50"
-                              title="Fetch live utilization from Anthropic (sends one ~1-token probe on this subscription's own quota)"
+                              :title="uiText('Fetch live utilization from Anthropic (sends one ~1-token probe on this subscription\'s own quota)')"
                             >
                               <svg v-if="subsStore.refreshingHeadroom[sub.id]" class="animate-spin mr-1 h-3 w-3" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -264,7 +264,7 @@
                             <thead>
                               <tr class="text-gray-500 dark:text-gray-400">
                                 <th class="text-left font-medium py-1">Window</th>
-                                <th class="text-right font-medium py-1" title="Estimated from recorded context occupancy — an inference, not a billed counter">≈ In tokens (est.)</th>
+                                <th class="text-right font-medium py-1" title="Estimated from recorded context occupancy — an inference, not a billed counter">{{ uiText('≈ In tokens (est.)') }}</th>
                                 <th class="text-right font-medium py-1">Out tokens</th>
                                 <th class="text-right font-medium py-1">{{ uiText('Cost') }}</th>
                                 <th class="text-right font-medium py-1">{{ uiText('Messages') }}</th>
@@ -288,7 +288,7 @@
                             </tbody>
                           </table>
                           <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                            Cost is API-equivalent (what this consumption would cost at API prices) — not a bill.
+                            {{ uiText('Cost is API-equivalent (what this consumption would cost at API prices) — not a bill.') }}
                           </p>
 
                           <!-- Failure events -->
@@ -314,7 +314,7 @@
                               <table v-else-if="(breakdownFor(sub.id).window_7d || []).length" class="w-full text-xs">
                                 <thead>
                                   <tr class="text-gray-500 dark:text-gray-400">
-                                    <th class="text-left font-medium py-1">Agent (7d, by cost)</th>
+                                    <th class="text-left font-medium py-1">{{ uiText('Agent (7d, by cost)') }}</th>
                                     <th class="text-right font-medium py-1">{{ uiText('Cost') }}</th>
                                     <th class="text-right font-medium py-1">Out tokens</th>
                                     <th class="text-right font-medium py-1">{{ uiText('Messages') }}</th>

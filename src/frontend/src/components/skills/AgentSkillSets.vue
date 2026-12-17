@@ -90,7 +90,7 @@
               class="mt-1 text-[12.5px] text-gray-600 dark:text-gray-400"
             >Credentials are checked while the agent runs.</p>
             <div v-if="set.suggested_schedules?.length" class="mt-1 text-[12.5px] text-gray-600 dark:text-gray-400">
-              Suggested schedules (not created — add them on the Schedules tab if you want them):
+              {{ uiText('Suggested schedules (not created — add them on the Schedules tab if you want them):') }}
               <ul class="mt-0.5">
                 <li v-for="sc in set.suggested_schedules" :key="sc.name">
                   {{ sc.name }} · <span class="font-mono text-[11px]">{{ sc.cron }}</span>

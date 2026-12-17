@@ -32,6 +32,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import { ref, watch, nextTick } from 'vue'
 import ChatBubble from './ChatBubble.vue'
 import ChatLoadingIndicator from './ChatLoadingIndicator.vue'

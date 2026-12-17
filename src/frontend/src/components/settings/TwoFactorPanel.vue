@@ -3,7 +3,7 @@
     <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ uiText('Two-Factor Authentication') }}</h2>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        Add a TOTP second factor (Google Authenticator, 1Password, Authy…) to your account.
+        {{ uiText('Add a TOTP second factor (Google Authenticator, 1Password, Authy…) to your account.') }}
       </p>
     </div>
 
@@ -36,7 +36,7 @@
 
           <!-- Disable confirm -->
           <div v-if="showDisable" class="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 space-y-3">
-            <p class="text-sm text-red-800 dark:text-red-300">Enter a current code (or a recovery code) to confirm disabling 2FA.</p>
+            <p class="text-sm text-red-800 dark:text-red-300">{{ uiText('Enter a current code (or a recovery code) to confirm disabling 2FA.') }}</p>
             <input v-model="disableCode" type="text" inputmode="numeric" placeholder="123456"
               class="block w-40 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" />
             <div class="flex gap-2">

@@ -461,6 +461,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 import PortalSidebarProjectsLink from './projects/PortalSidebarProjectsLink.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from '@/i18n'

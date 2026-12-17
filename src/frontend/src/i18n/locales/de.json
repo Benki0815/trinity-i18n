@@ -395,6 +395,7 @@
       "approveDeletion": "Löschung freigeben",
       "noDeletionsAwaiting": "Keine Löschungen warten auf Freigabe. Falls ein Bereinigungslauf jemals mehr als den Sicherheitsschwellenwert auf einmal löschen muss (z. B. mehrere gelöschte Agents, deren Daten-Volumes entfernt werden), pausiert er und fragt hier zuerst nach.",
       "approvedNote": "Freigegeben — der nächste Bereinigungslauf löscht diese Einträge, danach greift die Sicherung erneut (einmalig).",
+      "pastWindow": "{count} Eintrag nach dem Fenster von {days} Tagen ({key}). | {count} Einträge nach dem Fenster von {days} Tagen ({key}).",
       "communityFloorPrefix": "Die Community-Edition verwendet eine feste Untergrenze von",
       "communityFloorDays": "{days} Tagen",
       "communityFloorSuffix": "für die Aufbewahrung. Eine Enterprise-Lizenz schaltet frei konfigurierbare, längere Zeiträume pro Klasse frei — sofort wirksam ohne Neustart.",
@@ -661,7 +662,13 @@
       "saveFailed": "Die Register-URL konnte nicht gespeichert werden.",
       "toggleFailed": "Die Register-Einstellung konnte nicht geändert werden.",
       "resetFailed": "Das Register konnte nicht auf den Standard zurückgesetzt werden."
-    }
+    },
+    "capacityBody": "So viele Aufgaben darf ein einzelner Agent auf diesem Host höchstens parallel belegen ({min}–{max}). Besitzer wählen einen Wert pro Agent innerhalb dieser Obergrenze; bestehende Agenten darüber werden zur Laufzeit begrenzt.",
+    "patFailed": "PAT gespeichert, aber die Weitergabe ist fehlgeschlagen: {error}",
+    "patNone": "PAT gespeichert, aber auf 0 von {total} laufendem Agenten angewendet — der bisherige Token gilt bis zum Neustart. | PAT gespeichert, aber auf 0 von {total} laufenden Agenten angewendet — der bisherige Token gilt bis zum Neustart.",
+    "patSome": "PAT aktualisiert und auf {updated} von {total} laufendem Agenten angewendet. | PAT aktualisiert und auf {updated} von {total} laufenden Agenten angewendet.",
+    "patRemotes": "Git-Remotes neu gesetzt bei {done} von {total} — der Rest übernimmt den Token für Git beim nächsten Neustart.",
+    "workspaceOnly": "{count} Konto funktioniert nur im Workspace (Rolle user). Hebe jede Person, die Agenten bedient, auf operator. | {count} Konten funktionieren nur im Workspace (Rolle user). Hebe jede Person, die Agenten bedient, auf operator."
   },
   "agentTabs": {
     "overview": "Übersicht",

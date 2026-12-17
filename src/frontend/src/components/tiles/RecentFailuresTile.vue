@@ -45,6 +45,7 @@
 </template>
 
 <script setup>
+import { uiText } from '@/utils/uiText'
 /**
  * Recent failures (ent#100) — the newest failed executions across the fleet,
  * one glance away instead of behind Operations → Executions plus a filter.
