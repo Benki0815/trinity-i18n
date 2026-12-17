@@ -37,6 +37,16 @@ Protocol (all sync and DB-only: nothing here may touch the network, because
         Key prefixes the backend sanitizer redacts (the agent's baseline
         carries the same list).
 
+    async provider.prepare_create(agent_name, runtime, request) -> bool
+        Called by the create path before it builds the container env: True
+        when the new agent starts on the source (the provider has written what
+        ``agent_env`` reads), False when the create goes on as today. May raise
+        an exception carrying ``status_code``, ``code`` and ``message`` to
+        refuse the create before any container exists.
+
+    provider.abandon_create(agent_name) -> None
+        A create the provider prepared failed: undo it (DB only).
+
 Order of precedence for a Claude Code agent: a subscription, then the managed
 source, then the platform key, then nothing. Non-Claude runtimes and the system
 agent never consult the provider.
@@ -68,6 +78,15 @@ _SYSTEM_AGENT = "trinity-system"
 class ModelSourceUnavailable(RuntimeError):
     """The provider could not say how this agent is paid. The caller stops
     rather than letting the agent start under a different payer."""
+
+
+class ModelSourceCreateRefused(Exception):
+    """The provider refused a create: ``status_code``, ``code`` and a sentence
+    for a person. Never carries key material."""
+
+    def __init__(self, status_code: int, code: str, message: str):
+        self.status_code, self.code, self.message = status_code, code, message
+        super().__init__(message)
 
 
 class ModelSourceProvider(Protocol):
@@ -183,6 +202,44 @@ def env_matches(env: Dict[str, str], managed: Dict[str, str]) -> bool:
     # ``managed`` carries NAMES_ENV, so a name an earlier application wrote and
     # this one no longer writes is drift too.
     return all(env.get(k) == v for k, v in managed.items())
+
+
+async def prepare_create(agent_name: str, runtime: Optional[str], request) -> bool:
+    """Decide, before a create builds the container env, whether the new agent
+    starts on the source. False (and the provider is not asked) with no
+    provider, a provider without the hook, a non-Claude runtime or the system
+    agent. Raises :class:`ModelSourceCreateRefused` for the provider's named
+    refusal and :class:`ModelSourceUnavailable` for any other failure."""
+    if not _eligible(agent_name, runtime):
+        return False
+    hook = getattr(_provider, "prepare_create", None)
+    if hook is None:
+        return False
+    try:
+        return bool(await hook(agent_name, runtime or "claude-code", request))
+    except Exception as e:  # noqa: BLE001
+        status, code, message = (getattr(e, "status_code", None), getattr(e, "code", None),
+                                 getattr(e, "message", None))
+        if isinstance(status, int) and isinstance(code, str) and isinstance(message, str):
+            raise ModelSourceCreateRefused(status, code, message) from None
+        # Type only: the message can carry key material.
+        logger.error("[model_source_provider] prepare_create failed for %s: %s",
+                     agent_name, type(e).__name__)
+        raise ModelSourceUnavailable(
+            f"The model source could not be prepared for agent {agent_name}") from None
+
+
+def abandon_create(agent_name: str) -> None:
+    """A create the provider prepared failed. Logged, never raised: the
+    rollback that calls this must go on."""
+    hook = getattr(_provider, "abandon_create", None) if _provider is not None else None
+    if hook is None:
+        return
+    try:
+        hook(agent_name)
+    except Exception as e:  # noqa: BLE001
+        logger.error("[model_source_provider] abandon_create failed for %s: %s",
+                     agent_name, type(e).__name__)
 
 
 # --------------------------------------------------------------------------- #
