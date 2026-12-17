@@ -1186,5 +1186,12 @@
   "Couldn't load the policy": "Die Richtlinie konnte nicht geladen werden",
   "What it can do": "Was es kann",
   "What you can ask": "Was du fragen kannst",
-  "Files": "Dateien"
+  "Files": "Dateien",
+  "When this agent's task dispatch keeps failing with auth/billing errors, the breaker trips and fast-fails new tasks (instead of burning retries) until it recovers. Opt-in per agent": "Wenn die Aufgabenverteilung dieses Agenten weiter an Anmelde- oder Abrechnungsfehlern scheitert, löst der Schutzschalter aus und lässt neue Aufgaben sofort fehlschlagen (statt Wiederholungen zu verbrennen), bis er sich erholt. Pro Agent zuschaltbar",
+  "Wake this agent when its asks end": "Diesen Agenten wecken, wenn seine Anfragen enden",
+  "When a person ends an ask this agent raised — answers it or cancels it — the agent is woken for one turn with the ending in its context, so it acts on the answer, or stops waiting for one that will not come. On by default. An expiry wakes nobody; the agent reads it on its next turn. Switched off, the ending still reaches the agent, but only on its": "Wenn eine Person eine Anfrage beendet, die dieser Agent gestellt hat — sie beantwortet oder abbricht —, wird der Agent für einen Zug geweckt, das Ende im Kontext, damit er auf die Antwort handelt oder aufhört, auf eine zu warten, die nicht kommt. Standardmäßig an. Ein Ablauf weckt niemanden; der Agent liest ihn beim nächsten Zug. Ausgeschaltet erreicht ihn das Ende trotzdem, aber nur bei seinem",
+  "next": "nächsten",
+  "turn — and an agent with no schedule has no next turn, so an approved action waits until someone writes to it": "Zug — und ein Agent ohne Zeitplan hat keinen nächsten Zug, also wartet eine freigegebene Aktion, bis jemand ihm schreibt",
+  "Runs that finished without erroring — completion, not answer quality": "Läufe, die ohne Fehler durchkamen — Abschluss, nicht die Qualität der Antwort",
+  "and significant product updates. Off by default; identified contact (email + a few optional details), never anonymous telemetry.": "und wichtige Produkt-Updates. Standardmäßig aus; bekannter Kontakt (E-Mail und ein paar optionale Angaben), nie anonyme Telemetrie."
 }

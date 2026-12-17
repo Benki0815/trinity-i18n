@@ -4,9 +4,8 @@
       <h2 class="text-lg font-medium text-gray-900 dark:text-white">Security &amp; product updates</h2>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
         {{ uiText('Optionally receive occasional emails about') }}
-        <span class="font-medium">{{ uiText('security fixes affecting your version') }}</span> and
-        significant product updates. Off by default; identified contact (email
-        + a few optional details), never anonymous telemetry. (ent#463)
+        <span class="font-medium">{{ uiText('security fixes affecting your version') }}</span>
+        {{ ' ' + uiText('and significant product updates. Off by default; identified contact (email + a few optional details), never anonymous telemetry.') + ' ' }}(ent#463)
       </p>
     </div>
 

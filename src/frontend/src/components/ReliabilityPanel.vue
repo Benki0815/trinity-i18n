@@ -3,9 +3,7 @@
     <template v-if="!embedded">
       <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ uiText('Reliability — dispatch circuit breaker') }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        When this agent's task dispatch keeps failing with auth/billing errors, the
-        breaker trips and fast-fails new tasks (instead of burning retries) until it
-        recovers. Opt-in per agent (#526).
+        {{ uiText('When this agent\'s task dispatch keeps failing with auth/billing errors, the breaker trips and fast-fails new tasks (instead of burning retries) until it recovers. Opt-in per agent') + ' ' }}(#526).
       </p>
     </template>
 
@@ -68,15 +66,9 @@
     <!-- ent#329 — respond → resume ------------------------------------------>
     <hr class="my-6 border-gray-200 dark:border-gray-700" />
 
-    <h3 class="font-medium text-gray-900 dark:text-white mb-2" :class="embedded ? 'text-sm' : 'text-lg'">Wake this agent when its asks end</h3>
+    <h3 class="font-medium text-gray-900 dark:text-white mb-2" :class="embedded ? 'text-sm' : 'text-lg'">{{ uiText('Wake this agent when its asks end') }}</h3>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-      When a person ends an ask this agent raised — answers it or cancels it —
-      the agent is woken for one turn with the ending in its context, so it acts
-      on the answer, or stops waiting for one that will not come. On by default.
-      An expiry wakes nobody; the agent reads it on its next turn.
-      Switched off, the ending still reaches the agent, but only on its
-      <em>next</em> turn — and an agent with no schedule has no next turn, so an
-      approved action waits until someone writes to it (ent#329).
+      {{ uiText('When a person ends an ask this agent raised — answers it or cancels it — the agent is woken for one turn with the ending in its context, so it acts on the answer, or stops waiting for one that will not come. On by default. An expiry wakes nobody; the agent reads it on its next turn. Switched off, the ending still reaches the agent, but only on its') + ' ' }}<em>{{ uiText('next') }}</em>{{ ' ' + uiText('turn — and an agent with no schedule has no next turn, so an approved action waits until someone writes to it') + ' ' }}(ent#329).
     </p>
 
     <div v-if="resumeLoading" class="text-sm text-gray-400">{{ uiText('Loading…') }}</div>
