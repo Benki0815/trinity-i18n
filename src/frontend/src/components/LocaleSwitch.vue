@@ -31,7 +31,7 @@
       role="dialog"
       :aria-label="t('language.choose')"
       data-testid="locale-switch-menu"
-      class="absolute right-0 top-full mt-1 z-50 w-48 rounded-lg p-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-750 shadow-lg"
+      class="absolute right-0 top-full mt-1 z-50 w-52 rounded-lg p-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-750 shadow-lg"
     >
       <p class="px-1 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">
         {{ t('language.label') }}

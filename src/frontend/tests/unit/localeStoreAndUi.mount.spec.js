@@ -71,15 +71,17 @@ describe('useLocaleStore', () => {
     expect(document.documentElement.lang).toBe('en')
   })
 
-  it('persists locale changes to localStorage and updates document.documentElement.lang', () => {
+  it('persists locale changes across de, es, fr, it and falls back on invalid codes', () => {
     const store = useLocaleStore()
     store.initLocale()
 
-    store.setLocale('de')
-    expect(store.locale).toBe('de')
-    expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('de')
-    expect(getI18nLocale()).toBe('de')
-    expect(document.documentElement.lang).toBe('de')
+    for (const code of ['de', 'es', 'fr', 'it']) {
+      store.setLocale(code)
+      expect(store.locale).toBe(code)
+      expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe(code)
+      expect(getI18nLocale()).toBe(code)
+      expect(document.documentElement.lang).toBe(code)
+    }
 
     store.setLocale('unsupported-code')
     expect(store.locale).toBe('en')
@@ -113,18 +115,18 @@ describe('LanguageChoice (mounted)', () => {
       attachTo: document.body,
     })
     const radios = w.findAll('[role="radio"]')
-    expect(radios).toHaveLength(2)
-    expect(radios.map((r) => r.attributes('data-locale-option'))).toEqual(['en', 'de'])
-    expect(radios.map((r) => r.attributes('aria-checked'))).toEqual(['true', 'false'])
-    expect(radios.map((r) => r.attributes('tabindex'))).toEqual(['0', '-1'])
+    expect(radios).toHaveLength(5)
+    expect(radios.map((r) => r.attributes('data-locale-option'))).toEqual(['en', 'de', 'es', 'fr', 'it'])
+    expect(radios.map((r) => r.attributes('aria-checked'))).toEqual(['true', 'false', 'false', 'false', 'false'])
+    expect(radios.map((r) => r.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1', '-1'])
 
     radios[0].element.focus()
     await w.get('[role="radiogroup"]').trigger('keydown', { key: 'ArrowRight' })
     expect(w.emitted('select')).toEqual([['de']])
     expect(document.activeElement?.dataset?.localeOption).toBe('de')
 
-    await radios[1].trigger('click')
-    expect(w.emitted('select')).toEqual([['de'], ['de']])
+    await radios[2].trigger('click')
+    expect(w.emitted('select')).toEqual([['de'], ['es']])
     w.unmount()
   })
 })
@@ -147,26 +149,28 @@ describe('LocaleSwitch (mounted)', () => {
     document.documentElement.lang = 'en'
   })
 
-  it('opens popover, switches to German, persists preference, and closes', async () => {
+  it('opens popover, switches across de, es, fr, and it, persists preference, and closes', async () => {
     const w = mount(LocaleSwitch, { attachTo: document.body })
     const trigger = w.get('[data-testid="locale-switch"]')
     expect(trigger.text()).toContain('EN')
     expect(trigger.attributes('aria-expanded')).toBe('false')
 
-    await trigger.trigger('click')
-    expect(w.find('[data-testid="locale-switch-menu"]').exists()).toBe(true)
-    expect(trigger.attributes('aria-expanded')).toBe('true')
-
     const setLocale = vi.spyOn(store, 'setLocale')
-    await w.get('[data-locale-option="de"]').trigger('click')
-    await nextTick()
+    for (const [code, shortLabel] of [['de', 'DE'], ['es', 'ES'], ['fr', 'FR'], ['it', 'IT']]) {
+      await trigger.trigger('click')
+      expect(w.find('[data-testid="locale-switch-menu"]').exists()).toBe(true)
+      expect(trigger.attributes('aria-expanded')).toBe('true')
 
-    expect(setLocale).toHaveBeenCalledWith('de')
-    expect(store.locale).toBe('de')
-    expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('de')
-    expect(document.documentElement.lang).toBe('de')
-    expect(w.find('[data-testid="locale-switch-menu"]').exists()).toBe(false)
-    expect(trigger.text()).toContain('DE')
+      await w.get(`[data-locale-option="${code}"]`).trigger('click')
+      await nextTick()
+
+      expect(setLocale).toHaveBeenCalledWith(code)
+      expect(store.locale).toBe(code)
+      expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe(code)
+      expect(document.documentElement.lang).toBe(code)
+      expect(w.find('[data-testid="locale-switch-menu"]').exists()).toBe(false)
+      expect(trigger.text()).toContain(shortLabel)
+    }
     w.unmount()
   })
 
@@ -215,7 +219,7 @@ describe('Settings LanguagePanel & reactive German UI rendering', () => {
     document.documentElement.lang = 'en'
   })
 
-  it('LanguagePanel switches the UI language and updates headings reactively', async () => {
+  it('LanguagePanel switches the UI language across de, es, fr, and it and updates headings reactively', async () => {
     const w = mount(LanguagePanel)
     expect(w.text()).toContain('Language')
 
@@ -223,10 +227,25 @@ describe('Settings LanguagePanel & reactive German UI rendering', () => {
     await nextTick()
     expect(w.text()).toContain('Sprache')
     expect(document.documentElement.lang).toBe('de')
+
+    await w.get('[data-locale-option="es"]').trigger('click')
+    await nextTick()
+    expect(w.text()).toContain('Idioma')
+    expect(document.documentElement.lang).toBe('es')
+
+    await w.get('[data-locale-option="fr"]').trigger('click')
+    await nextTick()
+    expect(w.text()).toContain('Langue')
+    expect(document.documentElement.lang).toBe('fr')
+
+    await w.get('[data-locale-option="it"]').trigger('click')
+    await nextTick()
+    expect(w.text()).toContain('Lingua')
+    expect(document.documentElement.lang).toBe('it')
     w.unmount()
   })
 
-  it('re-renders shared UI components from English to German live', async () => {
+  it('re-renders shared UI components live across de, es, fr, and it', async () => {
     const store = useLocaleStore()
     const theme = mount(ThemeChoice, { props: { theme: 'system' } })
     const failed = mount(LoadFailed)
@@ -243,12 +262,35 @@ describe('Settings LanguagePanel & reactive German UI rendering', () => {
 
     store.setLocale('de')
     await nextTick()
-
     expect(theme.text()).toContain('Hell')
     expect(theme.text()).toContain('Dunkel')
     expect(failed.text()).toContain('Laden fehlgeschlagen')
     expect(failed.text()).toContain('Erneut versuchen')
     expect(dialog.text()).toContain('Abbrechen')
+
+    store.setLocale('es')
+    await nextTick()
+    expect(theme.text()).toContain('Claro')
+    expect(theme.text()).toContain('Oscuro')
+    expect(failed.text()).toContain('No se pudo cargar')
+    expect(failed.text()).toContain('Intentar de nuevo')
+    expect(dialog.text()).toContain('Cancelar')
+
+    store.setLocale('fr')
+    await nextTick()
+    expect(theme.text()).toContain('Clair')
+    expect(theme.text()).toContain('Sombre')
+    expect(failed.text()).toContain('Impossible de charger')
+    expect(failed.text()).toContain('Réessayer')
+    expect(dialog.text()).toContain('Annuler')
+
+    store.setLocale('it')
+    await nextTick()
+    expect(theme.text()).toContain('Chiaro')
+    expect(theme.text()).toContain('Scuro')
+    expect(failed.text()).toContain('Impossibile caricare')
+    expect(failed.text()).toContain('Riprova')
+    expect(dialog.text()).toContain('Annulla')
 
     theme.unmount()
     failed.unmount()

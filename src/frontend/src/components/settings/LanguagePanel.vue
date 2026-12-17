@@ -14,7 +14,7 @@
           {{ t('settings.languageDescription') }}
         </p>
       </div>
-      <div class="w-44 shrink-0">
+      <div class="w-56 sm:w-64 shrink-0">
         <LanguageChoice
           :locale="localeStore.locale"
           :aria-label="t('language.ariaLabel')"

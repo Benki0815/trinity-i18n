@@ -17,6 +17,9 @@ export const LOCALE_STORAGE_KEY = 'trinity-locale'
 export const LOCALE_OPTIONS = Object.freeze([
   Object.freeze({ id: 'en', label: 'English', shortLabel: 'EN' }),
   Object.freeze({ id: 'de', label: 'Deutsch', shortLabel: 'DE' }),
+  Object.freeze({ id: 'es', label: 'Español', shortLabel: 'ES' }),
+  Object.freeze({ id: 'fr', label: 'Français', shortLabel: 'FR' }),
+  Object.freeze({ id: 'it', label: 'Italiano', shortLabel: 'IT' }),
 ])
 
 export const SUPPORTED_LOCALES = Object.freeze(LOCALE_OPTIONS.map((o) => o.id))

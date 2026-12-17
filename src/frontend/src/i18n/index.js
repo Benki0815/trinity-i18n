@@ -1,6 +1,9 @@
 import { createI18n } from 'vue-i18n'
 import en from './locales/en.json'
 import de from './locales/de.json'
+import es from './locales/es.json'
+import fr from './locales/fr.json'
+import it from './locales/it.json'
 import { DEFAULT_LOCALE, normalizeLocale } from '@/utils/localeSwitch'
 
 export const i18n = createI18n({
@@ -9,7 +12,7 @@ export const i18n = createI18n({
   fallbackLocale: DEFAULT_LOCALE,
   missingWarn: false,
   fallbackWarn: false,
-  messages: { en, de },
+  messages: { en, de, es, fr, it },
 })
 
 /**

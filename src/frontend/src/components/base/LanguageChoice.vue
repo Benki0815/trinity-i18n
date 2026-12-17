@@ -11,7 +11,7 @@
     >
       {{ heading }}
     </p>
-    <div role="radiogroup" :aria-label="resolvedAriaLabel" class="flex gap-1" @keydown="onKeydown">
+    <div role="radiogroup" :aria-label="resolvedAriaLabel" class="grid grid-cols-2 gap-1" @keydown="onKeydown">
       <button
         v-for="(option, index) in LOCALE_OPTIONS"
         :key="option.id"
@@ -21,7 +21,7 @@
         :aria-checked="option.id === locale ? 'true' : 'false'"
         :tabindex="option.id === locale ? 0 : -1"
         :data-locale-option="option.id"
-        class="flex-1 min-w-0 px-2 py-1.5 text-[12.5px] rounded-md flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:focus-visible:ring-action-primary-400/40"
+        class="min-w-0 px-2 py-1.5 text-[12.5px] rounded-md flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary-500/40 dark:focus-visible:ring-action-primary-400/40"
         :class="option.id === locale
           ? 'bg-action-primary-100 text-action-primary-700 dark:bg-action-primary-500/16 dark:text-action-primary-300 font-medium'
           : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-750'"
