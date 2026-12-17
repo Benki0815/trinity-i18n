@@ -10,6 +10,7 @@ from fastapi import HTTPException, Request
 from models import User
 from database import db
 from dependencies import agent_may_reach
+from services import model_source_provider  # ent#1597
 from services.docker_service import get_agent_container
 from services.docker_utils import container_reload
 from .helpers import check_api_key_env_matches
@@ -76,6 +77,9 @@ async def update_agent_api_key_setting_logic(
 
     # Update setting
     db.set_use_platform_api_key(agent_name, bool(use_platform_key))
+    # trinity-enterprise#1597: another way to pay takes the agent off a managed
+    # model source. Inert with no provider.
+    model_source_provider.on_other_choice(agent_name)
 
     return {
         "status": "updated",

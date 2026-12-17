@@ -161,3 +161,87 @@ def env_matches(env: Dict[str, str], managed: Dict[str, str]) -> bool:
     # ``managed`` carries NAMES_ENV, so a name an earlier application wrote and
     # this one no longer writes is drift too.
     return all(env.get(k) == v for k, v in managed.items())
+
+
+# --------------------------------------------------------------------------- #
+# Which model a turn runs on (checkpoint 2)
+# --------------------------------------------------------------------------- #
+def _shown(value: str) -> str:
+    """Bounded before it reaches the provider or an error body (#2796's cut)."""
+    return value if len(value) <= 64 else value[:64] + "…"
+
+
+def _resolve(agent_name: str, requested: Optional[str], *, stored: bool) -> Optional[str]:
+    """The provider's answer, None when the agent is not on the source.
+    ``InvalidModelError`` passes through; any other failure is logged and read
+    as "no answer", so the caller keeps today's behaviour."""
+    from services.model_catalog import InvalidModelError
+
+    try:
+        return _provider.resolve_model(agent_name, requested, stored=stored)
+    except InvalidModelError:
+        raise
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[model_source_provider] resolve_model failed for %s: %s",
+                       agent_name, type(e).__name__)
+        return None
+
+
+def validate_dispatch(agent_name: str, raw: Optional[str], runtime: Optional[str]) -> Optional[str]:
+    """The dispatch gate for a model named on an interactive request.
+
+    With no provider, or for an agent not on the source, this is exactly
+    ``model_catalog.validate_dispatch_model``. For an agent on the source: blank
+    inherits (None); any other value is the provider's to accept (a level) or
+    refuse (``InvalidModelError`` with its sentence). A provider that fails lets
+    the value through: the source itself stays the authority.
+    """
+    from services.model_catalog import validate_dispatch_model
+
+    if not is_managed(agent_name, runtime):
+        return validate_dispatch_model(raw, runtime=runtime)
+    model = (raw or "").strip() or None
+    if model is None:
+        return None
+    answer = _resolve(agent_name, _shown(model), stored=False)
+    return answer if answer is not None else model
+
+
+def stored_pin_model(agent_name: str, runtime: Optional[str], model: Optional[str]) -> Optional[str]:
+    """A model read from a saved pin (schedule, loop, reminder) for one turn.
+
+    Unchanged with no provider or off the source. On the source, the provider
+    answers for a stored value: a level is kept, a model runs at the agent's
+    level. A failed provider keeps the pin as it was.
+    """
+    if not model or not is_managed(agent_name, runtime):
+        return model
+    try:
+        answer = _resolve(agent_name, model, stored=True)
+    except Exception:  # noqa: BLE001 — a stored pin never fails its run here
+        answer = None
+    return answer if answer is not None else model
+
+
+def managed_default_model(agent_name: str, runtime: Optional[str], stored: Optional[str]) -> Optional[str]:
+    """The model a turn naming none runs on for an agent on the source, from the
+    agent's stored default; None when the agent is not on it (or the provider
+    gave no answer), so the resolver goes on as today."""
+    if not is_managed(agent_name, runtime):
+        return None
+    try:
+        return _resolve(agent_name, stored, stored=True)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def on_other_choice(agent_name: str) -> None:
+    """The agent was given another way to pay. Tell the provider; a failure is
+    logged, never raised: the other choice already wins by precedence."""
+    if _provider is None:
+        return
+    try:
+        _provider.on_other_choice(agent_name)
+    except Exception as e:  # noqa: BLE001
+        logger.error("[model_source_provider] on_other_choice failed for %s: %s",
+                     agent_name, type(e).__name__)

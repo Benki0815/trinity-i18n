@@ -20,13 +20,17 @@ from db_models import AgentAuthStatus, SubscriptionCredential
 logger = logging.getLogger(__name__)
 
 
-def derive_auth_mode(has_subscription: bool, has_api_key: bool) -> str:
+def derive_auth_mode(has_subscription: bool, has_api_key: bool, *, managed: bool = False) -> str:
     """The ONE auth-mode enum derivation (#471) — shared by the per-agent
     `AgentAuthStatus` resolver below and the fleet subscription-pressure batch
     endpoint, so the two surfaces use one vocabulary by construction
-    ("subscription" | "api_key" | "not_configured")."""
+    ("subscription" | "managed" | "api_key" | "not_configured"). "managed" is
+    an agent on a managed model source (trinity-enterprise#1597), only ever
+    read when a provider is registered; a subscription wins over it."""
     if has_subscription:
         return "subscription"
+    if managed:
+        return "managed"
     if has_api_key:
         return "api_key"
     return "not_configured"
@@ -55,7 +59,10 @@ async def get_agent_auth_mode(agent_name: str) -> AgentAuthStatus:
     has_api_key = db.get_use_platform_api_key(agent_name) or False
 
     # Determine auth mode (shared derivation, #471)
-    auth_mode = derive_auth_mode(has_subscription, has_api_key)
+    from services import model_source_provider
+
+    auth_mode = derive_auth_mode(has_subscription, has_api_key,
+                                 managed=model_source_provider.is_managed(agent_name))
 
     return AgentAuthStatus(
         agent_name=agent_name,

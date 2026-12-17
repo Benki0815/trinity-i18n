@@ -211,6 +211,16 @@ def _default_model_for(agent_name: str) -> Optional[str]:
     ).model
 
 
+def _model_for_turn(agent_name: str, model: Optional[str]) -> Optional[str]:
+    """A named model for one turn, through the managed model source seam
+    (trinity-enterprise#1597). Unchanged with no provider or off the source;
+    on it, a saved pin naming a model runs at the agent's level. Interactive
+    requests were already checked at the router, so a level passes unchanged."""
+    from services import model_source_provider
+
+    return model_source_provider.stored_pin_model(agent_name, _resolve_agent_runtime(agent_name), model)
+
+
 def _resolve_agent_runtime(agent_name: str) -> str:
     """Best-effort resolve an agent's runtime for the platform prompt (#1187).
 
@@ -1907,6 +1917,8 @@ class TaskExecutionService:
                     db.stamp_model_used_if_null(execution_id, model)
                 except Exception as e:  # noqa: BLE001 — never fail a turn over the stamp
                     logger.warning(f"[ent#1202] model_used stamp failed for {execution_id}: {type(e).__name__}")
+        else:
+            model = _model_for_turn(agent_name, model)
 
         # Dispatch circuit breaker (#526): combined global master-switch AND
         # per-agent opt-in. Drives the acquire() gate (this path), the

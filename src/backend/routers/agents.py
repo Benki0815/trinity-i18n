@@ -353,6 +353,7 @@ async def get_subscription_pressure(
     `/{agent_name}` (Invariant #4).
     """
     from services.agent_service.helpers import visible_agent_names
+    from services import model_source_provider
     from services.subscription_service import derive_auth_mode
     from services.subscription_headroom_service import pressure_states
 
@@ -378,7 +379,8 @@ async def get_subscription_pressure(
             source = "anthropic"
         rows.append(AgentSubscriptionPressure(
             agent_name=agent_name,
-            auth_mode=derive_auth_mode(bool(sid), m["use_platform_api_key"]),
+            auth_mode=derive_auth_mode(bool(sid), m["use_platform_api_key"],
+                                       managed=model_source_provider.is_managed(agent_name)),
             subscription_name=m["subscription_name"],
             failure_events_24h=int(state.get("failure_events_24h", 0)),
             auth_failures_24h=int(state.get("auth_failures_24h", 0)),
