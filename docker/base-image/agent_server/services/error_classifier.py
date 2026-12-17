@@ -147,6 +147,13 @@ _MODEL_SOURCE_PREFIX_RE = re.compile(
     r"^.*?API Error:\s*(?:Request rejected \(\d{3}\)\s*·?\s*|\d{3}\s+)?")
 _MODEL_SOURCE_LINE_MAX = 64 * 1024
 _MODEL_SOURCE_KEY_REFUSED = "The model source did not accept the key this agent holds."
+# Addendum 08:20Z (b): a run that ENDS on a connection error, or on a 5xx whose
+# printed message carries no listed bracket, is the source being unreachable.
+# Claude Code's own ten retries have already run by then (no early stop here).
+MODEL_SOURCE_UNREACHABLE_CODE = "unreachable"
+_MODEL_SOURCE_UNREACHABLE = "The model service could not be reached. Try again in a minute."
+_MODEL_SOURCE_CONNECTION_RE = re.compile(
+    r"Connection error|ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|Unable to connect")
 
 
 def model_source_codes() -> frozenset:
@@ -187,6 +194,22 @@ def model_source_refusal(
                 "source_code": hit.group(1),
                 "message": sanitize_text(message)[:400],
             }
+    # No listed bracket anywhere: a 5xx or a refused connection is unreachable.
+    for source in sources:
+        for line in source.splitlines():
+            if "API Error" not in line:
+                continue
+            line = line[:_MODEL_SOURCE_LINE_MAX]
+            status = _MODEL_SOURCE_STATUS_RE.search(line)
+            code = int(status.group(1) or status.group(2)) if status else None
+            if (code is not None and 500 <= code <= 599) or (
+                code is None and _MODEL_SOURCE_CONNECTION_RE.search(line)
+            ):
+                return {
+                    "source_status": code,
+                    "source_code": MODEL_SOURCE_UNREACHABLE_CODE,
+                    "message": _MODEL_SOURCE_UNREACHABLE,
+                }
     return None
 
 

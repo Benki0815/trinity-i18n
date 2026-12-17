@@ -105,7 +105,7 @@ def test_each_printed_shape_is_recognised(managed, text, status, code, message):
 
 @pytest.mark.parametrize("text", [
     "API Error: 429 Request rejected · something [not_a_listed_code]",  # not in the set
-    "API Error: 500 Internal server error",                             # no bracket
+    "API Error: 400 A plain refusal",                                   # 4xx, no bracket
     "the agent wrote [cap_reached] in its answer",                      # not a printed error
     "API Error: 403 refused [cap_reached]x",                            # not a trailing bracket
 ])
@@ -355,3 +355,80 @@ def test_headless_other_retries_and_unmanaged_401_do_not_stop(unmanaged, shim, m
     ctx, elapsed = _headless_run(shim)
     assert elapsed >= 0.9
     assert ctx.return_code == 0
+
+
+# --------------------------------------------------------------------------- #
+# Addendum 08:20Z (b): unreachable — a connection error or a 5xx with no bracket
+# --------------------------------------------------------------------------- #
+# Claude Code's own ten retries run first (no early stop); the run that ENDS on
+# one of these is typed `unreachable`, never auth, never a subscription walk.
+
+U503 = ("API Error: 503 Service Unavailable This is a server-side issue, usually "
+        "temporary — try again in a moment.")
+U502 = "API Error: 502 Bad Gateway"
+UCONN = "API Error: Connection error."
+UREFUSED = "API Error: Unable to connect to API (ECONNREFUSED)"
+
+
+@pytest.mark.parametrize("text,status", [(U503, 503), (U502, 502), (UCONN, None), (UREFUSED, None)])
+def test_unreachable_is_typed(managed, text, status):
+    refusal = error_classifier.model_source_refusal(None, text)
+    assert refusal is not None
+    assert refusal["source_code"] == "unreachable"
+    assert refusal["source_status"] == status
+    assert not error_classifier._is_auth_failure_message(refusal["message"])
+    assert "[" not in refusal["message"]
+
+
+def test_a_bracket_outranks_unreachable(managed):
+    """A 503 that carries a listed code is that code, not unreachable."""
+    assert error_classifier.model_source_refusal(None, T503)["source_code"] == "meter_down"
+    both = error_classifier.model_source_refusal(None, UCONN + "\n" + T503)
+    assert both["source_code"] == "meter_down"
+
+
+@pytest.mark.parametrize("text", [U503, U502, UCONN, UREFUSED])
+def test_unreachable_without_the_marker_is_not_typed(unmanaged, text):
+    assert error_classifier.model_source_refusal(None, text) is None
+
+
+def test_a_401_retry_is_still_the_only_retry_that_stops(managed):
+    """(b) leaves Claude Code's own retries to run: a 503 or connection retry
+    event stops nothing."""
+    for event in (dict(_RETRY_401, error_status=503, error="server_error"),
+                  dict(_RETRY_401, error_status=None, error="unknown")):
+        assert error_classifier.model_source_retry_refusal(event) is None
+
+
+_UNREACHABLE_SHAPES = {
+    # a 503 after Claude Code's retries, through the stream (zero-token 503 today)
+    "stream_503": lambda: _ctx(_parsed([_result_error(U503)])),
+    # a refused connection printed on stderr, exit 1
+    "stderr_conn": lambda: _ctx(ExecutionMetadata(), stderr=UCONN),
+}
+
+
+@pytest.mark.parametrize("shape", sorted(_UNREACHABLE_SHAPES))
+def test_headless_types_unreachable(managed, shape):
+    exc = _finalize(_UNREACHABLE_SHAPES[shape]())
+    assert exc.status_code == 400
+    assert exc.detail["error_code"] == "model_source_refused"
+    assert exc.detail["source_code"] == "unreachable"
+
+
+@pytest.mark.parametrize("shape", sorted(_UNREACHABLE_SHAPES))
+def test_headless_unreachable_without_the_marker_is_todays_answer(unmanaged, shape):
+    assert _finalize(_UNREACHABLE_SHAPES[shape]()).status_code != 400
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("stream,stderr", [
+    ([_INIT, _result_error(U503)], ""),
+    ([_INIT], UCONN),
+])
+async def test_chat_types_unreachable(managed, shim, monkeypatch, stream, stderr):
+    _script(monkeypatch, stream=stream, stderr=stderr, exit_code=1)
+    with pytest.raises(HTTPException) as exc:
+        await _chat()
+    assert exc.value.status_code == 400
+    assert exc.value.detail["source_code"] == "unreachable"
