@@ -30,6 +30,7 @@ from services.agent_auth import derive_agent_token, merge_auth_headers
 from services.settings_service import get_anthropic_api_key, get_github_pat, get_agent_full_capabilities, settings_service
 from utils.helpers import sanitize_agent_name
 from services import tool_access_profiles
+from services import model_source_provider  # trinity-enterprise#1597
 
 logger = logging.getLogger(__name__)
 
@@ -746,9 +747,15 @@ def check_api_key_env_matches(container, agent_name: str) -> bool:
     has_api_key = "ANTHROPIC_API_KEY" in env_dict and env_dict["ANTHROPIC_API_KEY"]
     has_oauth_token = "CLAUDE_CODE_OAUTH_TOKEN" in env_dict and env_dict["CLAUDE_CODE_OAUTH_TOKEN"]
 
+    # trinity-enterprise#1597: names the managed model source wrote are drift
+    # on any branch but its own; the recreate removes them.
+    leftover = model_source_provider.has_leftover(env_dict)
+
     # Subscription takes priority — if assigned, must have token and NOT have API key
     subscription_id = db.get_agent_subscription_id(agent_name)
     if subscription_id is not None:
+        if leftover:
+            return False
         if has_api_key:
             return False
         if not has_oauth_token:
@@ -758,6 +765,21 @@ def check_api_key_env_matches(container, agent_name: str) -> bool:
         if expected_token and env_dict.get("CLAUDE_CODE_OAUTH_TOKEN") != expected_token:
             return False
         return True
+
+    # The managed model source (inert with no provider; never for a non-Claude
+    # runtime): exactly the env it asks for, no OAuth token, an empty API key.
+    # Without this branch the empty key + use_platform_api_key would read as
+    # drift and recreate the agent on every start.
+    runtime = (
+        env_dict.get("AGENT_RUNTIME")
+        or (container.attrs.get("Config", {}).get("Labels") or {}).get("trinity.agent-runtime")
+        or "claude-code"
+    )
+    managed = model_source_provider.agent_env(agent_name, runtime)
+    if managed is not None:
+        return model_source_provider.env_matches(env_dict, managed)
+    if leftover:
+        return False
 
     use_platform_key = db.get_use_platform_api_key(agent_name)
     if use_platform_key:

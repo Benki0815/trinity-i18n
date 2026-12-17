@@ -11216,6 +11216,18 @@
         "unit"
       ],
       "description": "abilityai/trinity#5111: an agent stopped through the stop route's own helper writes no health alert row, from the health check or the heartbeat watch, and the start after it writes none either. A crash, an OOM kill, a failed start, a crash loop, a silent running agent, a crash right after a start and an unreadable Docker still alert. Real SQLite or PostgreSQL rows; only Docker, Redis and the HTTP health layers are doubles."
+    },
+    {
+      "file": "unit/test_ent1597_model_source_seam.py",
+      "feature": "abilityai/trinity-enterprise#1597",
+      "added": "2026-12-17",
+      "categories": [
+        "backend",
+        "unit",
+        "agent-lifecycle",
+        "credentials"
+      ],
+      "description": "abilityai/trinity-enterprise#1597: the managed model source seam on the container auth env. With no provider the create, recreate and rebuild env and the drift matcher are today's, written out literally; with one, its env is applied at all three sites, a subscription still wins, non-Claude runtimes and the system agent never consult it, a provider failure stops the start, the names it wrote are removed when the agent leaves (with or without a provider), and the matcher converges in one recreate."
     }
   ]
 }

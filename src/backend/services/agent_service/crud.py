@@ -52,6 +52,7 @@ from services import metric_registry
 from services import agent_model_seed
 from services import git_service
 from services import github_token_provider
+from services import model_source_provider  # trinity-enterprise#1597
 from services.settings_service import apply_opencode_provider_env, get_anthropic_api_key, resolve_github_pat, resolve_github_pat_candidates, get_agent_full_capabilities, get_agent_quota_for_role, get_agent_default_resources, get_agent_default_require_email, get_ephemeral_agent_quota, get_ephemeral_ttl_ceiling_seconds
 from services.entitlement_service import entitlement_service
 from services import rate_limiter
@@ -2766,7 +2767,15 @@ def _build_env_vars(
     """Assemble the full container env in the monolith's exact sequence and
     return `(env_vars, auto_assigned_subscription_id)`."""
     env_vars = _build_base_env(config)
-    auto_assigned_subscription_id = _apply_subscription_env(config, env_vars)
+    # trinity-enterprise#1597: an agent created on the managed model source is
+    # paid through it, so no subscription is auto-assigned. Inert (None) with no
+    # provider, for non-Claude runtimes and for the system agent.
+    managed = model_source_provider.agent_env(config.name, config.runtime)
+    if managed is not None:
+        model_source_provider.apply_env(env_vars, managed)
+        auto_assigned_subscription_id = None
+    else:
+        auto_assigned_subscription_id = _apply_subscription_env(config, env_vars)
     _apply_gemini_and_otel_env(config, env_vars)
     _apply_mcp_and_auth_env(config, env_vars, agent_mcp_key, trinity_mcp_url)
     _apply_github_env(
